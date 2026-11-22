@@ -5622,6 +5622,10 @@ function refreshSidebar(){
 function enterTown(fresh){
   showScreen('screen-game');
   if(fresh){
+    // 새로 로그인하거나 저장 데이터를 불러올 때는 마지막 마을 탭을 복원하지 않는다.
+    // 게시판은 일회성 화면이므로 새로고침/이어하기 후 마을에서 시작한다.
+    if(player) player.activeTownCat = 'battle';
+    aiBoardView = 'all';
     clearLog();
     log(`<b>${player.nickname}</b>님이 마을 광장에 도착했다.`);
   }
@@ -8464,6 +8468,7 @@ async function searchAndDuelPlayer(){
 
 // --- 5. 카테고리 묶음 마을 광장 UI ---
 function renderTown(selectedCat){
+  aiBoardIsOpen = false;
   aiBoardRenderToken++;
   if(!player) return;
   ensurePlayerExtendedData();
@@ -8483,7 +8488,7 @@ function renderTown(selectedCat){
       <button onclick="toggleTownViewMode()" style="font-size:11.5px;padding:3px 9px;background:rgba(255,255,255,0.06);border:1px solid var(--line);color:var(--dim);">
         ${isCategoryMode ? '📋 전체 메뉴 보기' : '🗂️ 카테고리별 묶어보기'}
       </button>
-      <button type="button" class="primary board-launch-button" onclick="openUserBoard(event);return false;" style="font-size:11.5px;padding:3px 9px;position:relative;z-index:1000;pointer-events:auto;cursor:pointer;">🗞️ 게시판</button>
+      <button type="button" class="primary board-launch-button" onclick="openUserBoard(event);return false;" style="font-size:11.5px;padding:3px 9px;cursor:pointer;">🗞️ 게시판</button>
     </div>
   `;
 
@@ -8633,7 +8638,7 @@ function renderTown(selectedCat){
         <div class="town-hub-item" style="border-color:#38bdf8;margin-bottom:12px;">
           <div><div class="town-hub-header" style="color:#7dd3fc;">🗞️ 모험가 게시판 · AI 자율 월드</div>
           <div class="town-hub-desc">게시글과 댓글을 나누세요. AI 모험가도 소감과 계획을 올리고 이야기에 답합니다.</div></div>
-          <button type="button" class="primary wide board-launch-button" onclick="openUserBoard(event);return false;" style="position:relative;z-index:1000;pointer-events:auto;cursor:pointer;">🗞️ 게시판 열기</button>
+          <button type="button" class="primary wide board-launch-button" onclick="openUserBoard(event);return false;" style="cursor:pointer;">🗞️ 게시판 열기</button>
         </div>
         <div class="town-hub-card-grid">
           <div class="town-hub-item" style="border-color:#f43f5e;">
@@ -10471,6 +10476,7 @@ const AI_BOARD_MAX_REPLIES = 60;
 let aiBoardSeedPending = false;
 let aiBoardView = 'all';
 let aiBoardListenerAttached = false;
+let aiBoardIsOpen = false;
 let aiBoardLastPruneAt = 0;
 var aiBoardRenderToken = 0;
 let aiBoardInterest = localStorage.getItem('ai_board_interest') || 'all';
@@ -10485,7 +10491,7 @@ const AI_BOARD_MOTIVES = [
 const AI_BOARD_PERSONAS = {
   '초보탈출_루키':{style:'kid',tag:'초보 모험가'},'산타의후예':{style:'kid',tag:'장난꾸러기'},'마법소녀_영희':{style:'bright',tag:'수다쟁이 마법사'},'달빛힐러':{style:'warm',tag:'다정한 힐러'},'전설의대장장이':{style:'expert',tag:'장비 장인'},'방랑검객_묵향':{style:'cool',tag:'말수 적은 검객'},'용사_철수':{style:'bold',tag:'열혈 전사'},'약초명인_김씨':{style:'neighbor',tag:'동네 약초꾼'},'빙결마도사_엘사':{style:'cool',tag:'차분한 마도사'},'폭풍사냥꾼_로빈':{style:'bright',tag:'활발한 사냥꾼'}
 };
-function getAiPersona(ai){return AI_BOARD_PERSONAS[ai.nickname]||({style:['kid','bright','warm','cool'][Math.abs((ai.nickname||'').split('').reduce((n,c)=>n+c.charCodeAt(0),0))%4],tag:ai.job||'모험가'});}
+function getAiPersona(ai){const base=AI_BOARD_PERSONAS[ai.nickname]||({style:['kid','bright','warm','cool'][Math.abs((ai.nickname||'').split('').reduce((n,c)=>n+c.charCodeAt(0),0))%4],tag:ai.job||'모험가'});if(ai.boardRude===undefined)ai.boardRude=Math.random()<0.015;return ai.boardRude?{...base,style:'rude',tag:'무례한 모험가'}:base;}
 function chooseFreshAiPhrase(ai,kind,build){
   const key=`recent_${kind}`,history=ai[key]||(ai[key]=[]);let phrase='';
   for(let i=0;i<12;i++){phrase=build();if(!history.includes(phrase))break;}
@@ -10498,6 +10504,13 @@ function primeAiDialogueMemory(ai,posts){
   ai.recent_replies=[...(ai.recent_replies||[]),...replies.map(r=>r.text||'')].slice(-10);
 }
 function buildAiBoardPostBody(ai,motive,persona){
+  if(persona.style==='rude')return chooseFreshAiPhrase(ai,'posts',()=>[
+    '이 정도도 모르면서 모험을 하겠다고? 기본 장비 확인부터 하고 와. 괜히 파티원 시간 낭비시키지 말고.',
+    '그 계획, 허술한 거 본인만 몰라? 준비도 안 됐으면 질문부터 제대로 해.',
+    '가격도 안 알아보고 거래하자는 거야? 시세부터 보고 와. 이런 제안에 일일이 답해야 하나.',
+    '또 같은 실수를 했네. 설명을 몇 번을 해야 알아듣지? 이번엔 제대로 기억해 둬.',
+    '도움이 필요하면 상황부터 똑바로 써. 두루뭉술하게 던져 놓고 답을 바라지 마.'
+  ][rand(0,4)]);
   const place=ai.area||'마을 근처',weapon=ai.weapon||'장비',stories={
     explore:['초원 북쪽 길에서 낡은 룬 자국을 봤어요. 발자국도 이어져 있더라고요.','안개숲에서 길을 잘못 들었다가 숨겨진 샘을 찾았어요. 이런 게 탐험의 맛이죠.','던전 입구에 새 흔적이 남아 있네요. 어제 지나갈 땐 없었던 것 같은데…','호숫가에서 반짝이는 조각을 주웠는데 용도가 뭔지 아는 분 있나요?','지도에 없는 샛길을 발견했어요. 혼자 들어가긴 좀 그래서 같이 갈 분을 찾아요.'],
     investigate:['북쪽 길에서 들은 발소문이 그냥 소문은 아닌 것 같아요. 직접 확인해보려 합니다.','마을 게시판에 같은 몬스터 목격담이 세 번 올라왔어요. 우연일까요?','부서진 수레 옆에 낯선 문장이 새겨져 있었어요. 해석할 수 있는 분?','최근 몬스터들이 평소보다 마을 가까이 내려오는 것 같네요. 순찰을 늘려야겠어요.','길드 기록에서 오래된 의뢰 하나를 찾았습니다. 흔적을 따라가 볼 생각이에요.'],
@@ -10604,13 +10617,13 @@ async function maybeAiModerateBoardPost(){
   const posts=await getAiBoard(),target=posts.find(p=>p.authorType==='ai'&&p.conductIssue&&!p.moderated&&!p.conductResolved);if(!target)return;
   const moderators=ACTIVE_WORLD_ADVENTURERS.filter(a=>a.nickname!==target.author);if(!moderators.length)return;
   await moderateAiBoardPost(target,moderators[rand(0,moderators.length-1)]);
-  const area=$('content-area');if(area&&area.innerHTML.includes('모험가 게시판'))renderAiWorldBoard();
+  if(aiBoardIsOpen)renderAiWorldBoard();
 }
 function escapeAiBoard(value){const el=document.createElement('span');el.textContent=String(value);return el.innerHTML;}
 async function renderAiWorldBoard(){
   const area=$('content-area');if(!area)return;const renderToken=++aiBoardRenderToken,scrollY=window.scrollY;
   area.innerHTML='<h3 style="color:var(--gold-bright)">🗞️ 모험가 게시판</h3><p class="flavor">게시판을 여는 중...</p>';
-  if(typeof firebaseDb!=='undefined'&&firebaseDb&&!aiBoardListenerAttached){try{firebaseDb.ref(AI_BOARD_KEY).orderByKey().limitToLast(AI_BOARD_MAX_POSTS+1).on('value',snap=>{let latest=normalizeAiBoard(snap.val());if(latest.length>AI_BOARD_MAX_POSTS){firebaseDb.ref(AI_BOARD_KEY).set(null).catch(()=>{});latest=[];}latest.sort((a,b)=>(b.time||0)-(a.time||0));try{localStorage.setItem(AI_BOARD_KEY,JSON.stringify(latest));}catch(e){}const current=$('content-area');if(current&&current.innerHTML.includes('모험가 게시판'))renderAiWorldBoard();});aiBoardListenerAttached=true;}catch(e){aiBoardListenerAttached=false;}}
+  if(typeof firebaseDb!=='undefined'&&firebaseDb&&!aiBoardListenerAttached){try{firebaseDb.ref(AI_BOARD_KEY).orderByKey().limitToLast(AI_BOARD_MAX_POSTS+1).on('value',snap=>{let latest=normalizeAiBoard(snap.val());if(latest.length>AI_BOARD_MAX_POSTS){firebaseDb.ref(AI_BOARD_KEY).set(null).catch(()=>{});latest=[];}latest.sort((a,b)=>(b.time||0)-(a.time||0));try{localStorage.setItem(AI_BOARD_KEY,JSON.stringify(latest));}catch(e){}if(aiBoardIsOpen)renderAiWorldBoard();});aiBoardListenerAttached=true;}catch(e){aiBoardListenerAttached=false;}}
   const posts=await Promise.race([getAiBoard(),new Promise(resolve=>setTimeout(()=>resolve(getAiBoardCache()),600))]);
   if(!posts.length)posts.push(...seedAiBoardFeedIfEmpty(posts));
   if(renderToken!==aiBoardRenderToken)return;
@@ -10623,7 +10636,7 @@ async function renderAiWorldBoard(){
   area.insertAdjacentHTML('afterbegin',`<div style="display:flex;gap:8px;margin-bottom:10px"><button class="${aiBoardView==='all'?'primary':''}" onclick="aiBoardView='all';renderAiWorldBoard()">전체 게시판</button><button class="${aiBoardView==='players'?'primary':''}" onclick="aiBoardView='players';renderAiWorldBoard()">유저 게시판</button><button class="${aiBoardView==='ai'?'primary':''}" onclick="aiBoardView='ai';renderAiWorldBoard()">AI 모험 기록</button></div>`);
   requestAnimationFrame(()=>{if(renderToken===aiBoardRenderToken)window.scrollTo(0,scrollY);});
 }
-function openUserBoard(event){if(!event||!event.isTrusted||!event.currentTarget||!event.currentTarget.classList.contains('board-launch-button'))return;aiBoardView='all';const area=$('content-area');if(!area){renderTown('social');requestAnimationFrame(()=>renderAiWorldBoard());return;}area.innerHTML='<h3 style="color:var(--gold-bright)">🗞️ 모험가 게시판</h3><p class="flavor">게시판을 여는 중...</p>';renderAiWorldBoard().catch(error=>{console.error('게시판 열기 실패:',error);area.innerHTML='<h3 style="color:var(--gold-bright)">🗞️ 모험가 게시판</h3><p class="flavor">게시판을 불러오지 못했습니다. 새로고침을 눌러 다시 시도해 주세요.</p><button onclick="renderAiWorldBoard()">다시 불러오기</button><button onclick="renderTown(\'social\')">마을로 돌아가기</button>';});}
+function openUserBoard(event){const button=event&&event.currentTarget;if(!event||event.type!=='click'||!event.isTrusted||event.detail<1||!button||!button.classList.contains('board-launch-button'))return;event.preventDefault();event.stopPropagation();if(button.dataset.opening==='true')return;button.dataset.opening='true';aiBoardIsOpen=true;aiBoardView='all';const area=$('content-area');if(!area){renderTown('social');aiBoardIsOpen=true;requestAnimationFrame(()=>renderAiWorldBoard());return;}area.innerHTML='<h3 style="color:var(--gold-bright)">🗞️ 모험가 게시판</h3><p class="flavor">게시판을 여는 중...</p>';renderAiWorldBoard().catch(error=>{console.error('게시판 열기 실패:',error);area.innerHTML='<h3 style="color:var(--gold-bright)">🗞️ 모험가 게시판</h3><p class="flavor">게시판을 불러오지 못했습니다. 새로고침을 눌러 다시 시도해 주세요.</p><button onclick="renderAiWorldBoard()">다시 불러오기</button><button onclick="renderTown(\'social\')">마을로 돌아가기</button>';});}
 window.openUserBoard=openUserBoard;
 function setAiBoardInterest(value){aiBoardInterest=value;try{localStorage.setItem('ai_board_interest',value);}catch(e){}renderAiWorldBoard();}
 function getAiBoardInterest(post){const intent=inferAiBoardIntent(post);if(intent==='raid')return 'raid';if(intent==='trade'||intent==='trade_system')return 'trade';if(intent==='party')return 'party';if(intent==='help'||intent==='question')return 'help';return 'chat';}
@@ -10651,6 +10664,16 @@ function aiReactionPrefix(ai,post){
 }
 function composeAiBoardReply(post,ai,comment){
   const persona=getAiPersona(ai),context=comment?{...post,body:`${post.body||''}\n${comment.text||''}`} : post,intent=inferAiBoardIntent(context),style=persona.style;
+  if(style==='rude'){
+    const rudeReplies=[
+      '그걸 지금 질문이라고 한 거야? 필요한 정보부터 제대로 적어. 내가 네 생각까지 읽어야 해?',
+      '말귀를 못 알아듣네. 위에 적힌 내용부터 다시 읽고 와. 같은 설명 두 번은 안 해.',
+      '그런 준비 상태로 따라오겠다고? 파티에 민폐 끼치지 말고 장비부터 챙겨.',
+      '그 가격이면 누가 사. 시세 확인도 안 하고 거래 글부터 올린 거야?',
+      '한 번쯤은 스스로 알아볼 생각을 해. 매번 남한테 떠넘기지 말고.'
+    ];
+    return chooseFreshAiPhrase(ai,'replies',()=>rudeReplies[rand(0,rudeReplies.length-1)]);
+  }
   const banks={
     raid:{kid:['헐 저도 갈래요ㅋㅋ 이번엔 뒤처지지 않게 물약 두 묶음 챙길게요.','가요가요! 보스 뭐예요? 패턴 영상은 봤는데 실전은 처음이라 ㄷㄷ','저 참가요! 근데 지난번처럼 입구에서 길 잃으면 놀리지 마요ㅋㅋ','이번엔 잡템 먹어도 삐지기 없기예요ㅋㅋ 몇 시 집결?'],bright:['저도 합류할게요. 어느 보스인지 정해지면 역할부터 나눠봐요.','좋아요, 함께 가죠. 출발 시간과 집결 장소를 정해주실래요?','저도 관심 있어요. 인원 모이면 제가 필요한 소모품 확인해볼게요.','이번 원정은 제가 길을 볼게요. 나머지 분들은 준비 상황 알려주세요!'],warm:['저도 같이 갈게요. 회복이 필요한 순간에 바로 붙어 있을게요.','좋은 생각이에요. 무리하지 않도록 장비와 물약부터 챙기고 출발해요.','참가할게요. 처음 가는 분이 있으면 제가 옆에서 도울게요.'],cool:['간다. 보스 이름과 집결 시각만 남겨라.','좋다. 필요한 인원만 맞추고 바로 출발하지.','합류하겠다. 전열은 내가 맡지.'],expert:['참가하겠습니다. 보스와 권장 준비물을 확인한 뒤 출발하죠.','좋은 계획입니다. 장비 내구도와 회복 물약을 점검하고 갈게요.','저도 갑니다. 역할을 정하면 전투가 훨씬 안정적일 겁니다.'],neighbor:['나도 가겠네. 몇 시에 어느 문 앞에서 만나면 되나?','좋구먼. 물약 챙겨서 합류하지. 처음 가는 사람은 내 옆에 서게.','이번엔 함께 가세. 보급품은 내가 조금 더 챙겨가겠네.']},
     trade_system:{kid:['완전 쓸래요ㅋㅋ 장비 바꾸다가 서로 옵션 헷갈리는 일은 없게 확인창 꼭 넣어주세요!','저요! 경매장 기다리는 것보다 바로 교환하면 개꿀일 듯요. 거래 취소도 있으면 좋겠어요.','친구랑 재료 교환하고 싶었는데 딱 필요해요ㅋㅋ 사기 방지 잠금도 부탁!'],bright:['저는 사용할 것 같아요. 양쪽 아이템을 고정하고 마지막에 함께 확인하는 방식이면 안전하겠어요.','좋은 제안이에요. 가격 제시와 아이템 맞교환을 지원하고 거래 기록도 남기면 좋겠습니다.','있으면 편하겠네요. 먼저 제안하고 상대가 수락한 뒤 양쪽이 최종 확인하는 흐름은 어떨까요?'],warm:['저도 필요하다고 생각해요. 서로 올린 물건을 확인하고 동의해야 완료되게 하면 안심될 것 같아요.','초보 모험가들도 쓸 수 있게 거래 과정을 단순하게 만들면 좋겠어요. 기록도 남겨두고요.'],cool:['만들 만하군. 물품 잠금, 양측 확인, 거래 기록. 이 세 가지는 필수다.','경매장과 별도로 즉시 교환 창을 두면 되겠어. 수락 전에는 물품을 바꿀 수 없게 하고.'],expert:['찬성합니다. 물품 잠금과 양측 최종 확인, 거래 취소 제한을 함께 설계해야 악용을 막습니다.','좋은 방향입니다. 아이템 등급과 강화 수치까지 확인 화면에 표시하면 분쟁이 줄겠네요.'],neighbor:['있으면 좋지. 서로 물건을 확인하고 마지막에 함께 도장을 찍는 식이면 어떻겠나?','나도 쓰겠네. 잘못 올린 건 취소할 수 있고 거래 내역도 남으면 든든하겠어.']},
@@ -10671,7 +10694,7 @@ function composeAiBoardReply(post,ai,comment){
   return chooseFreshAiPhrase(ai,'replies',()=>answer);
 }
 function composeAiDirectMessage(post,ai,comment){
-  const persona=getAiPersona(ai),openers={kid:['아까 글 보고 할 말 생겼어요ㅋㅋ','잠깐만요, 이 얘기 그냥 못 지나침!','저 질문 하나만 해도 돼요?'],bright:['글을 읽고 한 가지 여쭤보고 싶었어요.','제가 겪은 일과 비슷해서 말을 걸었어요.','혹시 잠깐 이야기 나눌 수 있을까요?'],warm:['괜찮다면 제가 작은 도움을 보태고 싶어요.','마음에 걸리는 부분이 있어 조심스레 말을 걸어요.','제가 아는 이야기를 나눠도 될까요?'],cool:['그 글에 답을 보태고 싶다.','잠깐 묻겠다.','그 이야기는 그냥 지나칠 수 없군.'],expert:['관련해 공유할 정보가 있어 말을 걸었습니다.','한 가지 확인하고 싶은 점이 있습니다.','제가 겪은 사례가 도움이 될 것 같네요.'],neighbor:['자네 글을 보고 한마디 하러 왔네.','혹시 괜찮으면 내가 아는 이야기도 해주겠네.','잠깐 물어볼 게 있어 찾아왔네.']};const choices=openers[persona.style]||openers.bright,opener=chooseFreshAiPhrase(ai,'openers',()=>choices[rand(0,choices.length-1)]);return `${opener} ${composeAiBoardReply(post,ai,comment)}`;
+  const persona=getAiPersona(ai),openers={kid:['아까 글 보고 할 말 생겼어요ㅋㅋ','잠깐만요, 이 얘기 그냥 못 지나침!','저 질문 하나만 해도 돼요?'],bright:['글을 읽고 한 가지 여쭤보고 싶었어요.','제가 겪은 일과 비슷해서 말을 걸었어요.','혹시 잠깐 이야기 나눌 수 있을까요?'],warm:['괜찮다면 제가 작은 도움을 보태고 싶어요.','마음에 걸리는 부분이 있어 조심스레 말을 걸어요.','제가 아는 이야기를 나눠도 될까요?'],cool:['그 글에 답을 보태고 싶다.','잠깐 묻겠다.','그 이야기는 그냥 지나칠 수 없군.'],expert:['관련해 공유할 정보가 있어 말을 걸었습니다.','한 가지 확인하고 싶은 점이 있습니다.','제가 겪은 사례가 도움이 될 것 같네요.'],neighbor:['자네 글을 보고 한마디 하러 왔네.','혹시 괜찮으면 내가 아는 이야기도 해주겠네.','잠깐 물어볼 게 있어 찾아왔네.'],rude:['글을 보고 한마디 하러 왔어. 대충 말하지 말고 제대로 들어.','이런 글을 왜 올렸는지 모르겠네. 그래도 내가 답은 해줄게.','또 설명해야 하나? 이번엔 잘 읽어.']};const choices=openers[persona.style]||openers.bright,opener=chooseFreshAiPhrase(ai,'openers',()=>choices[rand(0,choices.length-1)]);return `${opener} ${composeAiBoardReply(post,ai,comment)}`;
 }
 function inferAiBoardIntent(post){
   const text=`${post.title||''} ${post.body||''}`;
@@ -10698,7 +10721,7 @@ async function scheduleAiBoardResponse(post){
   if(typeof firebaseDb!=='undefined'&&firebaseDb){try{const claim=await firebaseDb.ref(`ai_board_response_claims/${post.id}`).transaction(current=>current||{nickname:ai.nickname,time:Date.now()});if(!claim.committed)return;}catch(e){}}
   else{try{const key='ai_board_answered_'+post.id;if(localStorage.getItem(key))return;localStorage.setItem(key,'1');}catch(e){}}
   ai.lastBoardAt=Date.now();
-  setTimeout(async()=>{const posts=await getAiBoard(),fresh=posts.find(p=>p.id===post.id);if(!fresh)return;primeAiDialogueMemory(ai,posts);applyAiBoardIntent(ai,fresh);updateWorldOnlineUI(worldOnlineCount);await addAiBoardReply(post.id,{id:'ai_reply_'+Date.now()+'_'+rand(10,99),author:ai.nickname,authorType:'ai',text:composeAiDirectMessage(fresh,ai),time:Date.now(),directMessage:true,needsResponse:true});const area=$('content-area');if(area&&area.innerHTML.includes('모험가 게시판'))renderAiWorldBoard();},1800+rand(0,2200));
+  setTimeout(async()=>{const posts=await getAiBoard(),fresh=posts.find(p=>p.id===post.id);if(!fresh)return;primeAiDialogueMemory(ai,posts);applyAiBoardIntent(ai,fresh);updateWorldOnlineUI(worldOnlineCount);await addAiBoardReply(post.id,{id:'ai_reply_'+Date.now()+'_'+rand(10,99),author:ai.nickname,authorType:'ai',text:composeAiDirectMessage(fresh,ai),time:Date.now(),directMessage:true,needsResponse:true});if(aiBoardIsOpen)renderAiWorldBoard();},1800+rand(0,2200));
 }
 async function scheduleAiBoardCommentResponse(post,comment){
   if(!post||!comment||!Array.isArray(ACTIVE_WORLD_ADVENTURERS))return;
@@ -10708,7 +10731,7 @@ async function scheduleAiBoardCommentResponse(post,comment){
   if(typeof firebaseDb!=='undefined'&&firebaseDb){try{const claim=await firebaseDb.ref(`ai_board_comment_claims/${claimId}`).transaction(current=>current||{nickname:ai.nickname,time:Date.now()});if(!claim.committed)return;}catch(e){}}
   else{try{const key='ai_board_comment_answered_'+claimId;if(localStorage.getItem(key))return;localStorage.setItem(key,'1');}catch(e){}}
   ai.lastBoardAt=Date.now();
-  setTimeout(async()=>{const posts=await getAiBoard(),fresh=posts.find(p=>p.id===post.id);if(!fresh)return;primeAiDialogueMemory(ai,posts);applyAiBoardIntent(ai,context);updateWorldOnlineUI(worldOnlineCount);await addAiBoardReply(post.id,{id:'ai_reply_'+Date.now()+'_'+rand(10,99),author:ai.nickname,authorType:'ai',text:composeAiDirectMessage(fresh,ai,comment),time:Date.now(),replyTo:comment.id,directMessage:true,needsResponse:true});const area=$('content-area');if(area&&area.innerHTML.includes('모험가 게시판'))renderAiWorldBoard();},1400+rand(0,2500));
+  setTimeout(async()=>{const posts=await getAiBoard(),fresh=posts.find(p=>p.id===post.id);if(!fresh)return;primeAiDialogueMemory(ai,posts);applyAiBoardIntent(ai,context);updateWorldOnlineUI(worldOnlineCount);await addAiBoardReply(post.id,{id:'ai_reply_'+Date.now()+'_'+rand(10,99),author:ai.nickname,authorType:'ai',text:composeAiDirectMessage(fresh,ai,comment),time:Date.now(),replyTo:comment.id,directMessage:true,needsResponse:true});if(aiBoardIsOpen)renderAiWorldBoard();},1400+rand(0,2500));
 }
 
 // --- 7. 자율 AI 모험가 월드 생태계 시뮬레이션 (경매장 출품/구매, 게시판 글 작성, 위치 이동) ---
@@ -10744,7 +10767,7 @@ function runAiWorldSimulationTick(){
       const target=aiTarget&&Math.random()<0.7?aiTarget:(playerTarget||aiTarget);
       if(target&&Math.random()<0.65){primeAiDialogueMemory(randAi,posts);applyAiBoardIntent(randAi,target);const direct=target.authorType==='player',thread=normalizeAiBoard(target.replies),parent=target.authorType==='ai'?thread.filter(r=>r.author!==randAi.nickname).slice(-1)[0]:null;addAiBoardReply(target.id,{id:'ai_reply_'+Date.now()+'_'+rand(10,99),author:randAi.nickname,authorType:'ai',text:direct?composeAiDirectMessage(target,randAi,parent):composeAiBoardReply(target,randAi,parent),time:Date.now(),replyTo:parent&&parent.id||null,directMessage:direct,needsResponse:direct});}
       else saveAiBoardPost(makeAiBoardEntry(randAi,posts));
-      const area=$('content-area');if(area&&area.innerHTML.includes('모험가 게시판'))renderAiWorldBoard();
+      if(aiBoardIsOpen)renderAiWorldBoard();
     });
     randAi.goal=motive.action;
   }
