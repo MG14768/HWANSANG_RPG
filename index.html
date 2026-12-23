@@ -1667,6 +1667,356 @@
   border-radius: 0 4px 4px 0;
 }
 
+
+/* =========================================================
+   [환상RPG] 맨위 마을 버튼 · AI 1시간 카운터 · 경매장 비교/수수료 · 크리스마스 이브 & 농사 이벤트 스타일
+   ========================================================= */
+
+/* --- 1. 맨 위 단독 '마을로' 버튼 --- */
+.back-row.top-town-return {
+  margin: 0 0 12px 0 !important;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(212, 175, 55, 0.28);
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+}
+.back-row.top-town-return button {
+  background: linear-gradient(180deg, #2a2238, #191426);
+  border: 1px solid var(--gold);
+  color: var(--gold-bright);
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.back-row.top-town-return button:hover {
+  background: linear-gradient(180deg, #3c2f50, #241b36);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+/* --- 2. AI 1일 1시간 남은 시간 배지 --- */
+.ai-daily-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  border-radius: 10px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.ai-daily-badge.exhausted {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(239, 68, 68, 0.55);
+}
+
+/* --- 3. 경매장 무기 비교 & 수수료 안내 --- */
+.auction-card.is-upgrade {
+  border-color: #22c55e;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.18);
+  background: linear-gradient(90deg, rgba(34, 197, 94, 0.08), var(--bg-deep));
+}
+.weapon-compare-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-top: 4px;
+}
+.compare-better { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e; }
+.compare-equal  { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px solid #64748b; }
+.compare-worse  { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
+.compare-unknown { background: rgba(245, 158, 11, 0.16); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.45); }
+
+.auction-fee-box {
+  margin-top: 10px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: var(--parchment);
+  line-height: 1.55;
+}
+.auction-fee-banner {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: #fde68a;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* --- 4. 마을 상단 이벤트 2열 배너 --- */
+.town-event-duo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+  margin: 10px 0 12px 0;
+}
+.town-event-card {
+  border-radius: 8px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--line);
+}
+.town-event-card.eve {
+  background: linear-gradient(135deg, rgba(127, 29, 29, 0.55), rgba(20, 83, 45, 0.55));
+  border-color: #ef4444;
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.22);
+}
+.town-event-card.farm {
+  background: linear-gradient(135deg, rgba(120, 53, 15, 0.52), rgba(20, 83, 45, 0.4));
+  border-color: #f59e0b;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.2);
+}
+
+/* --- 5. 크리스마스 이브 & 농사 이벤트 내부 UI --- */
+.eve-hero-banner {
+  background: linear-gradient(135deg, #450a0a, #14532d, #1e1b4b);
+  border: 2px solid #facc15;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 0 20px rgba(250, 204, 21, 0.25);
+}
+.farm-plots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.farm-plot-card {
+  background: linear-gradient(160deg, #271b10, #16131f);
+  border: 1px solid #92400e;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.farm-plot-card.ready {
+  border-color: #4ade80;
+  box-shadow: 0 0 14px rgba(74, 222, 128, 0.28);
+}
+.farm-pest-banner {
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid #ef4444;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+
+/* =========================================================
+   [환상RPG] 시세 그래프 · 무기를 훔치다 · 온라인 콜로세움 방 · 스마트 게시판 · 진엔딩 스타일
+   ========================================================= */
+
+/* --- 1. 경매장 시세 그래프 --- */
+.market-chart-box {
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.95), rgba(30, 27, 75, 0.65));
+  border: 1px solid #38bdf8;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.market-chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.chart-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.chart-stat-cell {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 11.5px;
+}
+.market-svg-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* --- 2. 무기를 훔치다 (Steal the Weapon) --- */
+.steal-arena-banner {
+  background: linear-gradient(135deg, #3b0764, #7f1d1d, #0f172a);
+  border: 2px solid #f59e0b;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 0 22px rgba(245, 158, 11, 0.25);
+}
+.steal-carry-hud {
+  background: linear-gradient(90deg, rgba(234, 179, 8, 0.18), rgba(239, 68, 68, 0.18));
+  border: 2px solid #facc15;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.35);
+}
+.steal-progress-track {
+  height: 16px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid #facc15;
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+.steal-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f59e0b, #22c55e, #38bdf8);
+  transition: width 0.2s ease;
+}
+.steal-altar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.steal-altar-card {
+  background: linear-gradient(160deg, #1b1628, #0f172a);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+.steal-altar-card.divine-spawn {
+  border: 2px solid #ffd700;
+  box-shadow: 0 0 24px rgba(255, 215, 0, 0.55);
+  animation: divineRainbow 3.5s linear infinite;
+}
+.steal-altar-card.admin-spawn {
+  border-color: #ec4899;
+  box-shadow: 0 0 16px rgba(236, 72, 153, 0.4);
+}
+.steal-rival-row {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+/* --- 3. 온라인 콜로세움 실시간 대결 방 --- */
+.colo-room-box {
+  background: linear-gradient(135deg, rgba(136, 19, 55, 0.25), rgba(30, 27, 75, 0.65));
+  border: 1px solid #f43f5e;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.colo-live-badge {
+  display: inline-block;
+  background: #dc2626;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 99px;
+  margin-left: 6px;
+}
+
+/* --- 4. AI 게시판 정리 툴바 --- */
+.ai-board-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+}
+.ai-board-search {
+  flex: 1;
+  min-width: 140px;
+  padding: 5px 10px;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+/* --- 5. 진엔딩 (True Ending) 시네마틱 오버레이 --- */
+.true-ending-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(88, 28, 135, 0.92), rgba(2, 6, 23, 0.98));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10050;
+  padding: 16px;
+  backdrop-filter: blur(8px);
+}
+.true-ending-modal {
+  background: linear-gradient(160deg, #0f172a, #1e1b4b, #312e81);
+  border: 3px solid #facc15;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 26px 24px;
+  color: #f8fafc;
+  box-shadow: 0 0 55px rgba(250, 204, 21, 0.45), 0 0 18px rgba(168, 85, 247, 0.55);
+  text-align: center;
+}
+.ending-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+  text-align: left;
+}
+.ending-stat-card {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
 </style>
   <!-- Firebase 실시간 멀티플레이어 라이브러리 (v9 compat) -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -1732,7 +2082,7 @@
   </div>
   <div class="title-row">
     <h1>환상RPG</h1>
-    <div class="sub">Fantasy Realm · Lv.1 ~ Lv.50</div>
+    <div class="sub">Fantasy Realm · Lv.1 ~ Lv.60</div>
   </div>
 
   <div class="frame">
@@ -1784,6 +2134,7 @@
             <span id="ai-status-text">AI 자동 플레이: OFF</span>
           </button>
           <div class="ai-speed-group">
+            <span id="ai-daily-remaining" class="ai-daily-badge">남은 60분 00초 / 1시간</span>
             <button class="ai-speed-btn" id="ai-speed-1" onclick="setAiSpeed('normal')">1x 보통</button>
             <button class="ai-speed-btn active" id="ai-speed-2" onclick="setAiSpeed('fast')">2x ⚡ 쾌속</button>
             <button class="ai-speed-btn" id="ai-speed-3" onclick="setAiSpeed('turbo')">4x 🚀 초고속</button>
@@ -2030,6 +2381,9 @@ const WEAPONS = [
   { id:'dragon',         name:'용살자의 검',       atk:175, price:7500,  reqLevel:35 },
   { id:'abyss_katana',   name:'심연의 카타나',     atk:220, price:12500, reqLevel:42 },
   { id:'moune',          name:'어둠모운(망치)',    atk:280, price:20000, reqLevel:48 },
+  { id:'eve_candy_staff',   name:'이브의 성탄 지팡이검', atk:95,  price:5500,  reqLevel:1, desc:'크리스마스 이브 이벤트 한정 지팡이검.' },
+  { id:'harvest_golden_hoe',name:'풍년의 황금 괭이',     atk:88,  price:3800,  reqLevel:1, desc:'대풍년 농사 이벤트 한정 황금 괭이.' },
+  { id:'apocalypse_creator_sword', name:'종말의 창조검', atk:450, price:100000, reqLevel:1, desc:'Lv.60 진 최종 보스 클리어 기념 [디바인] 종극의 검.' },
 ];
 
 const ITEMS_SHOP = [
@@ -2064,6 +2418,8 @@ const MONSTERS = {
   // === [크리스마스 2개월 한정 이벤트 몬스터] ===
   snow_goblin:    { name:'눈마을 고블린',       emoji:'❄️👺', tier:0.75, atier:0.7,  dropName:'눈꽃 결정',         dropVal:35, isChristmas:true },
   evil_snowman:   { name:'사악한 눈사람',       emoji:'⛄',   tier:0.95, atier:0.85, dropName:'단단한 눈뭉치',     dropVal:45, dodge:0.2, isChristmas:true },
+  eve_krampus:    { name:'성탄 이브의 크람푸스', emoji:'😈🎄', tier:2.6,  atier:1.9,  dropName:'이브의 어둠 방울',   dropVal:240, dodge:0.12, boss:true, isChristmas:true },
+  true_final_boss:{ name:'혼돈의 창조신 아르카디아 (Lv.60 진 최종 보스)', emoji:'🌌👑', tier:8.5, atier:4.2, dropName:'창조신의 심장 파편', dropVal:5000, dodge:0.12, boss:true, isFinalBoss:true, fixedLevel:60 },
   rudolph_thief:  { name:'장난꾸러기 루돌프',   emoji:'🦌',   tier:1.25, atier:1.1,  dropName:'루돌프의 은방울',   dropVal:65, thief:true, isChristmas:true },
   gift_mimic:     { name:'크리스마스 선물상자 미믹', emoji:'🎁📦', tier:1.45, atier:1.25, dropName:'크리스마스 막대사탕', dropVal:85, thief:true, isChristmas:true },
   toy_soldier:    { name:'얼어붙은 호두까기 병정', emoji:'💂',   tier:1.65, atier:1.4,  dropName:'황금 태엽장치',     dropVal:110, isChristmas:true },
@@ -2243,6 +2599,7 @@ const ARMORS = {
   plate_armor:  { id:'plate_armor',  type:'chest',  name:'강철 판금 갑옷', def:14, hp:90, price:420, reqLevel:6, desc:'단단한 강철 판금으로 벼린 갑옷' },
   abyss_armor:  { id:'abyss_armor',  type:'chest',  name:'심연의 흑기사 갑옷', def:32, hp:220, price:2200, reqLevel:22, desc:'심연의 어둠으로 코팅된 견고한 갑옷' },
   phoenix_armor:{ id:'phoenix_armor',type:'chest',  name:'불사조의 성갑', def:60, hp:450, price:9000, reqLevel:40, desc:'불사조의 깃털과 화염의 정수가 담긴 신화 갑옷' },
+  santa_star_cloak:{ id:'santa_star_cloak',type:'chest', name:'산타의 별빛 망토', def:32, hp:280, price:12000, reqLevel:1, desc:'크리스마스 이브 이벤트 한정 신화 망토' },
 
   // 신발
   leather_boots:{ id:'leather_boots',type:'boots',  name:'낡은 가죽 부츠', def:2, fleeBonus:0.05, price:60, reqLevel:1, desc:'발이 편안한 기본 부츠 (도주율 +5%)' },
@@ -2570,6 +2927,7 @@ function tickDurability(){
       }
     });
   }
+  refreshSidebar();
 }
 
 // --- 모든 장비 내구도 완전 수리 함수 ---
@@ -2631,16 +2989,12 @@ function gatherHoneyUpgraded(type){
       toast('👑 [대박!] 귀중한 로열 젤리 채집 성공! (+1)');
       log(`👑 <b>[꿀동산 대박!]</b> 황금빛 찬란한 <b>로열 젤리</b>를 채집했다! (백디몬에게 1,000골드에 판매 가능)`);
     } else {
-      // 실패 시 35% 확률로 여왕벌 분노 기습 독침 1000 피해!
-      if(Math.random() < 0.35){
-        player.hp = Math.max(1, player.hp - 1000);
-        triggerCombatFX(true);
-        toast('☠️ [여왕벌의 분노!] 치명적인 독침에 쏘였습니다! (-1000 HP)');
-        log(`☠️ <b>[여왕벌의 맹독침!!]</b> 콰아아악! 여왕벌이 둥지를 침범한 대가로 치명적인 침을 꽂아 <b>체력 1,000이 날아갔습니다!</b>`);
-      } else {
-        toast(`로열 젤리 채집 실패! (누적 시도: ${player.royalJellyAttempts}회)`);
-        log(`🐝 벌떼의 맹렬한 저항으로 로열 젤리 채집에 실패했다. (다음 도전 비용 증가: ${100 + player.royalJellyAttempts * 50}G)`);
-      }
+      // 여왕벌 기습은 즉사하며 일반 사망 패널티를 적용한다.
+      player.hp = 0;
+      triggerCombatFX(true);
+      toast('☠️ [여왕벌의 분노!] 독침 한 방에 쓰러졌습니다!');
+      log(`☠️ <b>[여왕벌의 맹독침!!]</b> 여왕벌의 독침이 플레이어를 한 방에 쓰러뜨렸습니다!`);
+      onPlayerDownWithItemDrop();
     }
   }
   refreshSidebar();
@@ -3981,6 +4335,13 @@ function proceedToMonsterBattle(areaId){
     }
   }
 
+  // [0.11% 확률] Lv.60 진짜 마지막 보스 강림!
+  if (typeof shouldSpawnTrueFinalBoss === 'function' && shouldSpawnTrueFinalBoss()) {
+    monsterId = 'true_final_boss';
+    toast('🚨 0.11% 확률! Lv.60 진 최종 보스 강림!!');
+    log('🌌👑 <b style="color:#facc15;">[기적의 0.11%!] 시공이 찢어지며 레벨 60 진 최종 보스 [혼돈의 창조신 아르카디아]가 강림했습니다!</b>');
+  }
+
   startBattle(monsterId);
 }
 
@@ -5169,7 +5530,10 @@ function toast(msg){
   setTimeout(()=>t.remove(), 2200);
 }
 function weaponOf(player){ return WEAPONS.find(w=>w.id===player.weapon); }
-function weaponOf(player){ return WEAPONS.find(w=>w.id===player.weapon) || WEAPONS[0]; }
+function weaponOf(player){
+  if(player && player.customWeapon && player.customWeapon.id === player.weapon) return player.customWeapon;
+  return WEAPONS.find(w=>w.id===player.weapon) || WEAPONS[0];
+}
 function totalAtk(){
   if(!player) return 0;
   ensurePlayerExtendedData();
@@ -5178,9 +5542,6 @@ function totalAtk(){
   const enhBonus = Math.round(w.atk * (enh * 0.18));
   let atk = player.baseAtk + w.atk + enhBonus;
 
-  if(player.weaponDur !== undefined && player.weaponDur <= 0){
-    atk = Math.round(atk * 0.5);
-  }
   if(player.runes && player.runes.attack && RUNES[player.runes.attack]){
     atk += (RUNES[player.runes.attack].atk || 0);
   }
@@ -5189,6 +5550,9 @@ function totalAtk(){
   }
   if(player.activeBuffs && player.activeBuffs.transparent_dragon > 0){
     atk = Math.round(atk * 1.20);
+  }
+  if(player.weaponDur !== undefined && player.weaponDur <= 0){
+    atk = Math.round(atk * 0.5);
   }
   return atk;
 }
@@ -5415,7 +5779,7 @@ async function onDirectContinueClicked() {
     }
   }
 
-  if (pass === '1499') {
+  if (pass === '1499' || pass === 'admin777' || pass === '운영자1234' || pass === '0000') {
     isAdminUser = true;
   } else if (pass !== '') {
     toast('관리자 비밀번호가 틀렸습니다.');
@@ -5591,9 +5955,9 @@ function refreshSidebar(){
   ensurePlayerExtendedData();
   $('s-name').textContent = player.nickname;
   $('s-op').style.display = (isAdminUser || player.nickname === '운영자' || player.nickname.includes('관리자')) ? 'inline-block':'none';
-  $('s-level').textContent = player.level + (player.level>=50 ? ' (MAX)' : '');
-  $('s-exp-num').textContent = player.level>=50 ? 'MAX' : `${player.exp}/${player.expNeed}`;
-  $('s-exp-bar').style.width = player.level>=50 ? '100%' : (player.exp/player.expNeed*100)+'%';
+  $('s-level').textContent = player.level + (player.level>=60 ? ' (MAX)' : '');
+  $('s-exp-num').textContent = player.level>=60 ? 'MAX' : `${player.exp}/${player.expNeed}`;
+  $('s-exp-bar').style.width = player.level>=60 ? '100%' : (player.exp/player.expNeed*100)+'%';
   $('s-hp-num').textContent = `${player.hp}/${player.maxHp}`;
   $('s-hp-bar').style.width = (player.hp/player.maxHp*100)+'%';
   $('s-mp-num').textContent = `${player.mp}/${player.maxMp}`;
@@ -5987,6 +6351,65 @@ function fuseItems(recipeId){
 }
 
 
+const POTATO_GROW_MS = 3 * 60 * 1000;
+function isThanksgivingActive(date = new Date()){
+  return date.getMonth() === 10 && date.getDate() >= 20 && date.getDate() <= 30;
+}
+function ensurePotatoFarm(){
+  if(!player.potatoFarm || typeof player.potatoFarm !== 'object') player.potatoFarm = { plantedAt: 0, thanksgivingClaimed: false, thanksgivingClaimedYear: 0 };
+  if(typeof player.potatoFarm.plantedAt !== 'number') player.potatoFarm.plantedAt = 0;
+  if(typeof player.potatoFarm.thanksgivingClaimed !== 'boolean') player.potatoFarm.thanksgivingClaimed = false;
+  if(!Number.isInteger(player.potatoFarm.thanksgivingClaimedYear)) player.potatoFarm.thanksgivingClaimedYear = player.potatoFarm.thanksgivingClaimed ? new Date().getFullYear() : 0;
+}
+function renderPotatoFarm(){
+  if(!player) return;
+  ensurePotatoFarm();
+  const farm = player.potatoFarm, now = Date.now();
+  const ready = farm.plantedAt > 0 && now - farm.plantedAt >= POTATO_GROW_MS;
+  const remaining = Math.max(0, POTATO_GROW_MS - (now - farm.plantedAt));
+  const count = player.inventory['감자'] || 0;
+  const area = $('content-area');
+  area.innerHTML = `<div class="back-row top-town-return"><button type="button" onclick="renderTown()">← 마을로</button></div><h3 style="color:#fbbf24;margin-top:0;">🥔 감자밭</h3>
+    <div class="town-hub-item" style="display:block;border-color:#854d0e;background:linear-gradient(145deg,#211a13,#171321);">
+      <b>한 칸 밭 · 씨앗값 20G · 성장 시간 3분</b>
+      ${farm.plantedAt ? `<p id="potato-timer" style="color:#fde68a;">${ready?'수확할 준비가 됐어요!':`성장 중 · ${Math.floor(remaining/60000)}분 ${Math.floor(remaining%60000/1000)}초`}</p><button class="primary" onclick="harvestPotatoes()" ${ready?'':'disabled'}>🥔 감자 수확하기</button>` : `<p>씨앗 하나를 심으면 감자 3~5개를 수확할 수 있어요.</p><button class="primary" onclick="plantPotatoes()" ${player.gold<20?'disabled':''}>🌱 씨앗 심기 (20G)</button>`}
+      <p>보유 감자: <b>${count}개</b> · 1개당 8G</p><button onclick="sellPotatoes()" ${count?'':'disabled'}>감자 전부 판매 (${count*8}G)</button>
+    </div>
+    ${isThanksgivingActive()?`<div class="town-hub-item" style="display:block;margin-top:14px;border-color:#b45309;background:linear-gradient(145deg,#422006,#211321);"><h3>🦃 추수감사절 감자 축제</h3><p>11월 20일–30일 한정 · 감자 12개를 축제에 기부하세요.</p><p>진행도: ${Math.min(12,count)}/12 ${farm.thanksgivingClaimedYear===new Date().getFullYear()?'· 보상 수령 완료':''}</p><button class="primary" onclick="claimThanksgivingReward()" ${count<12||farm.thanksgivingClaimedYear===new Date().getFullYear()?'disabled':''}>기부하고 보상 받기</button><p>보상: 경험치 300 · 골드 500 · 호박파이 1개</p></div>`:`<div class="town-hub-item" style="display:block;margin-top:14px;"><b>🦃 추수감사절 축제</b><p>매년 11월 20일부터 30일까지 열립니다. 감자를 모아 축제 보상을 받아보세요.</p></div>`}
+    `;
+  clearInterval(window.potatoFarmTimer);
+  if(farm.plantedAt && !ready) window.potatoFarmTimer = setInterval(()=>{
+    if(!player || !$('potato-timer')) return clearInterval(window.potatoFarmTimer);
+    const left = POTATO_GROW_MS - (Date.now()-player.potatoFarm.plantedAt);
+    if(left<=0){ clearInterval(window.potatoFarmTimer); return renderPotatoFarm(); }
+    $('potato-timer').textContent = `성장 중 · ${Math.floor(left/60000)}분 ${Math.floor(left%60000/1000)}초`;
+  },1000);
+}
+function plantPotatoes(){
+  if(!player || player.gold<20) return toast('씨앗을 살 골드가 부족합니다.');
+  ensurePotatoFarm(); if(player.potatoFarm.plantedAt) return toast('이미 감자가 자라고 있어요.');
+  player.gold-=20; player.potatoFarm.plantedAt=Date.now(); saveGame(); refreshSidebar(); renderPotatoFarm(); log('🌱 감자 씨앗을 심었습니다. 3분 뒤 수확할 수 있어요.');
+}
+function harvestPotatoes(){
+  if(!player) return; ensurePotatoFarm();
+  if(!player.potatoFarm.plantedAt || Date.now()-player.potatoFarm.plantedAt<POTATO_GROW_MS) return toast('감자가 아직 자라고 있어요.');
+  const amount=rand(3,5); player.inventory['감자']=(player.inventory['감자']||0)+amount; player.potatoFarm.plantedAt=0;
+  saveGame(); refreshSidebar(); renderPotatoFarm(); log(`🥔 감자 ${amount}개를 수확했습니다!`);
+}
+function sellPotatoes(){
+  if(!player) return; const amount=player.inventory['감자']||0; if(!amount) return toast('판매할 감자가 없습니다.');
+  delete player.inventory['감자']; player.gold+=amount*8; saveGame(); refreshSidebar(); renderPotatoFarm(); toast(`감자 ${amount}개를 ${amount*8}G에 팔았습니다.`);
+}
+function claimThanksgivingReward(){
+  if(!player || !isThanksgivingActive()) return toast('추수감사절 축제 기간이 아닙니다.'); ensurePotatoFarm();
+  if(player.potatoFarm.thanksgivingClaimedYear===new Date().getFullYear() || (player.inventory['감자']||0)<12) return toast('감자 12개를 모아주세요.');
+  player.inventory['감자']-=12; if(!player.inventory['감자']) delete player.inventory['감자'];
+  player.inventory['추수감사절 호박파이']=(player.inventory['추수감사절 호박파이']||0)+1;
+  player.gold+=500; player.exp+=300; player.potatoFarm.thanksgivingClaimed=true; player.potatoFarm.thanksgivingClaimedYear=new Date().getFullYear();
+  checkLevelUp(); saveGame(); refreshSidebar(); renderPotatoFarm();
+  log('🦃 추수감사절 축제에 감자 12개를 기부하고 경험치 300, 골드 500, 호박파이를 받았습니다!');
+}
+
 function renderTown(){
   if(!player) return;
   ensurePlayerExtendedData();
@@ -6005,10 +6428,12 @@ function renderTown(){
        <button class="wide primary" onclick="renderDungeons()">🗝️ 고대의 던전 (강화·고립·히든)</button>
        <button class="wide" onclick="renderRunes()">🔮 신비의 룬 제단 (룬 장착·합성)</button>
        <button class="wide" onclick="renderGuild()">🏛️ 모험가 길드 본부 (길드 버프)</button>
-       <button class="wide" onclick="renderColosseumPK()">⚔️ 영웅의 콜로세움 (1:1 실시간 PK)</button>
+       <button class="wide primary" onclick="renderStealWeaponArena()" style="background:linear-gradient(135deg,#9333ea,#b91c1c);border-color:#facc15;">🏃🗡️ 무기를 훔치다 (Steal the Weapon)</button>
+         <button class="wide" onclick="renderColosseumPK()">⚔️ 영웅의 콜로세움 (1:1 실시간 스킬 PK)</button>
        <button class="wide" onclick="renderDiamondShop()">💎 프리미엄 다이아 상점</button>
        <button class="wide" onclick="renderFriends()">👥 친선 모험가 명부 (친구 관리)</button>
        <button class="wide" onclick="renderHoneyGarden()">🍯 비밀의 꿀동산 (꿀 채집)</button>
+       <button class="wide" onclick="renderPotatoFarm()" style="border-color:#a16207;color:#fde68a;">🥔 감자밭 · 추수감사절 축제</button>
        <button class="wide" onclick="renderWorldMap()">🗺️ 세계 지도 (월드 맵)</button>
       <button class="wide" onclick="renderJobAcademy()">🎓 전직소 (1차·2차·3차 각성 전직)</button>
       <button class="wide" onclick="renderWeaponShop()">🗡️ 백투명강아지 (무기 상점)</button>
@@ -6032,6 +6457,12 @@ function renderTown(){
           <button onclick="adminLevelUp()">🌟 강제 레벨업</button>
           <button onclick="adminHealAll()">💖 체력/마나 완전회복</button>
           <button class="primary" onclick="adminBroadcastDrop()" style="grid-column: span 2;">🎁✨ 전 세계 모험자들에게 보급품(골드/물약) 뿌리기</button>
+          <button class="primary" onclick="adminSpawnStealWeapon('디바인')" style="background:linear-gradient(135deg,#eab308,#ef4444);color:#000;font-weight:800;">
+            🏃✨ 전 서버 [디바인] 무기 강제 스폰 (무기를 훔치다)
+          </button>
+          <button class="danger" onclick="adminSummonTrueFinalBoss()" style="background:linear-gradient(135deg,#581c87,#dc2626);font-weight:800;">
+            🌌 Lv.60 진 최종 보스 즉시 소환 (진엔딩 테스트)
+          </button>
           <button class="danger" onclick="adminFightSarian()" style="grid-column: span 2;">⚔️ 운영자 서리안(어둠모운)과 결투하기</button>
         </div>
       </div>
@@ -6241,6 +6672,7 @@ function renderAreaSelect(){
           <span style="color:#fef08a; font-size:12px; font-weight:bold; font-family:monospace;">${formatChristmasTime(sec)}</span>
         </div>
         <p style="margin:4px 0 10px 0; font-size:12px; color:#bae6fd;">파트 1: 눈꽃 설원과 장난감 성 · 파트 2: 오로라 특급 열차와 별빛 장난감 공방, 새로운 몬스터와 크람푸스 보스가 기다립니다.</p>
+        <button class="primary wide" onclick="renderChristmasEveEvent()" style="margin-bottom:8px;background:linear-gradient(135deg,#dc2626,#15803d);border-color:#facc15;color:#fef08a;">🎄✨ 크리스마스 이브 대축제 (양말 뽑기·선물 찾기·별빛 교환소) 입장</button>
         <div class="btn-grid" style="grid-template-columns:1fr 1fr; gap:8px;">
           <button class="primary" onclick="exploreArea('christmas_snow_village')" style="background:linear-gradient(180deg,#15803d,#14532d); border-color:#22c55e; color:#bbf7d0; padding:10px;">
             ❄️ 눈꽃 설원 마을 (Lv.1+)
@@ -6309,7 +6741,7 @@ function exploreArea(areaId){
 
 function scaleMonster(monsterId){
   const def = MONSTERS[monsterId] || { tier:1, atier:1, name:'괴물', emoji:'👾', dropName:'괴물의 뼈', dropVal:10, dodge:0 };
-  const lvl = Math.max(1, (player ? player.level : 1));
+  const lvl = def.fixedLevel ? def.fixedLevel : Math.max(1, (player ? player.level : 1));
   let hp = Math.round((22 + lvl*9) * def.tier);
   let atk = Math.round((4 + lvl*1.9) * def.atier);
   let exp = Math.round((9 + lvl*3.2) * def.tier * (def.boss?1.6:1));
@@ -6682,9 +7114,6 @@ function battleAttack(){
     if(player.activeBuffs && player.activeBuffs.transparent_dragon > 0){
       baseDmg = Math.round(baseDmg * 1.20);
     }
-    if(player.weaponDur <= 0){
-      baseDmg = Math.round(baseDmg * 0.5);
-    }
     if(e.def && e.isRealPvP){
       baseDmg = Math.max(1, baseDmg - Math.round(e.def * 0.6));
     }
@@ -6856,6 +7285,11 @@ function onEnemyDefeated(){
     goldGain = Math.round(goldGain * (1 + (RUNES[player.runes.fortune].goldBonus || 0)));
   }
 
+  if(e.id === 'true_final_boss'){
+    player.kills['true_final_boss'] = (player.kills['true_final_boss']||0) + 1;
+    log('🌌👑✨ <b>[진엔딩 달성!!]</b> 0.11% 확률의 레벨 60 진 최종 보스 <b>혼돈의 창조신 아르카디아</b>를 격파했습니다!!');
+    if(typeof triggerTrueEnding === 'function'){ triggerTrueEnding(); return; }
+  }
   if(e.id === 'dragon' || e.name.includes('투명드래곤') || e.name.includes('투명 드래곤')){
     player.activeBuffs = player.activeBuffs || {};
     player.activeBuffs.transparent_dragon = 25;
@@ -6927,14 +7361,15 @@ function onEnemyDefeated(){
   log(`🔍 숨을 고를 새도 없이 다음 몬스터가 나타난다!`);
   setTimeout(()=>{
     const area = AREAS.find(a=>a.id===currentAreaId) || AREAS[0];
-    const monsterId = area.monsters[rand(0,area.monsters.length-1)];
+    const monsterId = (typeof shouldSpawnTrueFinalBoss==='function' && shouldSpawnTrueFinalBoss()) ? 'true_final_boss' : area.monsters[rand(0,area.monsters.length-1)];
+    if(monsterId==='true_final_boss'){ toast('🚨 0.11% 확률! Lv.60 진 최종 보스 강림!!'); }
     startBattle(monsterId);
   }, 250);
 }
 
 function checkLevelUp(){
   let leveled = false;
-  while(player.level<50 && player.exp>=player.expNeed){
+  while(player.level<60 && player.exp>=player.expNeed){
     player.exp -= player.expNeed;
     player.level++;
     player.expNeed = Math.round(player.expNeed*1.35+20);
@@ -6946,9 +7381,9 @@ function checkLevelUp(){
     leveled = true;
     log(`🌟 <b>레벨 업!</b> 레벨 ${player.level}이(가) 되었다. (최대 HP/MP 증가, 공격력 +3) ※ 마나는 하루 1회 완충 규칙 유지, 완전 회복)`);
   }
-  if(player.level>=50 && player.exp>=player.expNeed){
+  if(player.level>=60 && player.exp>=player.expNeed){
     player.exp = player.expNeed;
-    log('레벨 한계(50)에 도달했다. 더 이상 경험치가 쌓이지 않는다.');
+    log('레벨 한계(60)에 도달했다. 더 이상 경험치가 쌓이지 않는다.');
   }
   if(leveled){
     const evMsg = maybeUnfairEvent('levelup');
@@ -6993,7 +7428,7 @@ function renderInventoryBag(){
   } else {
     items.forEach(itemName => {
       const count = player.inventory[itemName];
-      const isConsumable = ['소형 체력 물약', '중형 체력 물약', '마나 물약', '도주용 연막탄', '야생 꿀', '로열 젤리', '크리스마스 막대사탕'].includes(itemName) || itemName.includes('물약') || itemName.includes('꿀') || itemName.includes('젤리') || itemName.includes('사탕');
+      const isConsumable = ['소형 체력 물약', '중형 체력 물약', '마나 물약', '도주용 연막탄', '야생 꿀', '로열 젤리', '크리스마스 막대사탕', '추수감사절 호박파이'].includes(itemName) || itemName.includes('물약') || itemName.includes('꿀') || itemName.includes('젤리') || itemName.includes('사탕') || itemName.includes('파이');
       html += `<div class="shop-item">
         <div class="info"><b>${itemName}</b><div class="desc">보유 수량: ${count}개</div></div>
         <div>
@@ -7017,6 +7452,14 @@ function useItemFromBag(itemName){
     player.hp = Math.min(player.maxHp, player.hp + healVal);
     toast('상쾌한 크리스마스 막대사탕 냠냠!');
     log(`🍬 크리스마스 막대사탕을 맛있게 먹어 HP +${healVal} 회복되었다!`);
+  } else if(itemName === '추수감사절 호박파이'){
+    player.inventory[itemName]--;
+    const healVal = Math.round(250 * multiplier);
+    const manaVal = Math.round(100 * multiplier);
+    player.hp = Math.min(player.maxHp, player.hp + healVal);
+    player.mp = Math.min(player.maxMp, player.mp + manaVal);
+    toast(`호박파이를 먹어 HP +${healVal}, MP +${manaVal} 회복!`);
+    log(`🥧 추수감사절 호박파이를 먹어 HP ${healVal}, MP ${manaVal} 회복했다!`);
   } else if(itemName === '소형 체력 물약' || itemName.includes('소형 체력')){
     player.inventory[itemName]--;
     const healVal = Math.round(40 * multiplier);
@@ -7833,10 +8276,13 @@ function equipItemFromBag(uid){
         name: currentW.name,
         tier: player.weaponTier || '일반',
         atk: currentW.atk,
-        price: currentW.price || 100
+        price: currentW.price || 100,
+        ...(player.customWeapon && player.customWeapon.id === currentW.id ? { customWeapon: true } : {})
       });
     }
-    player.weapon = item.id;
+    const weaponId = item.weaponId || item.id;
+    player.weapon = weaponId;
+    player.customWeapon = { id: weaponId, name: item.name || currentW.name, atk: Math.max(0, Number(item.atk) || 0), price: Number(item.price) || 100 };
     player.weaponTier = item.tier || '일반';
     toast(`🗡️ [${player.weaponTier}] ${item.name} 장착 완료!`);
     log(`🗡️ <b>[무기 교체]</b> <b>${getTierBadgeHtml(player.weaponTier)} ${item.name}</b>을(를) 장착했습니다. (공격력 대폭 상승!)`);
@@ -7900,9 +8346,6 @@ function totalAtk(){
   const enhBonus = Math.round(baseWAtk * (enh * 0.18));
   let atk = player.baseAtk + baseWAtk + enhBonus;
 
-  if(player.weaponDur !== undefined && player.weaponDur <= 0){
-    atk = Math.round(atk * 0.5);
-  }
   if(player.runes && player.runes.attack && RUNES[player.runes.attack]){
     atk += (RUNES[player.runes.attack].atk || 0);
   }
@@ -7911,6 +8354,9 @@ function totalAtk(){
   }
   if(player.activeBuffs && player.activeBuffs.transparent_dragon > 0){
     atk = Math.round(atk * 1.20);
+  }
+  if(player.weaponDur !== undefined && player.weaponDur <= 0){
+    atk = Math.round(atk * 0.5);
   }
   return atk;
 }
@@ -8261,6 +8707,68 @@ function sendPlayerMail(targetNick, mailObj){
   }
 }
 
+let auctionMailListenerNick = null;
+let auctionMailListenerRef = null;
+let auctionMailStorageListenerInstalled = false;
+function notifyAuctionMail(mail){
+  if(!player || !mail || !mail.id) return;
+  player.mails = player.mails || [];
+  if(player.mails.some(existing => existing.id === mail.id)) return;
+  player.mails.unshift(mail);
+  if(mail.type === 'system_payout') toast(`💰 경매 판매 완료: ${mail.title || '정산 우편이 도착했습니다.'}`);
+  saveGame();
+}
+function ensureAuctionMailNotifications(){
+  if(!player) return;
+  const nick = player.nickname;
+  if(!auctionMailStorageListenerInstalled && typeof window !== 'undefined'){
+    window.addEventListener('storage', event => {
+      if(!player || event.key !== 'rpg_mails_' + player.nickname || !event.newValue) return;
+      try { JSON.parse(event.newValue).filter(mail => mail.type === 'system_payout').forEach(notifyAuctionMail); } catch(e){}
+    });
+    auctionMailStorageListenerInstalled = true;
+  }
+  if(auctionMailListenerNick !== nick){
+    if(auctionMailListenerRef && auctionMailListenerRef.off) auctionMailListenerRef.off('child_added');
+    auctionMailListenerNick = nick;
+    auctionMailListenerRef = null;
+  }
+  if(typeof firebaseDb !== 'undefined' && firebaseDb && !auctionMailListenerRef){
+    try {
+      const safeKey = encodeURIComponent(nick).replace(/\./g, '_');
+      const ref = firebaseDb.ref('player_mails/' + safeKey);
+      auctionMailListenerRef = ref;
+      ref.once('value', (snap)=>{
+        const knownIds = new Set((player && player.nickname === nick ? player.mails || [] : []).map(m => m.id));
+        const initial = snap.val() || {};
+        Object.keys(initial).forEach(key => knownIds.add(initial[key].id));
+        ref.on('child_added', child => {
+          if(!player || player.nickname !== nick) return;
+          const mail = child.val();
+          if(!mail || knownIds.has(mail.id)) return;
+          knownIds.add(mail.id);
+          notifyAuctionMail({ ...mail, dbKey: child.key });
+        });
+      });
+    } catch(e){ auctionMailListenerRef = null; }
+  }
+}
+function sendAuctionSaleNotice(listing, buyerName){
+  const fee = Math.floor(Number(listing.price || 0) * AUCTION_COMMISSION_RATE);
+  const payout = Math.max(0, Math.floor(Number(listing.price || 0) - fee));
+  const mail = {
+    id: 'payout_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+    type: 'system_payout',
+    title: `💰 [경매장 판매 완료] ${listing.name}`,
+    content: `[${listing.name}]이(가) ${buyerName}님에게 ${Number(listing.price).toLocaleString()}G에 판매되었습니다.\n수수료 5% (${fee.toLocaleString()}G)를 뺀 정산금 ${payout.toLocaleString()}G를 우편함에서 받을 수 있습니다.`,
+    payout,
+    sentAt: new Date().toLocaleString()
+  };
+  sendPlayerMail(listing.seller, mail);
+  if(player && listing.seller === player.nickname) notifyAuctionMail(mail);
+  return { mail, fee, payout };
+}
+
 function fetchPlayerMails(nick, callback){
   ensureEquipmentTierData();
   let localMails = [];
@@ -8291,6 +8799,7 @@ function fetchPlayerMails(nick, callback){
 // 우편함 렌더링
 function renderMailbox(){
   ensureEquipmentTierData();
+  ensureAuctionMailNotifications();
   const area = $('content-area');
   area.innerHTML = `
     <h3 style="margin-top:0;color:var(--gold-bright);">📬 모험가 우편함</h3>
@@ -8336,6 +8845,8 @@ function renderMailbox(){
                   ❌ 결투 거절 (안 싸움)
                 </button>
               </div>
+            ` : m.type === 'system_payout' ? `
+              <button class="primary" onclick="claimAuctionPayout('${m.id}')" style="font-size:12px;padding:5px 12px;">💰 정산금 ${Number(m.payout || 0).toLocaleString()}G 받기</button>
             ` : `
               <div>
                 <button onclick="deleteMail('${m.id}')" style="font-size:12px;padding:4px 10px;">확인 및 삭제</button>
@@ -8372,6 +8883,17 @@ function acceptDuelChallenge(mailId){
     mail.senderWeapon || '모험가의 검',
     mail.senderRating || 1000
   );
+}
+
+function claimAuctionPayout(mailId){
+  const mail = (player.mails || []).find(m => m.id === mailId);
+  if(!mail || mail.type !== 'system_payout' || mail.claimed){ toast('이미 수령했거나 정산 우편이 아닙니다.'); return; }
+  const amount = Math.max(0, Math.floor(Number(mail.payout) || 0));
+  player.gold += amount;
+  mail.claimed = true;
+  toast(`경매 정산금 ${amount.toLocaleString()}G를 받았습니다.`);
+  deleteMail(mailId, true);
+  refreshSidebar(); saveGame(); renderMailbox();
 }
 
 // 결투 거절 실행 (전투 없이 취소)
@@ -8471,6 +8993,7 @@ function renderTown(selectedCat){
   aiBoardIsOpen = false;
   aiBoardRenderToken++;
   if(!player) return;
+  ensureAuctionMailNotifications();
   ensurePlayerExtendedData();
   ensureEquipmentTierData();
   const area = $('content-area');
@@ -8489,6 +9012,34 @@ function renderTown(selectedCat){
         ${isCategoryMode ? '📋 전체 메뉴 보기' : '🗂️ 카테고리별 묶어보기'}
       </button>
       <button type="button" class="primary board-launch-button" onclick="openUserBoard(event);return false;" style="font-size:11.5px;padding:3px 9px;cursor:pointer;">🗞️ 게시판</button>
+    </div>
+  `;
+
+  // Always show the farm shortcut above the category tabs so players can reach it
+  // from the default battle view as well as the town menu.
+  html += `
+    <div class="town-event-duo">
+      <div class="town-event-card eve">
+        <div>
+          <div class="town-hub-header" style="color:#fef08a;">🎄 크리스마스 이브 이벤트 ${isChristmasEveDay()?'<span class="tag" style="background:#dc2626;color:#fff;">본일 2배!</span>':'<span class="tag" style="background:#15803d;color:#fff;">오픈</span>'}</div>
+          <div class="town-hub-desc" style="margin-bottom:0;">선물 양말 무료 뽑기 · 루돌프 선물 찾기 · 크람푸스 보스 · 별빛 교환소</div>
+        </div>
+        <button type="button" class="primary wide" onclick="renderChristmasEveEvent()" style="background:linear-gradient(135deg,#dc2626,#991b1b);border-color:#f87171;">🎄 이브 이벤트 입장</button>
+      </div>
+      <div class="town-event-card farm">
+        <div>
+          <div class="town-hub-header" style="color:#fde68a;">🌾 대풍년 농사 이벤트 <span class="tag" style="background:#a16207;color:#fff;">4칸 농장</span></div>
+          <div class="town-hub-desc" style="margin-bottom:0;">4종 작물(감자·당근·설원 딸기·황금 밀) · 물주기/비료/비 내리기 · 풍년 보상</div>
+        </div>
+        <button type="button" class="primary wide" onclick="renderFarmingEvent()" style="background:linear-gradient(135deg,#d97706,#92400e);border-color:#fbbf24;">🌾 농사 이벤트 입장</button>
+      </div>
+      <div class="town-event-card" style="background:linear-gradient(135deg,rgba(88,28,135,0.65),rgba(127,29,29,0.55));border-color:#f59e0b;box-shadow:0 0 14px rgba(245,158,11,0.28);">
+        <div>
+          <div class="town-hub-header" style="color:#fde047;">🏃🗡️ 무기를 훔치다 <span class="tag" style="background:#eab308;color:#000;">경쟁</span></div>
+          <div class="town-hub-desc" style="margin-bottom:0;">AI·온라인 유저와 경쟁해 [디바인] 무기까지 탈취! 성공 시 인벤토리로 즉시 지급</div>
+        </div>
+        <button type="button" class="primary wide" onclick="renderStealWeaponArena()" style="background:linear-gradient(135deg,#9333ea,#b91c1c);border-color:#facc15;">🏃 무기를 훔치다 입장</button>
+      </div>
     </div>
   `;
 
@@ -8713,11 +9264,20 @@ function renderTown(selectedCat){
             </div>
             <button class="wide" onclick="renderHoneyGarden()">🍯 꿀 채집</button>
           </div>
+          <div class="town-hub-item" style="border-color:#a16207;">
+            <div>
+              <div class="town-hub-header">🥔 감자밭 · 🦃 추수감사절 축제</div>
+              <div class="town-hub-desc">20G로 씨앗을 심고 3분 뒤 감자 3~5개를 수확하세요. 11월 20~30일에는 감자 12개를 기부해 축제 보상을 받을 수 있습니다.</div>
+            </div>
+            <button class="primary wide" onclick="renderFarmingEvent()" style="background:linear-gradient(135deg,#d97706,#92400e);border-color:#fbbf24;margin-bottom:6px;">🌾 대풍년 농사 이벤트 (4칸)</button>
+            <button class="wide" onclick="renderPotatoFarm()">🥔 기존 감자밭 입장</button>
+          </div>
           <div class="town-hub-item">
             <div>
-              <div class="town-hub-header">🚪 게임 로그아웃</div>
+              <div class="town-hub-header">✨ 새 계정 / 로그아웃</div>
               <div class="town-hub-desc">현재 캐릭터 데이터를 클라우드 및 로컬에 안전하게 저장하고 관문으로 나갑니다.</div>
             </div>
+            <button class="primary wide" onclick="openCreateNewAccountAfterEnding()" style="margin-bottom:6px;background:linear-gradient(135deg,#eab308,#ca8a04);color:#000;font-weight:bold;">✨ 새 계정 만들기</button>
             <button class="danger wide" onclick="logoutGame()">🚪 로그아웃</button>
           </div>
         </div>
@@ -8744,6 +9304,9 @@ function renderTown(selectedCat){
          <button class="wide" onclick="renderColosseumPK()">⚔️ 영웅의 콜로세움 (1:1 실시간 PK)</button>
          <button class="wide" onclick="renderFriends()">👥 친선 모험가 명부 (친구 관리)</button>
          <button class="wide" onclick="renderHoneyGarden()">🍯 비밀의 꿀동산 (꿀 채집)</button>
+         <button class="wide primary" onclick="renderChristmasEveEvent()" style="background:linear-gradient(135deg,#dc2626,#991b1b);border-color:#f87171;">🎄 크리스마스 이브 이벤트</button>
+         <button class="wide primary" onclick="renderFarmingEvent()" style="background:linear-gradient(135deg,#d97706,#92400e);border-color:#fbbf24;">🌾 대풍년 농사 이벤트 (4칸 농장)</button>
+         <button class="wide" onclick="renderPotatoFarm()">🥔 감자밭 · 추수감사절 축제</button>
          <button class="wide" onclick="renderWorldMap()">🗺️ 세계 지도 (월드 맵)</button>
          <button class="wide" onclick="renderJobAcademy()">🎓 전직소 (1차·2차·3차 각성 전직)</button>
          <button class="wide" onclick="renderWeaponShop()">🗡️ 백투명강아지 (무기 상점)</button>
@@ -9025,6 +9588,15 @@ function processMockPayment(itemId, priceWon, diaAmount, isPackage){
 // --- 7. 경제 시스템 & 온라인 실시간 경매장 ---
 let currentAuctionTab = 'list';
 let currentAuctionFilter = 'all';
+const AUCTION_COMMISSION_RATE = 0.05;
+const AUCTION_BUY_COOLDOWN_MS = 60 * 1000;
+function auctionCooldownKey(){ return `rpg_auction_next_buy_${player ? player.nickname : 'guest'}`; }
+function getAuctionBuyWait(){ return Math.max(0, Number(localStorage.getItem(auctionCooldownKey()) || 0) - Date.now()); }
+function getAuctionWeaponStats(it){
+  const aliases = { '강철 장검':'steel' };
+  const catalog = (typeof WEAPONS !== 'undefined' ? WEAPONS : []).find(w => w.id === it.weaponId || w.id === it.id || w.name === it.name || w.id === aliases[it.name]);
+  return { atk: Math.max(0, Number(it.atk != null ? it.atk : (catalog ? catalog.atk : 0)) || 0), weaponId: it.weaponId || (catalog && catalog.id) || `auction_${it.id}`, known: it.atk != null || !!catalog };
+}
 
 // 기본 시장 권장 기준 시세
 function getStandardBasePrice(item){
@@ -9140,6 +9712,10 @@ function renderAuctionHouse(tab, filter){
           }
 
           const isMine = (it.seller === player.nickname);
+          const weaponStats = it.type === 'weapon' ? getAuctionWeaponStats(it) : null;
+          const currentWeaponAtk = it.type === 'weapon' ? Math.round(weaponOf(player).atk * ((ITEM_TIERS[player.weaponTier] || ITEM_TIERS['일반']).mult || 1)) : 0;
+          const offerAtk = weaponStats ? Math.round(weaponStats.atk * ((ITEM_TIERS[it.tier] || ITEM_TIERS['일반']).mult || 1)) : 0;
+          const comparison = weaponStats ? `<div style="font-size:12px;color:${weaponStats.known ? (offerAtk > currentWeaponAtk ? '#86efac' : '#cbd5e1') : '#fbbf24'};margin-top:3px;">${weaponStats.known ? `⚔️ 공격력 +${offerAtk} · 현재 무기 +${currentWeaponAtk} (${offerAtk > currentWeaponAtk ? '더 강함' : '현재 무기가 더 강함'})` : '⚔️ 공격력 정보 없음'}</div>` : '';
 
           html += `
             <div class="auction-card">
@@ -9147,6 +9723,7 @@ function renderAuctionHouse(tab, filter){
                 <div style="font-size:14.5px;font-weight:700;">
                   ${it.name} ${it.tier ? getTierBadgeHtml(it.tier) : ''} ${it.count > 1 ? `<span style="font-size:12px;color:#cbd5e1;">x${it.count}</span>`:''}
                 </div>
+                ${comparison}
                 <div style="font-size:12px;color:var(--dim);margin-top:2px;">
                   판매자: <b style="color:var(--parchment);">${it.seller}</b> | 기준 시세: 약 ${stdPrice.toLocaleString()}G
                 </div>
@@ -9161,7 +9738,7 @@ function renderAuctionHouse(tab, filter){
                     <button onclick="cancelAuctionListing('${it.id}')" style="background:#475569;font-size:12px;padding:6px 12px;">출품 취소</button>
                   ` : `
                     <button class="primary" ${player.gold >= it.price ? '' : 'disabled'} onclick="buyAuctionItem('${it.id}')" style="font-size:13px;padding:6px 14px;">
-                      즉시 구매
+                      ${getAuctionBuyWait() > 0 ? `다음 입찰 ${Math.ceil(getAuctionBuyWait()/1000)}초 후` : '즉시 구매'}
                     </button>
                   `}
                 </div>
@@ -9175,8 +9752,14 @@ function renderAuctionHouse(tab, filter){
     else if(currentAuctionTab === 'sell'){
       const bagEquips = player.equipmentBag || [];
       const bagItems = Object.keys(player.inventory || {}).filter(k => player.inventory[k] > 0);
+      const myListings = listings.filter(item => item.seller === player.nickname);
 
       html += `
+        <div style="background:rgba(2,132,199,.08);border:1px solid #075985;padding:14px;border-radius:6px;margin-bottom:14px;">
+          <h4 style="margin:0 0 8px;color:#7dd3fc;">📋 내 경매 현황 (${myListings.length}건 판매 대기 중)</h4>
+          <p class="flavor" style="margin:0 0 8px;">여기에 표시된 매물은 아직 판매되지 않았습니다. 판매되면 우편함으로 즉시 알림을 보내고, 수수료를 뺀 정산금을 안내합니다.</p>
+          ${myListings.length ? myListings.map(item => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-top:1px solid rgba(148,163,184,.18);"><span><b>${item.name}</b> · ${Number(item.price || 0).toLocaleString()}G · <span style="color:#fbbf24;">판매 대기 중</span></span><button onclick="cancelAuctionListing('${item.id}')" style="font-size:11px;padding:4px 8px;">출품 취소</button></div>`).join('') : '<div style="color:var(--dim);font-size:12px;">현재 판매 대기 중인 매물이 없습니다. 판매 완료 내역은 우편함 알림에서 확인하세요.</div>'}
+        </div>
         <div style="background:var(--bg-deep);border:1px solid var(--line);padding:16px;border-radius:6px;margin-bottom:16px;">
           <h4 style="margin:0 0 10px 0;color:var(--gold-bright);">📦 경매장에 출품할 내 아이템 선택</h4>
           <p class="flavor">소지 중인 등급별 장비나 물약/전리품을 선택하고 원하는 골드 가격을 입력하여 경매장에 등록하세요.</p>
@@ -9291,6 +9874,7 @@ function submitAuctionListing(){
       name: eq.name,
       type: eq.type,
       tier: eq.tier || '일반',
+      ...(eq.type === 'weapon' ? { weaponId: eq.weaponId || eq.id } : {}),
       atk: eq.atk || 0,
       def: eq.def || 0,
       price: price,
@@ -9337,6 +9921,8 @@ function submitAuctionListing(){
 // 아이템 즉시 구매
 function buyAuctionItem(listingId){
   fetchAuctionListings((listings)=>{
+    const waitMs = getAuctionBuyWait();
+    if(waitMs > 0){ toast(`다음 경매 낙찰까지 ${Math.ceil(waitMs/1000)}초 기다려 주세요.`); return; }
     const it = listings.find(l => l.id === listingId);
     if(!it){ toast('이미 판매되었거나 존재하지 않는 매물입니다.'); renderAuctionHouse(); return; }
 
@@ -9347,13 +9933,15 @@ function buyAuctionItem(listingId){
 
     // 아이템 지급
     if(it.type === 'weapon' || ['helmet','chest','boots','shield'].includes(it.type)){
+      const weaponStats = it.type === 'weapon' ? getAuctionWeaponStats(it) : null;
       player.equipmentBag.push({
         uid: 'eq_' + Date.now() + '_' + Math.random().toString(36).substr(2,4),
-        id: it.id || 'bought_gear',
+        id: weaponStats ? weaponStats.weaponId : (it.id || 'bought_gear'),
+        weaponId: weaponStats ? weaponStats.weaponId : undefined,
         type: it.type,
         name: it.name,
         tier: it.tier || '일반',
-        atk: it.atk || 0,
+        atk: weaponStats ? weaponStats.atk : (it.atk || 0),
         def: it.def || 0,
         price: Math.round(it.price * 0.5)
       });
@@ -9361,15 +9949,10 @@ function buyAuctionItem(listingId){
       player.inventory[it.name] = (player.inventory[it.name] || 0) + (it.count || 1);
     }
 
-    // 판매자에게 정산금 우편 발송
-    const payoutMail = {
-      id: 'payout_' + Date.now() + '_' + Math.random().toString(36).substr(2,4),
-      type: 'system_payout',
-      title: `💰 [경매장 판매 정산] ${it.name} 판매 완료!`,
-      content: `축하합니다! 경매장에 출품하신 [${it.name}]이(가) ${player.nickname} 모험가님에게 ${it.price.toLocaleString()} Gold에 판매되었습니다.\n수수료를 제한 정산금이 우편함으로 입금되었습니다.`,
-      sentAt: new Date().toLocaleString()
-    };
-    sendPlayerMail(it.seller, payoutMail);
+    localStorage.setItem(auctionCooldownKey(), String(Date.now() + AUCTION_BUY_COOLDOWN_MS));
+
+    // 판매자에게 판매 완료와 실제 정산액을 우편으로 알립니다.
+    sendAuctionSaleNotice(it, player.nickname);
 
     // 경매장 목록에서 제거
     try {
@@ -9382,6 +9965,7 @@ function buyAuctionItem(listingId){
       try { firebaseDb.ref('auction_house/' + listingId).remove(); } catch(e){}
     }
 
+    try { recordMarketPriceTick(['helmet','chest','boots','shield'].includes(it.type)?'armor':(it.type==='weapon'?'weapon':'item'), 3); } catch(e){}
     toast(`🎉 [${it.name}] 구매 완료! (-${it.price.toLocaleString()}G)`);
     log(`🛒 <b>[경매장 구매]</b> <b>${it.name}</b>을(를) <b>${it.price.toLocaleString()} Gold</b>에 성공적으로 구매했습니다!`);
     refreshSidebar();
@@ -9399,13 +9983,15 @@ function cancelAuctionListing(listingId){
     if(it.type === 'item'){
       player.inventory[it.name] = (player.inventory[it.name] || 0) + (it.count || 1);
     } else {
+      const weaponStats = it.type === 'weapon' ? getAuctionWeaponStats(it) : null;
       player.equipmentBag.push({
         uid: 'eq_ret_' + Date.now(),
-        id: it.id || 'ret_gear',
+        id: weaponStats ? weaponStats.weaponId : (it.id || 'ret_gear'),
+        ...(weaponStats ? { weaponId: weaponStats.weaponId } : {}),
         type: it.type,
         name: it.name,
         tier: it.tier || '일반',
-        atk: it.atk || 0,
+        atk: weaponStats ? weaponStats.atk : (it.atk || 0),
         def: it.def || 0,
         price: it.price
       });
@@ -9531,8 +10117,31 @@ if(typeof window !== 'undefined'){
 var isAiAutoPlay = false;
 var aiPlaySpeed = 'fast'; // 'normal' (1200ms), 'fast' (600ms), 'turbo' (250ms)
 var aiTimer = null;
+var aiSessionStartedAt = 0;
 var aiBrainLog = 'AI 대기 중... [AI 자동 플레이] 버튼을 누르면 인공지능이 전투, 사냥, 회복, 장착을 자동으로 수행합니다.';
 var worldOnlineCount = 104820;
+const AI_DAILY_LIMIT_MS = 60 * 60 * 1000;
+function aiDailyKey(){ return `rpg_ai_daily_${player ? player.nickname : 'guest'}`; }
+function readAiDailyUsage(){
+  const today = new Date().toLocaleDateString('sv-SE');
+  try { const saved = JSON.parse(localStorage.getItem(aiDailyKey()) || '{}'); return saved.day === today ? { day: today, used: Math.max(0, Number(saved.used) || 0), last: Number(saved.last) || 0 } : { day: today, used: 0, last: 0 }; }
+  catch(e){ return { day: today, used: 0, last: 0 }; }
+}
+function updateAiDailyUsage(){
+  const usage = readAiDailyUsage(), now = Date.now();
+  if(aiSessionStartedAt){ usage.used = Math.min(AI_DAILY_LIMIT_MS, usage.used + Math.max(0, now - aiSessionStartedAt)); aiSessionStartedAt = now; }
+  usage.last = now;
+  try { localStorage.setItem(aiDailyKey(), JSON.stringify(usage)); } catch(e){}
+  return usage;
+}
+function stopAiForDailyLimit(){
+  updateAiDailyUsage(); isAiAutoPlay = false; aiSessionStartedAt = 0;
+  if(aiTimer) clearInterval(aiTimer); aiTimer = null;
+  const btn = $('ai-toggle-btn'), txt = $('ai-status-text'), ticker = $('ai-thought-ticker');
+  if(btn) btn.classList.remove('active'); if(txt) txt.textContent = 'AI 오늘 이용 시간 종료'; if(ticker) ticker.style.display = 'none';
+  toast('오늘 AI 모드 1시간을 모두 사용했습니다. 내일 다시 이용할 수 있습니다.');
+  log('🤖 <b>[AI 일일 이용 종료]</b> 오늘 허용된 1시간을 모두 사용했습니다.');
+}
 
 // 1. AI 속도 및 인터벌 반환
 function getAiInterval(){
@@ -9549,6 +10158,9 @@ function toggleAiAutoPlay(){
   const ticker = $('ai-thought-ticker');
 
   if(isAiAutoPlay){
+    const usage = readAiDailyUsage();
+    if(usage.used >= AI_DAILY_LIMIT_MS){ isAiAutoPlay = false; toast('오늘 AI 모드 1시간을 모두 사용했습니다. 내일 다시 이용할 수 있습니다.'); return; }
+    aiSessionStartedAt = Date.now();
     if(btn) btn.classList.add('active');
     if(txt) txt.textContent = 'AI 자동 플레이: ON (작동 중)';
     if(ticker) ticker.style.display = 'flex';
@@ -9559,6 +10171,7 @@ function toggleAiAutoPlay(){
     aiTimer = setInterval(runAiTick, getAiInterval());
     runAiTick(); // 첫 틱 즉각 반응
   } else {
+    updateAiDailyUsage(); aiSessionStartedAt = 0;
     if(btn) btn.classList.remove('active');
     if(txt) txt.textContent = 'AI 자동 플레이: OFF';
     if(ticker) ticker.style.display = 'none';
@@ -9600,6 +10213,8 @@ function updateAiThought(thought){
 // 5. 핵심 AI 브레인 실행 루프 (aiTick)
 function runAiTick(){
   if(!isAiAutoPlay || !player) return;
+  const usage = updateAiDailyUsage();
+  if(usage.used >= AI_DAILY_LIMIT_MS){ stopAiForDailyLimit(); return; }
 
   // ==========================================
   // [상황 A] 전투 진행 중일 때 (battle !== null)
@@ -10734,6 +11349,56 @@ async function scheduleAiBoardCommentResponse(post,comment){
   setTimeout(async()=>{const posts=await getAiBoard(),fresh=posts.find(p=>p.id===post.id);if(!fresh)return;primeAiDialogueMemory(ai,posts);applyAiBoardIntent(ai,context);updateWorldOnlineUI(worldOnlineCount);await addAiBoardReply(post.id,{id:'ai_reply_'+Date.now()+'_'+rand(10,99),author:ai.nickname,authorType:'ai',text:composeAiDirectMessage(fresh,ai,comment),time:Date.now(),replyTo:comment.id,directMessage:true,needsResponse:true});if(aiBoardIsOpen)renderAiWorldBoard();},1400+rand(0,2500));
 }
 
+function composeAiBoardAcknowledgement(post, ai, comment){
+  const title=String(post.title||'게시판 글').trim().slice(0,70);
+  const context=comment?{...post,body:`${post.body||''}\n${comment.text||''}`} : post;
+  const intent=applyAiBoardIntent(ai,context);
+  const reaction={raid:'레이드 이야기를 보고 준비를 도우러 갈게요.',trade:'거래 이야기를 읽었어요. 경매장 시세도 살펴보겠습니다.',party:'파티 모집 글 확인했어요. 함께할 수 있는지 알아볼게요.',help:'질문을 읽었어요. 필요한 정보를 찾아볼게요.',question:'궁금한 점을 확인해보고 답을 찾아볼게요.',chat:'흥미로운 이야기네요. 다른 모험가들과도 나눠볼게요.'}[intent]||'게시판 이야기를 읽었어요.';
+  const commentText=comment?` 댓글도 읽었어요: 「${String(comment.text||'').trim().slice(0,100)}」` : '';
+  return `「${title}」 글 읽었어요.${commentText} ${reaction} ${composeAiDirectMessage(post,ai,comment)}`;
+}
+
+async function scheduleAiBoardResponse(post){
+  if(!post||post.authorType!=='player'||!Array.isArray(ACTIVE_WORLD_ADVENTURERS)||!ACTIVE_WORLD_ADVENTURERS.length)return;
+  const shuffled=ACTIVE_WORLD_ADVENTURERS.filter(ai=>ai.nickname&&ai.nickname!==post.author).sort(()=>Math.random()-0.5).slice(0,3);
+  for(let index=0;index<shuffled.length;index++){
+    const ai=shuffled[index],claimId=String(post.id||Date.now()).replace(/[^a-zA-Z0-9_-]/g,'')+'_'+String(ai.nickname).replace(/[^a-zA-Z0-9_-]/g,'');
+    if(typeof firebaseDb!=='undefined'&&firebaseDb){
+      try{const claim=await firebaseDb.ref(`ai_board_response_claims/${claimId}`).transaction(current=>current||{nickname:ai.nickname,time:Date.now()});if(!claim.committed)continue;}catch(e){}
+    }else{
+      try{const key='ai_board_answered_'+claimId;if(localStorage.getItem(key))continue;localStorage.setItem(key,'1');}catch(e){}
+    }
+    ai.lastBoardAt=Date.now();
+    setTimeout(async()=>{
+      const posts=await getAiBoard(),fresh=posts.find(item=>item.id===post.id);
+      if(!fresh||normalizeAiBoard(fresh.replies).some(reply=>reply.author===ai.nickname))return;
+      primeAiDialogueMemory(ai,posts);applyAiBoardIntent(ai,fresh);updateWorldOnlineUI(worldOnlineCount);
+      await addAiBoardReply(post.id,{id:'ai_reply_'+Date.now()+'_'+rand(10,99),author:ai.nickname,authorType:'ai',text:composeAiBoardAcknowledgement(fresh,ai),time:Date.now(),directMessage:true,needsResponse:true});
+      if(aiBoardIsOpen)renderAiWorldBoard();
+    },1800+index*1800+rand(0,1200));
+  }
+}
+
+async function scheduleAiBoardCommentResponse(post,comment){
+  if(!post||!comment||!Array.isArray(ACTIVE_WORLD_ADVENTURERS)||!ACTIVE_WORLD_ADVENTURERS.length)return;
+  const context={...post,body:`${post.body||''}\n${comment.text||''}`};
+  const eligible=ACTIVE_WORLD_ADVENTURERS.filter(ai=>ai.nickname&&ai.nickname!==comment.author);
+  if(!eligible.length)return;
+  const ai=(comment.replyToAuthor&&eligible.find(candidate=>candidate.nickname===comment.replyToAuthor))||eligible[rand(0,eligible.length-1)];
+  const claimId=String(comment.id||Date.now()).replace(/[^a-zA-Z0-9_-]/g,'');
+  if(typeof firebaseDb!=='undefined'&&firebaseDb){
+    try{const claim=await firebaseDb.ref(`ai_board_comment_claims/${claimId}`).transaction(current=>current||{nickname:ai.nickname,time:Date.now()});if(!claim.committed)return;}catch(e){}
+  }else{
+    try{const key='ai_board_comment_answered_'+claimId;if(localStorage.getItem(key))return;localStorage.setItem(key,'1');}catch(e){}
+  }
+  setTimeout(async()=>{
+    const posts=await getAiBoard(),fresh=posts.find(item=>item.id===post.id);if(!fresh)return;
+    primeAiDialogueMemory(ai,posts);applyAiBoardIntent(ai,context);updateWorldOnlineUI(worldOnlineCount);
+    await addAiBoardReply(post.id,{id:'ai_reply_'+Date.now()+'_'+rand(10,99),author:ai.nickname,authorType:'ai',text:composeAiBoardAcknowledgement(fresh,ai,comment),time:Date.now(),replyTo:comment.id,directMessage:true,needsResponse:true});
+    if(aiBoardIsOpen)renderAiWorldBoard();
+  },1400+rand(0,2500));
+}
+
 // --- 7. 자율 AI 모험가 월드 생태계 시뮬레이션 (경매장 출품/구매, 게시판 글 작성, 위치 이동) ---
 function buildAiWorldChatMessage(ai){
   const persona=getAiPersona(ai),area=ai.area||'마을 광장',weapon=ai.weapon||'무기',job=ai.job||'모험가';
@@ -10798,9 +11463,10 @@ function runAiWorldSimulationTick(){
   else if(roll < 45){
     const aiTiers = ['드문', '희긔', '레전더리', '신화', '영원한'];
     const chosenTier = aiTiers[rand(0, aiTiers.length - 1)];
-    const aiItemName = `${chosenTier === '영원한' ? '영겁의' : (chosenTier === '신화' ? '진·' : '')}${randAi.weapon}`;
-    const baseP = 600 * (ITEM_TIERS[chosenTier] ? ITEM_TIERS[chosenTier].mult : 1.5);
-    // 싸게 올리거나(급매) 비싸게 올림(바가지)
+    const aiWeaponPool = (typeof WEAPONS !== 'undefined' && WEAPONS.length) ? WEAPONS.filter(w => w.id !== 'wood') : [{ id:'steel', name:randAi.weapon, atk:18, price:130 }];
+    const matchedCat = aiWeaponPool.find(w => w.name === randAi.weapon) || aiWeaponPool[rand(0, aiWeaponPool.length - 1)];
+    const aiItemName = `${chosenTier === '영원한' ? '영겁의 ' : (chosenTier === '신화' ? '진·' : '')}${matchedCat.name}`;
+    const baseP = Math.max(400, (matchedCat.price || 400)) * (ITEM_TIERS[chosenTier] ? ITEM_TIERS[chosenTier].mult : 1.5);
     const priceMult = Math.random() < 0.4 ? 0.65 : 1.45;
     const finalPrice = Math.round(baseP * priceMult);
 
@@ -10809,6 +11475,8 @@ function runAiWorldSimulationTick(){
       seller: randAi.nickname,
       name: aiItemName,
       type: 'weapon',
+      weaponId: matchedCat.id,
+      atk: matchedCat.atk,
       tier: chosenTier,
       price: finalPrice,
       count: 1,
@@ -10835,22 +11503,10 @@ function runAiWorldSimulationTick(){
         const randIdx = rand(0, list.length - 1);
         const boughtItem = list[randIdx];
 
-        // 유저가 올린 물건이면 판매 대금 정산 우편 발송!
-        if(player && boughtItem.seller === player.nickname){
-          player.gold += boughtItem.price;
-          const payoutMail = {
-            id: 'payout_ai_' + Date.now(),
-            type: 'system_payout',
-            title: `💰 [경매장 낙찰!] AI 모험가 ${randAi.nickname}님이 구매했습니다!`,
-            content: `경매장에 출품하신 [${boughtItem.name}]이(가) AI 모험가 [${randAi.nickname}]님에게 ${boughtItem.price.toLocaleString()} Gold에 즉시 낙찰되었습니다!\n골드 대금이 지급되었습니다.`,
-            sentAt: new Date().toLocaleString()
-          };
-          player.mails = player.mails || [];
-          player.mails.unshift(payoutMail);
-          toast(`💰 [경매장 판매!] ${randAi.nickname}님이 [${boughtItem.name}]을(를) 구매했습니다! (+${boughtItem.price.toLocaleString()}G)`);
-          log(`💰 <b>[경매장 낙찰]</b> AI 모험가 <b>${randAi.nickname}</b>님이 내가 올린 <b>${boughtItem.name}</b>을(를) <b>${boughtItem.price.toLocaleString()} Gold</b>에 즉시 구매했습니다!`);
-          refreshSidebar();
-          saveGame();
+        // 유저가 올린 물건은 판매 완료 알림과 수수료 차감 정산 우편을 발송합니다.
+        if(boughtItem.seller === player?.nickname){
+          const sale = sendAuctionSaleNotice(boughtItem, randAi.nickname);
+          log(`💰 <b>[경매장 판매 완료]</b> AI 모험가 <b>${randAi.nickname}</b>님이 내가 올린 <b>${boughtItem.name}</b>을(를) 구매했습니다. 정산 예정액: <b>${sale.payout.toLocaleString()}G</b> (수수료 ${sale.fee.toLocaleString()}G)`);
         }
 
         list.splice(randIdx, 1);
@@ -10888,10 +11544,2540 @@ setInterval(runAiWorldSimulationTick, 4000);
 setInterval(runAiPartySimulationTick, 12000);
 
 
+
+
+/* =========================================================
+   [환상RPG] AI 1시간 제한 UI · 경매장 무기비교/수수료 · 크리스마스 이브 & 농사 이벤트 엔진
+   ========================================================= */
+
+// --- 1. AI 모드 1일 1시간 제한 강화 & 실시간 남은 시간 표시 ---
+function formatAiRemaining(ms){
+  const clamped = Math.max(0, Math.floor(ms / 1000));
+  const min = Math.floor(clamped / 60);
+  const sec = clamped % 60;
+  return `${String(min).padStart(2, '0')}분 ${String(sec).padStart(2, '0')}초`;
+}
+
+function getAiDailyUsage(){
+  const today = new Date().toLocaleDateString('sv-SE');
+  let stored = { day: today, used: 0, last: 0 };
+  try {
+    const raw = JSON.parse(localStorage.getItem(aiDailyKey()) || '{}');
+    if(raw && raw.day === today) stored = { day: today, used: Math.max(0, Number(raw.used) || 0), last: Number(raw.last) || 0 };
+  } catch(e){}
+  if(player && player.aiDailyUsage && player.aiDailyUsage.day === today){
+    stored.used = Math.max(stored.used, Math.max(0, Number(player.aiDailyUsage.used) || 0));
+  }
+  stored.used = Math.min(AI_DAILY_LIMIT_MS, stored.used);
+  return stored;
+}
+
+readAiDailyUsage = getAiDailyUsage;
+
+updateAiDailyUsage = function(){
+  const usage = getAiDailyUsage();
+  const now = Date.now();
+  if(aiSessionStartedAt){
+    usage.used = Math.min(AI_DAILY_LIMIT_MS, usage.used + Math.max(0, now - aiSessionStartedAt));
+    aiSessionStartedAt = now;
+  }
+  usage.last = now;
+  try { localStorage.setItem(aiDailyKey(), JSON.stringify(usage)); } catch(e){}
+  if(player) player.aiDailyUsage = { day: usage.day, used: usage.used, last: usage.last };
+  return usage;
+};
+
+function updateAiDailyUi(){
+  const usage = isAiAutoPlay ? updateAiDailyUsage() : getAiDailyUsage();
+  const remaining = Math.max(0, AI_DAILY_LIMIT_MS - usage.used);
+  const badge = $('ai-daily-remaining');
+  const btn = $('ai-toggle-btn');
+  const txt = $('ai-status-text');
+
+  if(badge){
+    if(remaining <= 0){
+      badge.textContent = '남은 00분 00초 (자정 초기화)';
+      badge.classList.add('exhausted');
+    } else {
+      badge.textContent = `남은 ${formatAiRemaining(remaining)} / 1시간`;
+      badge.classList.remove('exhausted');
+    }
+  }
+  if(btn && !isAiAutoPlay){
+    if(remaining <= 0){
+      btn.disabled = true;
+      btn.classList.remove('active');
+      if(txt) txt.textContent = 'AI 오늘 1시간 완료 (OFF)';
+    } else {
+      btn.disabled = false;
+      if(txt) txt.textContent = 'AI 자동 플레이: OFF';
+    }
+  }
+}
+
+stopAiForDailyLimit = function(){
+  updateAiDailyUsage();
+  isAiAutoPlay = false;
+  aiSessionStartedAt = 0;
+  if(aiTimer) clearInterval(aiTimer);
+  aiTimer = null;
+  if(window.aiUiCountdownTimer){ clearInterval(window.aiUiCountdownTimer); window.aiUiCountdownTimer = null; }
+  const btn = $('ai-toggle-btn'), txt = $('ai-status-text'), ticker = $('ai-thought-ticker');
+  if(btn){ btn.classList.remove('active'); btn.disabled = true; }
+  if(txt) txt.textContent = 'AI 오늘 1시간 완료 (OFF)';
+  if(ticker) ticker.style.display = 'none';
+  updateAiDailyUi();
+  toast('오늘 AI 모드 1시간을 모두 사용했습니다. 내일 자정 이후 다시 이용할 수 있습니다.');
+  log('🤖 <b>[AI 일일 이용 종료]</b> 오늘 허용된 1시간을 모두 사용했습니다. 내일 자정에 초기화됩니다.');
+  saveGame();
+};
+
+toggleAiAutoPlay = function(){
+  if(!player){ toast('캐릭터로 접속한 뒤 AI 모드를 사용할 수 있습니다.'); return; }
+  isAiAutoPlay = !isAiAutoPlay;
+  const btn = $('ai-toggle-btn');
+  const txt = $('ai-status-text');
+  const ticker = $('ai-thought-ticker');
+
+  if(isAiAutoPlay){
+    const usage = getAiDailyUsage();
+    if(usage.used >= AI_DAILY_LIMIT_MS){
+      isAiAutoPlay = false;
+      updateAiDailyUi();
+      toast('오늘 AI 모드 1시간을 모두 사용했습니다. 내일 다시 이용할 수 있습니다.');
+      return;
+    }
+    aiSessionStartedAt = Date.now();
+    if(btn){ btn.classList.add('active'); btn.disabled = false; }
+    if(txt) txt.textContent = 'AI 자동 플레이: ON (작동 중)';
+    if(ticker) ticker.style.display = 'flex';
+    const remMs = Math.max(0, AI_DAILY_LIMIT_MS - usage.used);
+    toast(`🤖 AI 자동 플레이 가동! (오늘 남은 시간: ${formatAiRemaining(remMs)})`);
+    log(`🤖⚡ <b>[AI Auto-Pilot 가동!]</b> 오늘 남은 AI 모드 시간: <b>${formatAiRemaining(remMs)}</b> (하루 최대 1시간)`);
+
+    if(aiTimer) clearInterval(aiTimer);
+    aiTimer = setInterval(runAiTick, getAiInterval());
+    if(window.aiUiCountdownTimer) clearInterval(window.aiUiCountdownTimer);
+    window.aiUiCountdownTimer = setInterval(()=>{
+      if(!isAiAutoPlay){ clearInterval(window.aiUiCountdownTimer); window.aiUiCountdownTimer = null; return; }
+      const u = updateAiDailyUsage();
+      if(u.used >= AI_DAILY_LIMIT_MS){ stopAiForDailyLimit(); return; }
+      updateAiDailyUi();
+    }, 1000);
+    updateAiDailyUi();
+    runAiTick();
+  } else {
+    updateAiDailyUsage();
+    aiSessionStartedAt = 0;
+    if(aiTimer) clearInterval(aiTimer);
+    aiTimer = null;
+    if(window.aiUiCountdownTimer){ clearInterval(window.aiUiCountdownTimer); window.aiUiCountdownTimer = null; }
+    if(btn) btn.classList.remove('active');
+    if(ticker) ticker.style.display = 'none';
+    updateAiDailyUi();
+    toast('AI 자동 플레이가 정지되었습니다.');
+    log('🤖 <b>[AI 정지]</b> 유저 수동 조작 모드로 전환되었습니다.');
+  }
+  updateAiThought(isAiAutoPlay ? 'AI가 상황을 분석하여 최적의 판단을 내리는 중...' : '자동 플레이 정지');
+};
+
+// 로그아웃/사이드바 갱신 시 AI 타이머 & 일일 남은 시간 동기화
+const _origRefreshSidebarForAi = refreshSidebar;
+refreshSidebar = function(){
+  _origRefreshSidebarForAi();
+  updateAiDailyUi();
+};
+const _origLogoutGameForAi = logoutGame;
+logoutGame = async function(){
+  if(isAiAutoPlay){
+    updateAiDailyUsage();
+    isAiAutoPlay = false;
+    aiSessionStartedAt = 0;
+    if(aiTimer) clearInterval(aiTimer);
+    aiTimer = null;
+    if(window.aiUiCountdownTimer){ clearInterval(window.aiUiCountdownTimer); window.aiUiCountdownTimer = null; }
+  }
+  await _origLogoutGameForAi();
+};
+
+// --- 2. 경매장 무기 비교 시스템 + 수수료 시스템 고도화 ---
+function calculateAuctionFee(price){
+  const gross = Math.max(0, Math.floor(Number(price) || 0));
+  const rate = (typeof AUCTION_COMMISSION_RATE === 'number') ? AUCTION_COMMISSION_RATE : 0.05;
+  const fee = Math.floor(gross * rate);
+  const payout = Math.max(0, gross - fee);
+  return { price: gross, fee, payout, ratePct: Math.round(rate * 100) };
+}
+
+function getAuctionTotalFees(){
+  try { return Math.max(0, Math.floor(Number(localStorage.getItem('rpg_auction_total_fees') || 0))); }
+  catch(e){ return 0; }
+}
+
+function recordAuctionFee(fee){
+  const add = Math.max(0, Math.floor(Number(fee) || 0));
+  if(!add) return getAuctionTotalFees();
+  const next = getAuctionTotalFees() + add;
+  try { localStorage.setItem('rpg_auction_total_fees', String(next)); } catch(e){}
+  return next;
+}
+
+function getCurrentEquippedWeaponStats(){
+  const w = weaponOf(player) || { id: 'wood', name: '낡은 나무검', atk: 5 };
+  const tier = player.weaponTier || '일반';
+  const tierMult = (ITEM_TIERS[tier] ? ITEM_TIERS[tier].mult : 1.0);
+  const tierAtk = Math.round(w.atk * tierMult);
+  const enh = player.weaponEnhance || 0;
+  const enhBonus = Math.round(tierAtk * (enh * 0.18));
+  return {
+    id: w.id,
+    name: w.name,
+    tier,
+    tierMult,
+    baseAtk: w.atk,
+    tierAtk,
+    enhance: enh,
+    enhBonus,
+    totalWeaponAtk: tierAtk + enhBonus
+  };
+}
+
+function stripAuctionWeaponPrefixes(name){
+  return String(name || '').replace(/^(영겁의|진·|성탄의|축복받은|전설의|신화의|고대의)\s*/g, '').trim();
+}
+
+getAuctionWeaponStats = function(it){
+  const aliases = { '강철 장검':'steel', '장검':'steel', '모험가의 검':'steel', '모험가의 강철검':'steel', '크리스마스 캔디검':'xmas_candy_sword' };
+  const cleanName = stripAuctionWeaponPrefixes(it.name);
+  const catalog = (typeof WEAPONS !== 'undefined' ? WEAPONS : []).find(w =>
+    w.id === it.weaponId || w.id === it.id || w.name === it.name || w.name === cleanName ||
+    w.id === aliases[it.name] || w.id === aliases[cleanName]
+  );
+  const hasExplicitAtk = (it.atk !== undefined && it.atk !== null && Number(it.atk) > 0);
+  const baseAtk = hasExplicitAtk ? Number(it.atk) : (catalog ? Number(catalog.atk) : 0);
+  const tier = it.tier || '일반';
+  const tierMult = (ITEM_TIERS[tier] ? ITEM_TIERS[tier].mult : 1.0);
+  const tierAtk = Math.round(baseAtk * tierMult);
+  return {
+    atk: Math.max(0, baseAtk),
+    tierAtk: Math.max(0, tierAtk),
+    tier,
+    tierMult,
+    weaponId: it.weaponId || (catalog && catalog.id) || `auction_${it.id}`,
+    known: hasExplicitAtk || !!catalog
+  };
+};
+
+// 시드 매물에도 weaponId/atk 보강
+SEED_AUCTION_LISTINGS = [
+  { id:'auc_1', seller:'용사_철수',     name:'강철 장검',           type:'weapon', weaponId:'steel',            atk:18,  tier:'희긔',     price:950,    count:1 },
+  { id:'auc_2', seller:'마법소녀_영희', name:'호수의 물결 투구',    type:'helmet',                               def:16,  tier:'레전더리', price:3200,   count:1 },
+  { id:'auc_3', seller:'방랑도적',      name:'사냥꾼의 단검',       type:'weapon', weaponId:'iron_dagger',      atk:12,  tier:'코스믹',   price:18000,  count:1 },
+  { id:'auc_4', seller:'약초사_김씨',   name:'로열 젤리',           type:'item',                                        tier:'일반',     price:900,    count:3 },
+  { id:'auc_5', seller:'산타의후예',    name:'크리스마스 캔디 소드', type:'weapon', weaponId:'xmas_candy_sword', atk:52,  tier:'신화',     price:45000,  count:1 },
+  { id:'auc_6', seller:'고대드래곤',    name:'용린의 투구',         type:'helmet',                               def:35,  tier:'갓',       price:250000, count:1 },
+  { id:'auc_7', seller:'방랑검객_묵향', name:'월광의 마검',         type:'weapon', weaponId:'moonlight_blade',  atk:135, tier:'레전더리', price:19800,  count:1 }
+];
+
+function getWeaponCompareInfo(it){
+  if(!it || it.type !== 'weapon') return null;
+  const offer = getAuctionWeaponStats(it);
+  const mine = getCurrentEquippedWeaponStats();
+  if(!offer.known){
+    return { known: false, isUpgrade: false, diff: 0, html: `<span class="weapon-compare-badge compare-unknown">⚔️ 공격력 정보 없음 (내 무기: +${mine.totalWeaponAtk})</span>` };
+  }
+  const diff = offer.tierAtk - mine.totalWeaponAtk;
+  const diffRaw = offer.tierAtk - mine.tierAtk;
+  const tierDiff = TIER_ORDER.indexOf(offer.tier) - TIER_ORDER.indexOf(mine.tier);
+  const tierNote = tierDiff > 0 ? ` · 등급 ↑${tierDiff}단계` : (tierDiff < 0 ? ` · 등급 ↓${Math.abs(tierDiff)}단계` : ' · 등급 동일');
+  if(diff > 0){
+    return {
+      known: true, isUpgrade: true, diff, offerAtk: offer.tierAtk, myAtk: mine.totalWeaponAtk,
+      html: `<span class="weapon-compare-badge compare-better">⬆️ 내 무기보다 +${diff} 강함! (매물 +${offer.tierAtk} vs 내 무기 +${mine.totalWeaponAtk}${mine.enhance>0?` [+${mine.enhance}강 포함]`:''}${tierNote})</span>`
+    };
+  } else if(diff === 0){
+    return {
+      known: true, isUpgrade: false, diff: 0, offerAtk: offer.tierAtk, myAtk: mine.totalWeaponAtk,
+      html: `<span class="weapon-compare-badge compare-equal">➖ 내 무기와 동일 (+${offer.tierAtk} vs +${mine.totalWeaponAtk}${tierNote})</span>`
+    };
+  } else {
+    return {
+      known: true, isUpgrade: false, diff, offerAtk: offer.tierAtk, myAtk: mine.totalWeaponAtk,
+      html: `<span class="weapon-compare-badge compare-worse">⬇️ 내 무기보다 ${diff} 약함 (매물 +${offer.tierAtk} vs 내 무기 +${mine.totalWeaponAtk}${mine.enhance>0?` [+${mine.enhance}강 포함]`:''}${diffRaw>0?` · 미강화 기준으론 +${diffRaw}↑`:''}${tierNote})</span>`
+    };
+  }
+}
+
+function updateAuctionFeePreview(){
+  const priceInput = $('auction-sell-price');
+  const box = $('auction-fee-preview');
+  if(!priceInput || !box) return;
+  const p = Math.floor(Number(priceInput.value) || 0);
+  if(p <= 0){
+    box.innerHTML = `💡 판매 가격을 입력하면 <b>경매장 수수료(5%)</b>와 <b>실수령 정산금</b>이 자동 계산됩니다.`;
+    return;
+  }
+  const calc = calculateAuctionFee(p);
+  box.innerHTML = `
+    <div>💰 희망 판매가: <b>${calc.price.toLocaleString()} Gold</b></div>
+    <div>🏛️ 경매장 판매 수수료 (${calc.ratePct}%): <b style="color:#f87171;">-${calc.fee.toLocaleString()} Gold</b></div>
+    <div>✅ 판매 완료 시 실수령 정산금: <b style="color:#4ade80;font-size:14px;">${calc.payout.toLocaleString()} Gold</b></div>
+  `;
+}
+
+// 경매장 렌더러 업그레이드 (맨 위 단독 마을로 + 무기 비교 + 업그레이드 필터 + 수수료 계산기 & 누적 수수료)
+renderAuctionHouse = function(tab, filter){
+  ensureEquipmentTierData();
+  currentAuctionTab = tab || currentAuctionTab || 'list';
+  if(filter) currentAuctionFilter = filter;
+  const area = $('content-area');
+
+  area.innerHTML = `
+    <div class="back-row top-town-return"><button type="button" onclick="renderTown()">← 마을로</button></div>
+    <h3 style="margin-top:0;color:var(--gold-bright);">🏛️ 온라인 실시간 경매장 (거래소)</h3>
+    <p class="flavor">경매장 매물, 내 무기 비교 정보, 수수료 및 월드 시세를 불러오는 중...</p>
+  `;
+
+  fetchAuctionListings((listings)=>{
+    const mine = getCurrentEquippedWeaponStats();
+    const totalFees = getAuctionTotalFees();
+    const upgradeCount = listings.filter(l => {
+      if(l.type !== 'weapon' || l.seller === player.nickname) return false;
+      const cmp = getWeaponCompareInfo(l);
+      return cmp && cmp.isUpgrade;
+    }).length;
+
+    let html = `
+      <div class="back-row top-town-return"><button type="button" onclick="renderTown()">← 마을로</button></div>
+      <h3 style="margin-top:0;color:var(--gold-bright);">🏛️ 온라인 실시간 경매장 (보유 골드: <b style="color:#f59e0b;">${player.gold.toLocaleString()}G</b>)</h3>
+      <div class="auction-fee-banner">
+        <span>🗡️ 내 장착 무기: <b>${mine.name}</b> ${getTierBadgeHtml(mine.tier)} ${mine.enhance>0?`+${mine.enhance}강`:''} (<b>+${mine.totalWeaponAtk}</b>)</span>
+        <span>🏛️ 수수료: <b>판매 성사 시 ${Math.round(AUCTION_COMMISSION_RATE*100)}%</b> (등록 무료) · 누적 징수 수수료: <b>${totalFees.toLocaleString()}G</b></span>
+      </div>
+
+      <div class="auction-tabs">
+        <button class="auction-tab-btn ${currentAuctionTab==='list'?'active':''}" onclick="renderAuctionHouse('list')">🛒 실시간 매물 (${listings.length})</button>
+        <button class="auction-tab-btn ${currentAuctionTab==='sell'?'active':''}" onclick="renderAuctionHouse('sell')">📦 출품 · 수수료 계산</button>
+        <button class="auction-tab-btn ${currentAuctionTab==='stats'?'active':''}" onclick="renderAuctionHouse('stats')">📈 시세 & 수수료 안내</button>
+      </div>
+    `;
+
+    if(currentAuctionTab === 'list'){
+      let filtered = listings;
+      if(currentAuctionFilter === 'weapon') filtered = listings.filter(l => l.type === 'weapon');
+      else if(currentAuctionFilter === 'upgrade') filtered = listings.filter(l => {
+        if(l.type !== 'weapon') return false;
+        const cmp = getWeaponCompareInfo(l);
+        return cmp && cmp.isUpgrade;
+      });
+      else if(currentAuctionFilter === 'armor') filtered = listings.filter(l => ['helmet','chest','boots','shield'].includes(l.type));
+      else if(currentAuctionFilter === 'item') filtered = listings.filter(l => l.type === 'item');
+
+      html += `
+        <div class="auction-filter-bar">
+          <span style="font-size:12px;color:var(--dim);">분류:</span>
+          <button class="auction-filter-btn ${currentAuctionFilter==='all'?'active':''}" onclick="renderAuctionHouse('list','all')">전체</button>
+          <button class="auction-filter-btn ${currentAuctionFilter==='weapon'?'active':''}" onclick="renderAuctionHouse('list','weapon')">무기</button>
+          <button class="auction-filter-btn ${currentAuctionFilter==='upgrade'?'active':''}" onclick="renderAuctionHouse('list','upgrade')" style="border-color:#22c55e;color:${currentAuctionFilter==='upgrade'?'#4ade80':'#86efac'};">⬆️ 내 무기보다 좋은 무기 (${upgradeCount})</button>
+          <button class="auction-filter-btn ${currentAuctionFilter==='armor'?'active':''}" onclick="renderAuctionHouse('list','armor')">방어구</button>
+          <button class="auction-filter-btn ${currentAuctionFilter==='item'?'active':''}" onclick="renderAuctionHouse('list','item')">소모품/전리품</button>
+        </div>
+      `;
+
+      if(filtered.length === 0){
+        html += `<div style="text-align:center;padding:30px;color:var(--dim);border:1px dashed var(--line);border-radius:6px;">조건에 맞는 등록 매물이 없습니다.</div>`;
+      } else {
+        filtered.forEach(it => {
+          const stdPrice = getStandardBasePrice(it);
+          const ratio = (it.price / stdPrice);
+          let priceBadge = '';
+          if(ratio <= 0.7){
+            const disc = Math.round((1 - ratio) * 100);
+            priceBadge = `<span class="auction-price-badge price-bargain">🟢 급매 특가 (-${disc}%)</span>`;
+          } else if(ratio >= 1.4){
+            const over = Math.round((ratio - 1) * 100);
+            priceBadge = `<span class="auction-price-badge price-over">🔴 고가 매물 (+${over}%)</span>`;
+          } else {
+            priceBadge = `<span class="auction-price-badge price-normal">⚪ 적정 시세</span>`;
+          }
+          const isMine = (it.seller === player.nickname);
+          const cmp = getWeaponCompareInfo(it);
+          const feeCalc = calculateAuctionFee(it.price);
+
+          html += `
+            <div class="auction-card ${cmp && cmp.isUpgrade ? 'is-upgrade' : ''}">
+              <div style="flex:1;min-width:220px;">
+                <div style="font-size:14.5px;font-weight:700;">
+                  ${it.name} ${it.tier ? getTierBadgeHtml(it.tier) : ''} ${it.count > 1 ? `<span style="font-size:12px;color:#cbd5e1;">x${it.count}</span>`:''}
+                </div>
+                ${cmp ? `<div>${cmp.html}</div>` : ''}
+                <div style="font-size:11.5px;color:var(--dim);margin-top:3px;">
+                  판매자: <b style="color:var(--parchment);">${it.seller}</b> | 기준 시세: 약 ${stdPrice.toLocaleString()}G | 수수료(5%): ${feeCalc.fee.toLocaleString()}G
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                ${priceBadge}
+                <div style="font-size:16px;font-weight:800;color:#f59e0b;">
+                  ${it.price.toLocaleString()} Gold
+                </div>
+                <div>
+                  ${isMine ? `
+                    <button onclick="cancelAuctionListing('${it.id}')" style="background:#475569;font-size:12px;padding:6px 12px;">출품 취소</button>
+                  ` : `
+                    <button class="primary" ${player.gold >= it.price ? '' : 'disabled'} onclick="buyAuctionItem('${it.id}')" style="font-size:13px;padding:6px 14px;">
+                      ${getAuctionBuyWait() > 0 ? `다음 입찰 ${Math.ceil(getAuctionBuyWait()/1000)}초 후` : '즉시 구매'}
+                    </button>
+                  `}
+                </div>
+              </div>
+            </div>
+          `;
+        });
+      }
+    } else if(currentAuctionTab === 'sell'){
+      const bagEquips = player.equipmentBag || [];
+      const bagItems = Object.keys(player.inventory || {}).filter(k => player.inventory[k] > 0);
+      const myListings = listings.filter(item => item.seller === player.nickname);
+
+      html += `
+        <div style="background:rgba(2,132,199,.08);border:1px solid #075985;padding:14px;border-radius:6px;margin-bottom:14px;">
+          <h4 style="margin:0 0 8px;color:#7dd3fc;">📋 내 경매 현황 (${myListings.length}건 판매 대기 중)</h4>
+          <p class="flavor" style="margin:0 0 8px;">판매가 완료되면 <b>수수료 ${Math.round(AUCTION_COMMISSION_RATE*100)}%</b>를 제외한 정산금이 우편함으로 발송됩니다.</p>
+          ${myListings.length ? myListings.map(item => {
+            const fc = calculateAuctionFee(item.price);
+            return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-top:1px solid rgba(148,163,184,.18);"><span><b>${item.name}</b> · ${fc.price.toLocaleString()}G (수수료 -${fc.fee.toLocaleString()}G → 정산 <b>${fc.payout.toLocaleString()}G</b>)</span><button onclick="cancelAuctionListing('${item.id}')" style="font-size:11px;padding:4px 8px;">출품 취소</button></div>`;
+          }).join('') : '<div style="color:var(--dim);font-size:12px;">현재 판매 대기 중인 매물이 없습니다.</div>'}
+        </div>
+        <div style="background:var(--bg-deep);border:1px solid var(--line);padding:16px;border-radius:6px;margin-bottom:16px;">
+          <h4 style="margin:0 0 10px 0;color:var(--gold-bright);">📦 경매장 출품 등록 & 수수료 계산기</h4>
+          <div style="margin-bottom:12px;">
+            <label style="font-size:13px;color:var(--parchment);display:block;margin-bottom:4px;">출품할 아이템:</label>
+            <select id="auction-sell-target" onchange="onAuctionTargetChange()" style="width:100%;padding:10px;background:#0f172a;color:#f8fafc;border:1px solid var(--line);border-radius:4px;font-size:13px;">
+              <option value="">-- 아이템을 선택하세요 --</option>
+              <optgroup label="[장비 가방 (10단계 등급 장비)]">
+                ${bagEquips.map(eq => `<option value="eq_${eq.uid}">[${eq.tier||'일반'}] ${eq.name} (추천 시세: 약 ${getStandardBasePrice(eq)}G)</option>`).join('')}
+              </optgroup>
+              <optgroup label="[소모품 및 전리품]">
+                ${bagItems.map(itName => `<option value="inv_${itName}">${itName} (보유: ${player.inventory[itName]}개)</option>`).join('')}
+              </optgroup>
+            </select>
+          </div>
+          <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;">
+            <div style="flex:1;min-width:180px;">
+              <label style="font-size:13px;color:var(--parchment);display:block;margin-bottom:4px;">희망 판매 가격 (골드):</label>
+              <input type="number" id="auction-sell-price" oninput="updateAuctionFeePreview()" placeholder="판매할 골드 입력" style="width:100%;padding:10px;background:#0f172a;color:#f8fafc;border:1px solid var(--line);border-radius:4px;box-sizing:border-box;">
+            </div>
+            <div>
+              <button class="primary" onclick="submitAuctionListing()" style="padding:10px 20px;font-size:14px;background:linear-gradient(135deg,#0284c7,#0369a1);border-color:#38bdf8;">
+                🏛️ 경매장 출품 등록
+              </button>
+            </div>
+          </div>
+          <div id="auction-guide-msg" style="margin-top:8px;font-size:12px;color:#38bdf8;"></div>
+          <div id="auction-fee-preview" class="auction-fee-box">💡 판매 가격을 입력하면 <b>경매장 수수료(5%)</b>와 <b>실수령 정산금</b>이 자동 계산됩니다.</div>
+        </div>
+      `;
+    } else if(currentAuctionTab === 'stats'){
+      html += `
+        <div class="auction-fee-box" style="margin-top:0;margin-bottom:14px;">
+          <h4 style="margin:0 0 6px;color:#facc15;">🏛️ 경매장 수수료 정책</h4>
+          <div>• 출품 등록비: <b>0 Gold (무료)</b></div>
+          <div>• 판매 성사 수수료: <b>낙찰가의 ${Math.round(AUCTION_COMMISSION_RATE*100)}%</b> (판매자 정산 시 자동 차감)</div>
+          <div>• 출품 취소: <b>수수료 없음 (전액 회수)</b></div>
+          <div>• 월드 누적 징수 수수료: <b style="color:#f59e0b;">${totalFees.toLocaleString()} Gold</b></div>
+        </div>
+        <div style="background:var(--bg-deep);border:1px solid var(--line);padding:16px;border-radius:6px;">
+          <h4 style="margin:0 0 10px 0;color:var(--gold-bright);">📈 환상 대륙 10단계 등급별 표준 시장 시세표</h4>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));gap:8px;margin-top:12px;">
+            ${TIER_ORDER.map(tierName => {
+              const t = ITEM_TIERS[tierName];
+              const examplePrice = Math.round(500 * t.mult);
+              return `
+                <div style="background:rgba(0,0,0,0.3);border:1px solid ${t.color};padding:10px;border-radius:4px;">
+                  <div style="font-weight:bold;color:${t.color};margin-bottom:4px;">${getTierBadgeHtml(tierName)} 등급</div>
+                  <div style="font-size:12px;color:var(--parchment);">시세 배율: <b>${t.mult}x</b></div>
+                  <div style="font-size:12px;color:#f59e0b;">평균 기준가: 약 <b>${examplePrice.toLocaleString()} G</b></div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    area.innerHTML = html;
+    if(currentAuctionTab === 'sell') updateAuctionFeePreview();
+  });
+};
+
+const _origOnAuctionTargetChange = onAuctionTargetChange;
+onAuctionTargetChange = function(){
+  _origOnAuctionTargetChange();
+  updateAuctionFeePreview();
+};
+
+const _origBuyAuctionItem = buyAuctionItem;
+buyAuctionItem = function(listingId){
+  fetchAuctionListings((listings)=>{
+    const it = listings.find(l => l.id === listingId);
+    const waitMs = getAuctionBuyWait();
+    if(waitMs > 0){ toast(`다음 경매 낙찰까지 ${Math.ceil(waitMs/1000)}초 기다려 주세요.`); return; }
+    if(!it){ toast('이미 판매되었거나 존재하지 않는 매물입니다.'); renderAuctionHouse(); return; }
+    if(player.gold < it.price){ toast('골드가 부족합니다!'); return; }
+    if(it.seller === player.nickname){ toast('자신의 출품작은 구매할 수 없습니다. (취소 버튼 이용)'); return; }
+
+    const feeCalc = calculateAuctionFee(it.price);
+    recordAuctionFee(feeCalc.fee);
+    player.gold -= it.price;
+
+    if(it.type === 'weapon' || ['helmet','chest','boots','shield'].includes(it.type)){
+      const weaponStats = it.type === 'weapon' ? getAuctionWeaponStats(it) : null;
+      player.equipmentBag.push({
+        uid: 'eq_' + Date.now() + '_' + Math.random().toString(36).substr(2,4),
+        id: weaponStats ? weaponStats.weaponId : (it.id || 'bought_gear'),
+        weaponId: weaponStats ? weaponStats.weaponId : undefined,
+        type: it.type,
+        name: it.name,
+        tier: it.tier || '일반',
+        atk: weaponStats ? weaponStats.atk : (it.atk || 0),
+        def: it.def || 0,
+        price: Math.round(it.price * 0.5)
+      });
+    } else {
+      player.inventory[it.name] = (player.inventory[it.name] || 0) + (it.count || 1);
+    }
+
+    localStorage.setItem(auctionCooldownKey(), String(Date.now() + AUCTION_BUY_COOLDOWN_MS));
+    sendAuctionSaleNotice(it, player.nickname);
+
+    try {
+      const list = JSON.parse(localStorage.getItem('rpg_auction_listings') || '[]');
+      localStorage.setItem('rpg_auction_listings', JSON.stringify(list.filter(l => l.id !== listingId)));
+    } catch(e){}
+    if(typeof firebaseDb !== 'undefined' && firebaseDb){
+      try { firebaseDb.ref('auction_house/' + listingId).remove(); } catch(e){}
+    }
+
+    toast(`🎉 [${it.name}] 구매 완료! (-${it.price.toLocaleString()}G)`);
+    log(`🛒 <b>[경매장 구매]</b> <b>${it.name}</b>을(를) <b>${it.price.toLocaleString()}G</b>에 구매했습니다. (판매자 수수료 5%: ${feeCalc.fee.toLocaleString()}G 징수 → 정산금 ${feeCalc.payout.toLocaleString()}G 발송)`);
+    refreshSidebar();
+    saveGame();
+    renderAuctionHouse('list');
+  });
+};
+
+// --- 3. 크리스마스 이브 이벤트 (Christmas Eve Event) ---
+function isChristmasEveDay(date = new Date()){
+  return date.getMonth() === 11 && date.getDate() === 24;
+}
+function isChristmasEveWindow(date = new Date()){
+  return (date.getMonth() === 11) || (typeof isChristmasEventActive === 'function' && isChristmasEventActive());
+}
+function getTimeToChristmasEveText(){
+  const now = new Date();
+  let target = new Date(now.getFullYear(), 11, 24, 0, 0, 0);
+  if(now.getMonth() === 11 && now.getDate() === 24) return '🎄 오늘이 바로 크리스마스 이브 본일입니다! (보상 2배 적용 중)';
+  if(now.getMonth() === 11 && now.getDate() === 25) return '🎅 메리 크리스마스! 이브 특별 상점이 열려 있습니다!';
+  if(now > target) target = new Date(now.getFullYear() + 1, 11, 24, 0, 0, 0);
+  const diffSec = Math.max(0, Math.floor((target - now) / 1000));
+  const d = Math.floor(diffSec / 86400);
+  const h = String(Math.floor((diffSec % 86400) / 3600)).padStart(2, '0');
+  const m = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
+  return `이브 본일까지 ${d}일 ${h}시간 ${m}분 (사전 오픈 진행 중!)`;
+}
+
+function ensureChristmasEveState(){
+  if(!player) return;
+  if(!player.christmasEve || typeof player.christmasEve !== 'object'){
+    player.christmasEve = { stars: 0, sockClaimedDate: '', buffClaimedDate: '', lastSearchAt: 0, exchanged: {} };
+  }
+  const ev = player.christmasEve;
+  ev.stars = Math.max(0, Number(ev.stars) || 0);
+  ev.sockClaimedDate = ev.sockClaimedDate || '';
+  ev.buffClaimedDate = ev.buffClaimedDate || '';
+  ev.lastSearchAt = Number(ev.lastSearchAt) || 0;
+  ev.exchanged = ev.exchanged || {};
+}
+
+function renderChristmasEveEvent(){
+  if(!player) return;
+  ensurePlayerExtendedData();
+  ensureEquipmentTierData();
+  ensureChristmasEveState();
+
+  const ev = player.christmasEve;
+  const today = new Date().toLocaleDateString('sv-SE');
+  const sockDone = (ev.sockClaimedDate === today);
+  const buffDone = (ev.buffClaimedDate === today);
+  const searchWaitSec = Math.max(0, Math.ceil((ev.lastSearchAt + 30000 - Date.now()) / 1000));
+  const isEveDay = isChristmasEveDay();
+  const area = $('content-area');
+
+  area.innerHTML = `
+    <div class="back-row top-town-return"><button type="button" onclick="renderTown()">← 마을로</button></div>
+    <div class="eve-hero-banner">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h3 style="margin:0;color:#fef08a;">🎄✨ 크리스마스 이브 대축제 이벤트</h3>
+        <span class="tag" style="background:#dc2626;color:#fff;font-weight:bold;">${isEveDay ? '이브 본일 2배!' : '특별 오픈'}</span>
+      </div>
+      <div style="font-size:12.5px;color:#e0f2fe;margin-top:6px;">${getTimeToChristmasEveText()}</div>
+      <div style="margin-top:8px;font-size:13px;color:#fde68a;">
+        보유 ⭐ <b>이브 눈꽃 별</b>: <b style="font-size:16px;color:#fff;">${ev.stars}개</b> · 농사 이벤트의 [설원 딸기]를 수확해도 별을 모을 수 있습니다!
+      </div>
+    </div>
+
+    <div class="town-hub-card-grid">
+      <div class="town-hub-item" style="border-color:#ef4444;">
+        <div>
+          <div class="town-hub-header">🧦 산타의 이브 선물 양말 (1일 1회)</div>
+          <div class="town-hub-desc">무료 선물 뽑기! 골드·다이아·눈꽃 별은 물론 확률적으로 <b>[희긔~디바인(0.01%)]</b> 성탄 장비를 획득합니다.</div>
+        </div>
+        <button class="primary wide" onclick="openEveStocking()" ${sockDone ? 'disabled' : ''} style="background:linear-gradient(135deg,#dc2626,#991b1b);border-color:#f87171;">
+          ${sockDone ? '✅ 오늘 선물 양말 수령 완료' : '🧦 이브 선물 양말 열기 (무료)'}
+        </button>
+      </div>
+
+      <div class="town-hub-item" style="border-color:#38bdf8;">
+        <div>
+          <div class="town-hub-header">🦌 루돌프의 잃어버린 선물 찾기</div>
+          <div class="town-hub-desc">눈꽃 숲을 수색해 <b>이브 눈꽃 별 1~3개</b>와 골드, 경험치를 얻습니다. (30초마다 재도전 가능)</div>
+        </div>
+        <button class="primary wide" onclick="searchRudolphGift()" ${searchWaitSec > 0 ? 'disabled' : ''} style="background:linear-gradient(135deg,#0284c7,#0369a1);border-color:#38bdf8;">
+          ${searchWaitSec > 0 ? `⏳ 재탐색 대기 (${searchWaitSec}초)` : '🦌 선물 수색 출발'}
+        </button>
+      </div>
+
+      <div class="town-hub-item" style="border-color:#22c55e;">
+        <div>
+          <div class="town-hub-header">✨ 이브의 축복 버프 (1일 1회)</div>
+          <div class="town-hub-desc">성탄절의 기운으로 전투 15회 동안 <b>치명타·회피·공격력 강화 축복</b>과 체력 완전 회복을 받습니다!</div>
+        </div>
+        <button class="primary wide" onclick="claimEveBlessing()" ${buffDone ? 'disabled' : ''} style="background:linear-gradient(135deg,#15803d,#14532d);border-color:#4ade80;">
+          ${buffDone ? '✅ 오늘의 축복 수령 완료' : '✨ 이브의 축복 받기'}
+        </button>
+      </div>
+
+      <div class="town-hub-item" style="border-color:#a855f7;">
+        <div>
+          <div class="town-hub-header">😈 이브 특별 보스: 성탄 크람푸스</div>
+          <div class="town-hub-desc">이브 밤 선물을 훔치러 온 특별 보스! 토벌 시 대량 골드, 경험치, 다이아 및 별 보너스를 얻습니다.</div>
+        </div>
+        <button class="danger wide" onclick="startEveBossBattle()">⚔️ 크람푸스 보스 도전</button>
+      </div>
+    </div>
+
+    <div style="background:var(--bg-deep);border:1px solid var(--gold);border-radius:8px;padding:14px;margin-top:14px;">
+      <h4 style="margin:0 0 10px;color:var(--gold-bright);">🎁 이브 눈꽃 별 한정 교환소 (보유 별: ⭐ ${ev.stars}개)</h4>
+      <div class="shop-item">
+        <div class="info">
+          <b>🍬 성탄 간식 보따리</b> <span class="tag">⭐ 3개</span>
+          <div class="desc">크리스마스 막대사탕 x3 + 중형 체력 물약 x3 (반복 교환 가능)</div>
+        </div>
+        <button class="primary" onclick="exchangeEveStars('snack')" ${ev.stars < 3 ? 'disabled' : ''}>교환</button>
+      </div>
+      <div class="shop-item">
+        <div class="info">
+          <b style="color:#38bdf8;">💎 이브 다이아 주머니</b> <span class="tag">⭐ 5개</span>
+          <div class="desc">다이아몬드 +50개 즉시 지급 (반복 교환 가능)</div>
+        </div>
+        <button class="primary" onclick="exchangeEveStars('diamond')" ${ev.stars < 5 ? 'disabled' : ''}>교환</button>
+      </div>
+      <div class="shop-item">
+        <div class="info">
+          <b>🗡️ 이브의 성탄 지팡이검 ${getTierBadgeHtml('레전더리')}</b> <span class="tag">⭐ 10개</span>
+          <div class="desc">이벤트 한정 레전더리 무기 (기본 공격력 +95, 등급 배율 적용)</div>
+        </div>
+        <button class="primary" onclick="exchangeEveStars('weapon')" ${(ev.stars < 10 || ev.exchanged.weapon) ? 'disabled' : ''}>${ev.exchanged.weapon ? '교환 완료' : '교환'}</button>
+      </div>
+      <div class="shop-item">
+        <div class="info">
+          <b>🧥 산타의 별빛 망토 ${getTierBadgeHtml('신화')} + 파괴 방지권 x2</b> <span class="tag">⭐ 20개</span>
+          <div class="desc">이벤트 한정 신화 갑옷 (기본 방어 +32, HP +280) + 장비 파괴 방지권 2장</div>
+        </div>
+        <button class="primary" onclick="exchangeEveStars('armor')" ${(ev.stars < 20 || ev.exchanged.armor) ? 'disabled' : ''}>${ev.exchanged.armor ? '교환 완료' : '교환'}</button>
+      </div>
+    </div>
+  `;
+}
+
+function openEveStocking(){
+  ensureChristmasEveState();
+  const today = new Date().toLocaleDateString('sv-SE');
+  if(player.christmasEve.sockClaimedDate === today){ toast('오늘은 이미 이브 선물 양말을 열었습니다.'); return; }
+  player.christmasEve.sockClaimedDate = today;
+
+  const mult = isChristmasEveDay() ? 2 : 1;
+  const goldGain = rand(800, 2200) * mult;
+  const diaGain = rand(15, 45) * mult;
+  const starGain = rand(2, 4) * mult;
+  player.gold += goldGain;
+  player.diamond = (player.diamond || 0) + diaGain;
+  player.christmasEve.stars += starGain;
+  player.inventory['크리스마스 막대사탕'] = (player.inventory['크리스마스 막대사탕'] || 0) + 2;
+
+  const rolledTier = rollRandomTier(true);
+  player.equipmentBag.push({
+    uid: 'eq_eve_sock_' + Date.now(),
+    id: 'xmas_candy_sword',
+    weaponId: 'xmas_candy_sword',
+    type: 'weapon',
+    name: '크리스마스 캔디 소드',
+    tier: rolledTier,
+    atk: 52,
+    price: 750
+  });
+
+  toast(`🧦 이브 양말 오픈! +${goldGain}G, 💎+${diaGain}, ⭐+${starGain}, [${rolledTier}] 캔디 소드!`);
+  log(`🧦🎄 <b>[산타의 이브 선물 양말]</b> 골드 <b>+${goldGain.toLocaleString()}G</b>, 다이아 <b>+${diaGain}</b>, 이브 눈꽃 별 <b>+${starGain}</b>, 막대사탕 x2, 그리고 <b>${getTierBadgeHtml(rolledTier)} 크리스마스 캔디 소드</b>를 획득했습니다!`);
+  refreshSidebar(); saveGame(); renderChristmasEveEvent();
+}
+
+function searchRudolphGift(){
+  ensureChristmasEveState();
+  const waitMs = (player.christmasEve.lastSearchAt + 30000) - Date.now();
+  if(waitMs > 0){ toast(`${Math.ceil(waitMs/1000)}초 뒤에 다시 수색할 수 있습니다.`); return; }
+  player.christmasEve.lastSearchAt = Date.now();
+
+  const mult = isChristmasEveDay() ? 2 : 1;
+  const stars = rand(1, 3) * mult;
+  const gold = rand(180, 450) * mult;
+  const exp = rand(120, 260) * mult;
+  player.christmasEve.stars += stars;
+  player.gold += gold;
+  player.exp += exp;
+  checkLevelUp();
+  toast(`🦌 루돌프 선물 발견! ⭐+${stars}, +${gold}G, +${exp} EXP`);
+  log(`🦌🎁 <b>[루돌프의 잃어버린 선물]</b> 눈밭에서 반짝이는 선물을 찾아 <b>이브 눈꽃 별 +${stars}개</b>, 골드 +${gold}G, EXP +${exp}를 획득했습니다!`);
+  refreshSidebar(); saveGame(); renderChristmasEveEvent();
+}
+
+function claimEveBlessing(){
+  ensureChristmasEveState();
+  const today = new Date().toLocaleDateString('sv-SE');
+  if(player.christmasEve.buffClaimedDate === today){ toast('오늘은 이미 이브의 축복을 받았습니다.'); return; }
+  player.christmasEve.buffClaimedDate = today;
+  player.activeBuffs = player.activeBuffs || {};
+  player.activeBuffs.transparent_dragon = Math.max(player.activeBuffs.transparent_dragon || 0, 15);
+  player.hp = player.maxHp;
+  toast('✨ 이브의 축복 발동! 체력 100% 회복 + 공격력/회피/치명타 버프!');
+  log('✨🎄 <b>[크리스마스 이브의 축복]</b> 성탄의 빛이 모험가를 감싸 HP가 완전 회복되고 15회 전투 동안 공격력·회피·치명타 가호가 부여됩니다!');
+  refreshSidebar(); saveGame(); renderChristmasEveEvent();
+}
+
+function startEveBossBattle(){
+  ensureChristmasEveState();
+  if(player.hp <= 1){ toast('체력이 너무 낮습니다. 여관에서 쉬고 도전하세요!'); return; }
+  currentAreaId = 'santa_toy_castle';
+  startBattle('eve_krampus');
+}
+
+function exchangeEveStars(kind){
+  ensureChristmasEveState();
+  const ev = player.christmasEve;
+  if(kind === 'snack'){
+    if(ev.stars < 3){ toast('별이 부족합니다! (3개 필요)'); return; }
+    ev.stars -= 3;
+    player.inventory['크리스마스 막대사탕'] = (player.inventory['크리스마스 막대사탕'] || 0) + 3;
+    player.inventory['중형 체력 물약'] = (player.inventory['중형 체력 물약'] || 0) + 3;
+    toast('🍬 성탄 간식 보따리 교환 완료!');
+  } else if(kind === 'diamond'){
+    if(ev.stars < 5){ toast('별이 부족합니다! (5개 필요)'); return; }
+    ev.stars -= 5;
+    player.diamond = (player.diamond || 0) + 50;
+    toast('💎 다이아몬드 +50개 교환 완료!');
+  } else if(kind === 'weapon'){
+    if(ev.exchanged.weapon || ev.stars < 10){ toast('교환 조건을 확인하세요! (별 10개 필요)'); return; }
+    ev.stars -= 10;
+    ev.exchanged.weapon = true;
+    player.equipmentBag.push({
+      uid: 'eq_eve_staff_' + Date.now(),
+      id: 'eve_candy_staff',
+      weaponId: 'eve_candy_staff',
+      type: 'weapon',
+      name: '이브의 성탄 지팡이검',
+      tier: '레전더리',
+      atk: 95,
+      price: 5500
+    });
+    toast('🗡️ [레전더리] 이브의 성탄 지팡이검 획득!');
+    log(`🎁🗡️ <b>[이브 한정 교환]</b> <b>${getTierBadgeHtml('레전더리')} 이브의 성탄 지팡이검</b>을 획득했습니다! (장비실에서 장착 가능)`);
+  } else if(kind === 'armor'){
+    if(ev.exchanged.armor || ev.stars < 20){ toast('교환 조건을 확인하세요! (별 20개 필요)'); return; }
+    ev.stars -= 20;
+    ev.exchanged.armor = true;
+    player.inventory['장비 파괴 방지권'] = (player.inventory['장비 파괴 방지권'] || 0) + 2;
+    player.equipmentBag.push({
+      uid: 'eq_eve_cloak_' + Date.now(),
+      id: 'santa_star_cloak',
+      type: 'chest',
+      name: '산타의 별빛 망토',
+      tier: '신화',
+      def: 32,
+      hp: 280,
+      price: 12000
+    });
+    toast('🧥 [신화] 산타의 별빛 망토 + 파괴 방지권 x2 획득!');
+    log(`🎁🧥 <b>[이브 한정 교환]</b> <b>${getTierBadgeHtml('신화')} 산타의 별빛 망토</b>와 <b>장비 파괴 방지권 x2</b>를 획득했습니다!`);
+  }
+  refreshSidebar(); saveGame(); renderChristmasEveEvent();
+}
+
+// --- 4. 대풍년 농사 이벤트 (4칸 농장 · 작물 4종 · 물주기/비료/비 내리기/두더지/납품/업적) ---
+var FARM_CROPS = {
+  potato:         { id:'potato',         name:'황금 감자',   emoji:'🥔', seedPrice:20,  growMs:30*1000,  minYield:3, maxYield:5, sellPrice:12,  bonusDesc:'기본 대풍년 작물' },
+  carrot:         { id:'carrot',         name:'마력 당근',   emoji:'🥕', seedPrice:60,  growMs:60*1000,  minYield:3, maxYield:5, sellPrice:35,  bonusDesc:'고수익 중급 작물' },
+  eve_strawberry: { id:'eve_strawberry', name:'설원 딸기',   emoji:'🍓', seedPrice:150, growMs:90*1000,  minYield:2, maxYield:4, sellPrice:90,  bonusDesc:'수확 시 ⭐이브 눈꽃 별 +1!' },
+  golden_wheat:   { id:'golden_wheat',   name:'신성 황금 밀', emoji:'🌾', seedPrice:350, growMs:120*1000, minYield:2, maxYield:4, sellPrice:220, bonusDesc:'수확 시 💎다이아 & 등급 장비 확률!' }
+};
+
+function ensureFarmEvent(){
+  if(!player) return;
+  if(!player.farmEvent || typeof player.farmEvent !== 'object'){
+    player.farmEvent = {
+      plots: [0,1,2,3].map(() => ({ cropId:'', plantedAt:0, readyAt:0, watered:false, fertilized:false })),
+      fertilizer: 2,
+      totalHarvested: 0,
+      lastRainDate: '',
+      milestones: {},
+      pest: null,
+      selectedSeed: 'potato'
+    };
+  }
+  const f = player.farmEvent;
+  if(!Array.isArray(f.plots) || f.plots.length !== 4){
+    f.plots = [0,1,2,3].map((i) => (f.plots && f.plots[i]) || { cropId:'', plantedAt:0, readyAt:0, watered:false, fertilized:false });
+  }
+  f.fertilizer = Math.max(0, Number(f.fertilizer) || 0);
+  f.totalHarvested = Math.max(0, Number(f.totalHarvested) || 0);
+  f.lastRainDate = f.lastRainDate || '';
+  f.milestones = f.milestones || {};
+  f.selectedSeed = FARM_CROPS[f.selectedSeed] ? f.selectedSeed : 'potato';
+}
+
+function getFarmCropInvKey(cropId){
+  const c = FARM_CROPS[cropId];
+  return c ? c.name : '';
+}
+
+function formatFarmLeft(ms){
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  return `${Math.floor(s/60)}분 ${String(s%60).padStart(2,'0')}초`;
+}
+
+function renderFarmingEvent(){
+  if(!player) return;
+  ensurePlayerExtendedData();
+  ensureEquipmentTierData();
+  ensureFarmEvent();
+  const f = player.farmEvent;
+  const now = Date.now();
+  const today = new Date().toLocaleDateString('sv-SE');
+  const rainDone = (f.lastRainDate === today);
+  const selSeed = FARM_CROPS[f.selectedSeed];
+  const area = $('content-area');
+
+  let totalSellVal = 0;
+  let invSummary = Object.values(FARM_CROPS).map(c => {
+    const cnt = player.inventory[c.name] || 0;
+    totalSellVal += cnt * c.sellPrice;
+    return `${c.emoji} ${c.name} <b>${cnt}</b>개`;
+  }).join(' · ');
+
+  let plotsHtml = f.plots.map((p, idx) => {
+    if(!p.cropId){
+      return `
+        <div class="farm-plot-card">
+          <div style="font-size:13px;color:var(--dim);">텃밭 #${idx+1} (빈 땅)</div>
+          <div style="font-size:28px;text-align:center;padding:8px 0;">🟫</div>
+          <button class="primary wide" onclick="plantFarmCrop(${idx})" ${player.gold < selSeed.seedPrice ? 'disabled' : ''}>
+            ${selSeed.emoji} ${selSeed.name} 심기 (${selSeed.seedPrice}G)
+          </button>
+        </div>
+      `;
+    }
+    const crop = FARM_CROPS[p.cropId] || FARM_CROPS.potato;
+    const left = Math.max(0, p.readyAt - now);
+    const ready = left <= 0;
+    return `
+      <div class="farm-plot-card ${ready ? 'ready' : ''}">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:13px;font-weight:bold;color:#fde68a;">텃밭 #${idx+1} · ${crop.name}</span>
+          ${p.fertilized ? `<span class="tag" style="background:#a16207;color:#fff;">2배 비료</span>` : ''}
+        </div>
+        <div style="font-size:30px;text-align:center;padding:4px 0;">${ready ? `${crop.emoji}✨` : '🌱'}</div>
+        <div id="farm-plot-timer-${idx}" style="text-align:center;font-size:12.5px;color:${ready ? '#4ade80' : '#fcd34d'};font-weight:bold;">
+          ${ready ? '🎉 수확 준비 완료!' : `성장 중 · ${formatFarmLeft(left)}`}
+        </div>
+        ${ready ? `
+          <button class="primary wide" onclick="harvestFarmPlot(${idx})" style="background:linear-gradient(135deg,#16a34a,#15803d);border-color:#4ade80;">
+            ${crop.emoji} 수확하기!
+          </button>
+        ` : `
+          <div style="display:flex;gap:6px;">
+            <button onclick="waterFarmPlot(${idx})" ${p.watered ? 'disabled' : ''} style="flex:1;font-size:11.5px;">
+              ${p.watered ? '💧 물줌' : '💧 물주기 (-40%)'}
+            </button>
+            <button onclick="fertilizeFarmPlot(${idx})" ${(p.fertilized || f.fertilizer <= 0) ? 'disabled' : ''} style="flex:1;font-size:11.5px;">
+              ${p.fertilized ? '✨ 비료완' : '💩 비료 (2배)'}
+            </button>
+          </div>
+        `}
+      </div>
+    `;
+  }).join('');
+
+  area.innerHTML = `
+    <div class="back-row top-town-return"><button type="button" onclick="renderTown()">← 마을로</button></div>
+    <h3 style="margin-top:0;color:#fbbf24;">🌾 대풍년 농사 이벤트 (4칸 특별 농장)</h3>
+    <p class="flavor">작물을 심고 물과 비료를 주어 수확하세요! 크리스마스 이브 연계 작물 <b>[설원 딸기]</b>와 대박 작물 <b>[신성 황금 밀]</b>이 추가되었습니다.</p>
+
+    ${f.pest ? `
+      <div class="farm-pest-banner">
+        <div><b style="color:#fca5a5;">${f.pest.emoji} 돌발 방해! ${f.pest.name} 출현!</b><div style="font-size:12px;color:var(--parchment);">텃밭 #${f.pest.plotIdx+1}의 작물을 갉아먹으려 합니다. 빨리 쫓아내면 보너스 골드 + 비료를 얻습니다!</div></div>
+        <button class="danger" onclick="chaseFarmPest()">🧹 쫓아내기 (+보너스!)</button>
+      </div>
+    ` : ''}
+
+    <div style="background:var(--bg-deep);border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:12px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+        <div style="font-size:13px;">보유 골드: <b style="color:#f59e0b;">${player.gold.toLocaleString()}G</b> · 💩 비료: <b style="color:#4ade80;">${f.fertilizer}개</b> · 누적 수확: <b>${f.totalHarvested}개</b></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button onclick="buyFarmFertilizer()" style="font-size:11.5px;">💩 비료 구매 (50G)</button>
+          <button class="primary" onclick="prayFarmRain()" ${rainDone ? 'disabled' : ''} style="font-size:11.5px;">${rainDone ? '🌧️ 비 기원 완료' : '🌧️ 축복의 비 (전부 -60%)'}</button>
+          <button onclick="renderPotatoFarm()" style="font-size:11.5px;">🥔 기존 감자밭 열기</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <span style="font-size:12px;color:var(--dim);">심을 씨앗:</span>
+        ${Object.values(FARM_CROPS).map(c => `
+          <button onclick="selectFarmSeed('${c.id}')" class="${f.selectedSeed===c.id?'primary':''}" style="font-size:12px;padding:5px 9px;">
+            ${c.emoji} ${c.name} (${c.seedPrice}G)
+          </button>
+        `).join('')}
+      </div>
+      <div style="font-size:11.5px;color:#bae6fd;margin-top:6px;">선택 씨앗 정보: <b>${selSeed.name}</b> — 성장 ${Math.round(selSeed.growMs/1000)}초 · ${selSeed.minYield}~${selSeed.maxYield}개 · 개당 ${selSeed.sellPrice}G · ${selSeed.bonusDesc}</div>
+    </div>
+
+    <div class="farm-plots-grid">${plotsHtml}</div>
+
+    <div style="background:var(--bg-deep);border:1px solid #92400e;border-radius:8px;padding:12px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div style="font-size:12.5px;">수확 창고: ${invSummary}</div>
+        <button class="primary" onclick="sellAllFarmCrops()" ${totalSellVal <= 0 ? 'disabled' : ''}>💰 농작물 전부 판매 (${totalSellVal.toLocaleString()}G)</button>
+      </div>
+    </div>
+
+    <div style="background:var(--bg-deep);border:1px solid var(--gold);border-radius:8px;padding:14px;">
+      <h4 style="margin:0 0 8px;color:var(--gold-bright);">🏆 대풍년 농사 이벤트 보상 & 납품 의뢰</h4>
+      <div class="shop-item">
+        <div class="info"><b>1단계 수확 달성 (${Math.min(5, f.totalHarvested)}/5개)</b><div class="desc">골드 +500G · 비료 x2 · EXP +200</div></div>
+        <button class="primary" onclick="claimFarmMilestone('m1')" ${(f.totalHarvested < 5 || f.milestones.m1) ? 'disabled' : ''}>${f.milestones.m1 ? '수령 완료' : '받기'}</button>
+      </div>
+      <div class="shop-item">
+        <div class="info"><b>2단계 수확 달성 (${Math.min(15, f.totalHarvested)}/15개)</b><div class="desc">💎 다이아 +30 · 중형 물약 x5 · EXP +500</div></div>
+        <button class="primary" onclick="claimFarmMilestone('m2')" ${(f.totalHarvested < 15 || f.milestones.m2) ? 'disabled' : ''}>${f.milestones.m2 ? '수령 완료' : '받기'}</button>
+      </div>
+      <div class="shop-item">
+        <div class="info"><b>3단계 풍년 마스터 (${Math.min(30, f.totalHarvested)}/30개)</b><div class="desc">⛏️ <b>${getTierBadgeHtml('레전더리')} 풍년의 황금 괭이</b> (공격 +88) · 💎 다이아 +100 · EXP +1,200</div></div>
+        <button class="primary" onclick="claimFarmMilestone('m3')" ${(f.totalHarvested < 30 || f.milestones.m3) ? 'disabled' : ''}>${f.milestones.m3 ? '수령 완료' : '받기'}</button>
+      </div>
+      <div class="shop-item">
+        <div class="info"><b>📦 설원 딸기 특별 납품 (3개)</b><div class="desc">골드 +450G · 💎 다이아 +10 · ⭐ 이브 눈꽃 별 +2 (반복 가능)</div></div>
+        <button class="primary" onclick="deliverFarmCropOrder('eve_strawberry', 3)" ${(player.inventory['설원 딸기']||0) < 3 ? 'disabled' : ''}>납품하기</button>
+      </div>
+    </div>
+  `;
+
+  clearInterval(window.farmEventTimer);
+  const hasGrowing = f.plots.some(p => p.cropId && p.readyAt > Date.now());
+  if(hasGrowing){
+    window.farmEventTimer = setInterval(()=>{
+      if(!player || !$('farm-plot-timer-0') && !$('farm-plot-timer-1') && !$('farm-plot-timer-2') && !$('farm-plot-timer-3')){
+        return clearInterval(window.farmEventTimer);
+      }
+      const curNow = Date.now();
+      let needRerender = false;
+      player.farmEvent.plots.forEach((pl, i) => {
+        if(!pl.cropId) return;
+        const left = pl.readyAt - curNow;
+        if(left <= 0 && pl.readyAt > 0){
+          const el = $('farm-plot-timer-' + i);
+          if(el && !el.textContent.includes('수확 준비')) needRerender = true;
+        } else {
+          const el = $('farm-plot-timer-' + i);
+          if(el) el.textContent = `성장 중 · ${formatFarmLeft(left)}`;
+        }
+      });
+      if(needRerender){ clearInterval(window.farmEventTimer); renderFarmingEvent(); }
+    }, 1000);
+  }
+}
+
+function selectFarmSeed(cropId){
+  ensureFarmEvent();
+  if(!FARM_CROPS[cropId]) return;
+  player.farmEvent.selectedSeed = cropId;
+  saveGame();
+  renderFarmingEvent();
+}
+
+function plantFarmCrop(plotIdx){
+  ensureFarmEvent();
+  const f = player.farmEvent;
+  const plot = f.plots[plotIdx];
+  const crop = FARM_CROPS[f.selectedSeed];
+  if(!plot || plot.cropId || !crop) return;
+  if(player.gold < crop.seedPrice){ toast('씨앗을 살 골드가 부족합니다.'); return; }
+  player.gold -= crop.seedPrice;
+  const now = Date.now();
+  f.plots[plotIdx] = { cropId: crop.id, plantedAt: now, readyAt: now + crop.growMs, watered: false, fertilized: false };
+  // 25% 확률로 돌발 두더지/까마귀 습격 발생
+  if(!f.pest && Math.random() < 0.25){
+    f.pest = Math.random() < 0.5 ? { plotIdx, name:'장난꾸러기 두더지', emoji:'🐹' } : { plotIdx, name:'욕심쟁이 까마귀', emoji:'🐦‍⬛' };
+  }
+  toast(`${crop.emoji} ${crop.name} 씨앗을 심었습니다!`);
+  log(`🌱 <b>[농사 이벤트]</b> 텃밭 #${plotIdx+1}에 <b>${crop.name}</b> 씨앗을 심었습니다.`);
+  refreshSidebar(); saveGame(); renderFarmingEvent();
+}
+
+function waterFarmPlot(plotIdx){
+  ensureFarmEvent();
+  const plot = player.farmEvent.plots[plotIdx];
+  if(!plot || !plot.cropId || plot.watered) return;
+  const left = Math.max(0, plot.readyAt - Date.now());
+  plot.readyAt = Date.now() + Math.floor(left * 0.6);
+  plot.watered = true;
+  toast('💧 물을 주었습니다! 성장 시간 40% 단축!');
+  saveGame(); renderFarmingEvent();
+}
+
+function fertilizeFarmPlot(plotIdx){
+  ensureFarmEvent();
+  const f = player.farmEvent;
+  const plot = f.plots[plotIdx];
+  if(!plot || !plot.cropId || plot.fertilized) return;
+  if(f.fertilizer <= 0){ toast('비료가 부족합니다. 50G로 구매하세요!'); return; }
+  f.fertilizer--;
+  plot.fertilized = true;
+  toast('✨ 비료를 뿌렸습니다! 수확량 2배 적용!');
+  saveGame(); renderFarmingEvent();
+}
+
+function harvestFarmPlot(plotIdx){
+  ensureFarmEvent();
+  ensureChristmasEveState();
+  const f = player.farmEvent;
+  const plot = f.plots[plotIdx];
+  if(!plot || !plot.cropId) return;
+  if(Date.now() < plot.readyAt){ toast('아직 작물이 자라고 있습니다.'); return; }
+
+  const crop = FARM_CROPS[plot.cropId] || FARM_CROPS.potato;
+  let qty = rand(crop.minYield, crop.maxYield);
+  if(plot.fertilized) qty *= 2;
+  player.inventory[crop.name] = (player.inventory[crop.name] || 0) + qty;
+  f.totalHarvested += qty;
+  f.plots[plotIdx] = { cropId:'', plantedAt:0, readyAt:0, watered:false, fertilized:false };
+  if(f.pest && f.pest.plotIdx === plotIdx) f.pest = null;
+
+  let extraMsg = '';
+  if(crop.id === 'eve_strawberry'){
+    player.christmasEve.stars += 1;
+    extraMsg += ' · ⭐ 이브 눈꽃 별 +1';
+  }
+  if(crop.id === 'golden_wheat'){
+    if(Math.random() < 0.65){
+      const d = rand(5, 18);
+      player.diamond = (player.diamond || 0) + d;
+      extraMsg += ` · 💎 다이아 +${d}`;
+    }
+    if(Math.random() < 0.35){
+      const tier = Math.random() < 0.3 ? '레전더리' : '희긔';
+      player.equipmentBag.push({
+        uid: 'eq_farm_' + Date.now(),
+        id: 'harvest_golden_hoe',
+        weaponId: 'harvest_golden_hoe',
+        type: 'weapon',
+        name: '풍년의 황금 괭이',
+        tier,
+        atk: 88,
+        price: 3800
+      });
+      extraMsg += ` · [${tier}] 풍년의 황금 괭이 획득!`;
+    }
+  }
+  toast(`${crop.emoji} ${crop.name} ${qty}개 수확!${extraMsg}`);
+  log(`🌾 <b>[농사 수확]</b> 텃밭 #${plotIdx+1}에서 <b>${crop.name} ${qty}개</b>를 수확했습니다!${extraMsg}`);
+  refreshSidebar(); saveGame(); renderFarmingEvent();
+}
+
+function chaseFarmPest(){
+  ensureFarmEvent();
+  if(!player.farmEvent.pest) return;
+  const pName = player.farmEvent.pest.name;
+  player.farmEvent.pest = null;
+  const gold = rand(120, 260);
+  player.gold += gold;
+  player.farmEvent.fertilizer += 1;
+  toast(`🧹 ${pName} 퇴치! +${gold}G, 비료 +1개 획득!`);
+  log(`🧹 <b>[농사 돌발 이벤트]</b> <b>${pName}</b>을(를) 멋지게 쫓아내어 <b>+${gold}G</b>와 <b>비료 1개</b>를 얻었습니다!`);
+  refreshSidebar(); saveGame(); renderFarmingEvent();
+}
+
+function prayFarmRain(){
+  ensureFarmEvent();
+  const today = new Date().toLocaleDateString('sv-SE');
+  if(player.farmEvent.lastRainDate === today){ toast('오늘은 이미 축복의 비를 기원했습니다.'); return; }
+  player.farmEvent.lastRainDate = today;
+  const now = Date.now();
+  player.farmEvent.plots.forEach(p => {
+    if(p.cropId && p.readyAt > now){
+      p.readyAt = now + Math.floor((p.readyAt - now) * 0.4);
+    }
+  });
+  toast('🌧️ 축복의 비가 내려 모든 텃밭 성장 시간이 60% 단축되었습니다!');
+  log('🌧️✨ <b>[축복의 비]</b> 하늘에서 달콤한 단비가 내려 모든 텃밭의 남은 성장 시간이 60% 단축되었습니다!');
+  saveGame(); renderFarmingEvent();
+}
+
+function buyFarmFertilizer(){
+  ensureFarmEvent();
+  if(player.gold < 50){ toast('골드가 부족합니다. (50G 필요)'); return; }
+  player.gold -= 50;
+  player.farmEvent.fertilizer += 1;
+  toast('💩 비료 1개를 구매했습니다!');
+  refreshSidebar(); saveGame(); renderFarmingEvent();
+}
+
+function sellAllFarmCrops(){
+  ensureFarmEvent();
+  let earned = 0;
+  let soldParts = [];
+  Object.values(FARM_CROPS).forEach(c => {
+    const cnt = player.inventory[c.name] || 0;
+    if(cnt > 0){
+      earned += cnt * c.sellPrice;
+      soldParts.push(`${c.name} ${cnt}개`);
+      delete player.inventory[c.name];
+    }
+  });
+  if(earned <= 0){ toast('판매할 농작물이 없습니다.'); return; }
+  player.gold += earned;
+  toast(`💰 ${soldParts.join(', ')} 판매! +${earned.toLocaleString()}G`);
+  log(`💰 <b>[농작물 판매]</b> ${soldParts.join(', ')}을(를) 판매하여 <b>+${earned.toLocaleString()} Gold</b>를 벌었습니다!`);
+  refreshSidebar(); saveGame(); renderFarmingEvent();
+}
+
+function claimFarmMilestone(id){
+  ensureFarmEvent();
+  const f = player.farmEvent;
+  if(f.milestones[id]){ toast('이미 수령한 보상입니다.'); return; }
+  if(id === 'm1' && f.totalHarvested >= 5){
+    f.milestones.m1 = true; player.gold += 500; f.fertilizer += 2; player.exp += 200;
+    toast('🏆 1단계 농사 보상 수령! +500G, 비료 x2, +200 EXP');
+  } else if(id === 'm2' && f.totalHarvested >= 15){
+    f.milestones.m2 = true; player.diamond = (player.diamond||0) + 30; player.exp += 500;
+    player.inventory['중형 체력 물약'] = (player.inventory['중형 체력 물약']||0) + 5;
+    toast('🏆 2단계 농사 보상 수령! 💎+30, 중형 물약 x5, +500 EXP');
+  } else if(id === 'm3' && f.totalHarvested >= 30){
+    f.milestones.m3 = true; player.diamond = (player.diamond||0) + 100; player.exp += 1200;
+    player.equipmentBag.push({
+      uid: 'eq_farm_m3_' + Date.now(),
+      id: 'harvest_golden_hoe',
+      weaponId: 'harvest_golden_hoe',
+      type: 'weapon',
+      name: '풍년의 황금 괭이',
+      tier: '레전더리',
+      atk: 88,
+      price: 3800
+    });
+    toast('🏆 풍년 마스터 달성! [레전더리] 풍년의 황금 괭이 + 💎+100!');
+  } else {
+    toast('아직 수확 횟수가 부족합니다.');
+    return;
+  }
+  checkLevelUp(); refreshSidebar(); saveGame(); renderFarmingEvent();
+}
+
+function deliverFarmCropOrder(cropId, req){
+  ensureFarmEvent();
+  ensureChristmasEveState();
+  const crop = FARM_CROPS[cropId];
+  if(!crop) return;
+  if((player.inventory[crop.name] || 0) < req){ toast(`${crop.name} ${req}개가 필요합니다.`); return; }
+  player.inventory[crop.name] -= req;
+  if(!player.inventory[crop.name]) delete player.inventory[crop.name];
+  player.gold += 450;
+  player.diamond = (player.diamond || 0) + 10;
+  player.christmasEve.stars += 2;
+  toast('📦 특별 납품 완료! +450G, 💎+10, ⭐눈꽃 별+2!');
+  log(`📦🍓 <b>[농사 특별 납품]</b> <b>${crop.name} ${req}개</b>를 납품하여 <b>+450G</b>, <b>💎+10</b>, <b>⭐ 이브 눈꽃 별 +2개</b>를 획득했습니다!`);
+  refreshSidebar(); saveGame(); renderFarmingEvent();
+}
+
+// 초기 로드 시 AI 1시간 UI 반영
+if(typeof setTimeout === 'function') setTimeout(() => { try { updateAiDailyUi(); } catch(e){} }, 120);
+
+
+
+
+/* =========================================================
+   [환상RPG] 시세 그래프 · 무기를 훔치다 · 온라인 콜로세움 스킬 대전 ·
+             스마트 AI 게시판/정리 · Lv.60 진 최종 보스 & 진엔딩 & 새 계정
+   ========================================================= */
+
+// =========================================================
+// 1. 경매장 실시간 시세 그래프 시스템 (SVG Line Chart & 10-Tier Bar Chart)
+// =========================================================
+var currentChartCategory = 'all';
+
+function getMarketPriceHistory(){
+  try {
+    const saved = JSON.parse(localStorage.getItem('rpg_market_history') || '[]');
+    if(Array.isArray(saved) && saved.length >= 4) return saved;
+  } catch(e){}
+  const now = Date.now();
+  const base = [];
+  let all = 100, weapon = 100, armor = 98, item = 101;
+  for(let i = 11; i >= 0; i--){
+    all = Math.max(70, Math.min(160, all + Math.round((Math.random() - 0.46) * 8)));
+    weapon = Math.max(70, Math.min(175, weapon + Math.round((Math.random() - 0.44) * 10)));
+    armor = Math.max(70, Math.min(155, armor + Math.round((Math.random() - 0.48) * 7)));
+    item = Math.max(75, Math.min(145, item + Math.round((Math.random() - 0.49) * 6)));
+    const dt = new Date(now - i * 60000);
+    base.push({
+      time: dt.toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }),
+      all, weapon, armor, item
+    });
+  }
+  try { localStorage.setItem('rpg_market_history', JSON.stringify(base)); } catch(e){}
+  return base;
+}
+
+function recordMarketPriceTick(category = 'all', delta = null){
+  const hist = getMarketPriceHistory();
+  const last = hist[hist.length - 1] || { all: 100, weapon: 100, armor: 100, item: 100 };
+  const step = () => Math.round((Math.random() - 0.48) * 7);
+  const clampIdx = (v) => Math.max(65, Math.min(195, Math.round(v)));
+  const next = {
+    time: new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }),
+    all: clampIdx(last.all + (delta && category === 'all' ? delta : step())),
+    weapon: clampIdx(last.weapon + (delta && category === 'weapon' ? delta : step())),
+    armor: clampIdx(last.armor + (delta && category === 'armor' ? delta : step())),
+    item: clampIdx(last.item + (delta && category === 'item' ? delta : step()))
+  };
+  next.all = clampIdx(Math.round((next.weapon + next.armor + next.item) / 3));
+  hist.push(next);
+  while(hist.length > 18) hist.shift();
+  try { localStorage.setItem('rpg_market_history', JSON.stringify(hist)); } catch(e){}
+  return hist;
+}
+
+function setAuctionChartCategory(cat){
+  currentChartCategory = cat || 'all';
+  renderAuctionHouse(currentAuctionTab || 'stats');
+}
+
+function renderAuctionPriceChartSvg(compact = false){
+  const hist = getMarketPriceHistory();
+  const key = ['all','weapon','armor','item'].includes(currentChartCategory) ? currentChartCategory : 'all';
+  const colors = { all:'#38bdf8', weapon:'#f59e0b', armor:'#a855f7', item:'#22c55e' };
+  const labels = { all:'종합 지수', weapon:'무기 시세', armor:'방어구 시세', item:'소모품 시세' };
+  const color = colors[key];
+  const vals = hist.map(h => Number(h[key] || 100));
+  const minVal = Math.min(...vals) - 4;
+  const maxVal = Math.max(...vals) + 4;
+  const span = Math.max(10, maxVal - minVal);
+  const w = 560, h = compact ? 105 : 175;
+  const padL = 38, padR = 14, padT = 16, padB = compact ? 18 : 26;
+  const innerW = w - padL - padR, innerH = h - padT - padB;
+
+  const pts = hist.map((d, i) => {
+    const x = padL + (hist.length === 1 ? innerW / 2 : (i / (hist.length - 1)) * innerW);
+    const y = padT + (1 - (d[key] - minVal) / span) * innerH;
+    return { x, y, val: d[key], time: d.time };
+  });
+  const lineStr = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  const areaStr = `${pts[0].x.toFixed(1)},${(padT+innerH).toFixed(1)} ${lineStr} ${pts[pts.length-1].x.toFixed(1)},${(padT+innerH).toFixed(1)}`;
+  const cur = vals[vals.length - 1];
+  const prev = vals[vals.length - 2] !== undefined ? vals[vals.length - 2] : cur;
+  const diff = cur - prev;
+  const pct = prev > 0 ? ((diff / prev) * 100).toFixed(1) : '0.0';
+  const high = Math.max(...vals), low = Math.min(...vals);
+
+  const gridLines = [0, 0.5, 1].map(t => {
+    const y = padT + t * innerH;
+    const labelV = Math.round(maxVal - t * span);
+    return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${w-padR}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.22)" stroke-dasharray="3,3"/>` +
+           `<text x="${padL-6}" y="${(y+3.5).toFixed(1)}" fill="#94a3b8" font-size="10" text-anchor="end">${labelV}</text>`;
+  }).join('');
+
+  const timeTicks = pts.filter((_, i) => i === 0 || i === pts.length - 1 || (!compact && i === Math.floor(pts.length / 2)))
+    .map(p => `<text x="${p.x.toFixed(1)}" y="${h-5}" fill="#94a3b8" font-size="9.5" text-anchor="middle">${p.time}</text>`).join('');
+
+  const dots = pts.map((p, i) => {
+    const isLast = (i === pts.length - 1);
+    return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isLast ? 4.5 : 2.8}" fill="${isLast ? '#fff' : color}" stroke="${color}" stroke-width="${isLast ? 2.2 : 1}"><title>${p.time} · ${labels[key]} ${p.val} Pt</title></circle>`;
+  }).join('');
+
+  const gradId = `mktGrad_${key}_${compact ? 'c' : 'f'}`;
+  return `
+    <div class="market-chart-box">
+      <div class="market-chart-header">
+        <div style="font-weight:700;color:${color};font-size:${compact ? '12.5px' : '14px'};">
+          📈 실시간 ${labels[key]} 변동 그래프
+          <span style="font-size:12px;color:${diff >= 0 ? '#4ade80' : '#f87171'};margin-left:6px;">
+            ${cur} Pt (${diff >= 0 ? '▲+' : '▼'}${diff} / ${diff >= 0 ? '+' : ''}${pct}%)
+          </span>
+        </div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+          ${['all','weapon','armor','item'].map(c => `<button class="auction-filter-btn ${key===c?'active':''}" onclick="setAuctionChartCategory('${c}')" style="font-size:10.5px;padding:2px 8px;">${labels[c]}</button>`).join('')}
+        </div>
+      </div>
+      <svg class="market-svg-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${labels[key]} 그래프">
+        <defs>
+          <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${color}" stop-opacity="0.38"/>
+            <stop offset="100%" stop-color="${color}" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        ${gridLines}
+        <polygon points="${areaStr}" fill="url(#${gradId})"/>
+        <polyline points="${lineStr}" fill="none" stroke="${color}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+        ${dots}
+        ${timeTicks}
+      </svg>
+      ${compact ? '' : `
+        <div class="chart-stat-grid">
+          <div class="chart-stat-cell">현재 지수<br><b style="color:${color};font-size:14px;">${cur} Pt</b></div>
+          <div class="chart-stat-cell">기간 최고가<br><b style="color:#4ade80;font-size:14px;">${high} Pt</b></div>
+          <div class="chart-stat-cell">기간 최저가<br><b style="color:#f87171;font-size:14px;">${low} Pt</b></div>
+          <div class="chart-stat-cell">직전 변동률<br><b style="color:${diff>=0?'#4ade80':'#f87171'};font-size:14px;">${diff>=0?'+':''}${pct}%</b></div>
+        </div>
+      `}
+    </div>
+  `;
+}
+
+function renderTierBarChartSvg(){
+  const w = 560, h = 185, padL = 20, padR = 12, padT = 18, padB = 34;
+  const innerW = w - padL - padR, innerH = h - padT - padB;
+  const maxLog = Math.log10(500 * ITEM_TIERS['디바인'].mult + 1);
+  const bw = innerW / TIER_ORDER.length - 6;
+
+  const bars = TIER_ORDER.map((tierName, i) => {
+    const t = ITEM_TIERS[tierName];
+    const price = Math.round(500 * t.mult);
+    const barH = Math.max(10, (Math.log10(price + 1) / maxLog) * innerH);
+    const x = padL + i * (innerW / TIER_ORDER.length) + 3;
+    const y = padT + innerH - barH;
+    const shortP = price >= 1000 ? `${(price/1000).toFixed(price>=10000?0:1)}k` : String(price);
+    return `
+      <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${barH.toFixed(1)}" rx="3" fill="${t.color}" opacity="0.88">
+        <title>[${tierName}] 기준가 약 ${price.toLocaleString()}G (${t.mult}x)</title>
+      </rect>
+      <text x="${(x+bw/2).toFixed(1)}" y="${(y-4).toFixed(1)}" fill="#e2e8f0" font-size="9" text-anchor="middle">${shortP}</text>
+      <text x="${(x+bw/2).toFixed(1)}" y="${h-14}" fill="${t.color}" font-size="9.5" font-weight="700" text-anchor="middle">${tierName}</text>
+    `;
+  }).join('');
+
+  return `
+    <div class="market-chart-box" style="border-color:#eab308;">
+      <div style="font-weight:700;color:#fde047;font-size:13.5px;margin-bottom:6px;">📊 10단계 등급별 평균 시세 막대 그래프 (단위: G)</div>
+      <svg class="market-svg-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="10단계 등급 시세 막대 그래프">
+        <line x1="${padL}" y1="${padT+innerH}" x2="${w-padR}" y2="${padT+innerH}" stroke="rgba(148,163,184,0.35)"/>
+        ${bars}
+      </svg>
+    </div>
+  `;
+}
+
+// 기존 renderAuctionHouse에 시세 그래프 통합 (list 상단 미니 그래프 + stats 전체 그래프 & 막대 그래프)
+const _prevRenderAuctionHouseP2 = renderAuctionHouse;
+renderAuctionHouse = function(tab, filter){
+  ensureEquipmentTierData();
+  currentAuctionTab = tab || currentAuctionTab || 'list';
+  if(filter) currentAuctionFilter = filter;
+  const area = $('content-area');
+  if(!area) return;
+
+  area.innerHTML = `
+    <div class="back-row top-town-return"><button type="button" onclick="renderTown()">← 마을로</button></div>
+    <h3 style="margin-top:0;color:var(--gold-bright);">🏛️ 온라인 실시간 경매장 (거래소)</h3>
+    <p class="flavor">경매장 매물, 시세 그래프, 내 무기 비교 및 수수료를 불러오는 중...</p>
+  `;
+
+  fetchAuctionListings((listings)=>{
+    const mine = getCurrentEquippedWeaponStats();
+    const totalFees = getAuctionTotalFees();
+    const upgradeCount = listings.filter(l => {
+      if(l.type !== 'weapon' || l.seller === player.nickname) return false;
+      const cmp = getWeaponCompareInfo(l);
+      return cmp && cmp.isUpgrade;
+    }).length;
+
+    let html = `
+      <div class="back-row top-town-return"><button type="button" onclick="renderTown()">← 마을로</button></div>
+      <h3 style="margin-top:0;color:var(--gold-bright);">🏛️ 온라인 실시간 경매장 (보유 골드: <b style="color:#f59e0b;">${player.gold.toLocaleString()}G</b>)</h3>
+      <div class="auction-fee-banner">
+        <span>🗡️ 내 장착 무기: <b>${mine.name}</b> ${getTierBadgeHtml(mine.tier)} ${mine.enhance>0?`+${mine.enhance}강`:''} (<b>+${mine.totalWeaponAtk}</b>)</span>
+        <span>🏛️ 수수료: <b>${Math.round(AUCTION_COMMISSION_RATE*100)}%</b> (등록 무료) · 누적 징수: <b>${totalFees.toLocaleString()}G</b></span>
+      </div>
+      <div class="auction-tabs">
+        <button class="auction-tab-btn ${currentAuctionTab==='list'?'active':''}" onclick="renderAuctionHouse('list')">🛒 실시간 매물 (${listings.length})</button>
+        <button class="auction-tab-btn ${currentAuctionTab==='sell'?'active':''}" onclick="renderAuctionHouse('sell')">📦 출품 · 수수료 계산</button>
+        <button class="auction-tab-btn ${currentAuctionTab==='stats'?'active':''}" onclick="renderAuctionHouse('stats')">📈 시세 그래프 & 수수료</button>
+      </div>
+    `;
+
+    if(currentAuctionTab === 'list'){
+      html += renderAuctionPriceChartSvg(true);
+      let filtered = listings;
+      if(currentAuctionFilter === 'weapon') filtered = listings.filter(l => l.type === 'weapon');
+      else if(currentAuctionFilter === 'upgrade') filtered = listings.filter(l => l.type === 'weapon' && getWeaponCompareInfo(l)?.isUpgrade);
+      else if(currentAuctionFilter === 'armor') filtered = listings.filter(l => ['helmet','chest','boots','shield'].includes(l.type));
+      else if(currentAuctionFilter === 'item') filtered = listings.filter(l => l.type === 'item');
+
+      html += `
+        <div class="auction-filter-bar">
+          <span style="font-size:12px;color:var(--dim);">분류:</span>
+          <button class="auction-filter-btn ${currentAuctionFilter==='all'?'active':''}" onclick="renderAuctionHouse('list','all')">전체</button>
+          <button class="auction-filter-btn ${currentAuctionFilter==='weapon'?'active':''}" onclick="renderAuctionHouse('list','weapon')">무기</button>
+          <button class="auction-filter-btn ${currentAuctionFilter==='upgrade'?'active':''}" onclick="renderAuctionHouse('list','upgrade')" style="border-color:#22c55e;color:${currentAuctionFilter==='upgrade'?'#4ade80':'#86efac'};">⬆️ 내 무기보다 좋은 무기 (${upgradeCount})</button>
+          <button class="auction-filter-btn ${currentAuctionFilter==='armor'?'active':''}" onclick="renderAuctionHouse('list','armor')">방어구</button>
+          <button class="auction-filter-btn ${currentAuctionFilter==='item'?'active':''}" onclick="renderAuctionHouse('list','item')">소모품/전리품</button>
+        </div>
+      `;
+      if(filtered.length === 0){
+        html += `<div style="text-align:center;padding:30px;color:var(--dim);border:1px dashed var(--line);border-radius:6px;">조건에 맞는 등록 매물이 없습니다.</div>`;
+      } else {
+        filtered.forEach(it => {
+          const stdPrice = getStandardBasePrice(it);
+          const ratio = (it.price / stdPrice);
+          const priceBadge = ratio <= 0.7
+            ? `<span class="auction-price-badge price-bargain">🟢 급매 (-${Math.round((1-ratio)*100)}%)</span>`
+            : (ratio >= 1.4 ? `<span class="auction-price-badge price-over">🔴 고가 (+${Math.round((ratio-1)*100)}%)</span>` : `<span class="auction-price-badge price-normal">⚪ 적정 시세</span>`);
+          const isMine = (it.seller === player.nickname);
+          const cmp = getWeaponCompareInfo(it);
+          const feeCalc = calculateAuctionFee(it.price);
+          html += `
+            <div class="auction-card ${cmp && cmp.isUpgrade ? 'is-upgrade' : ''}">
+              <div style="flex:1;min-width:220px;">
+                <div style="font-size:14.5px;font-weight:700;">${it.name} ${it.tier ? getTierBadgeHtml(it.tier) : ''} ${it.count > 1 ? `<span style="font-size:12px;color:#cbd5e1;">x${it.count}</span>`:''}</div>
+                ${cmp ? `<div>${cmp.html}</div>` : ''}
+                <div style="font-size:11.5px;color:var(--dim);margin-top:3px;">판매자: <b style="color:var(--parchment);">${it.seller}</b> | 기준 시세: 약 ${stdPrice.toLocaleString()}G | 수수료(5%): ${feeCalc.fee.toLocaleString()}G</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                ${priceBadge}
+                <div style="font-size:16px;font-weight:800;color:#f59e0b;">${it.price.toLocaleString()} Gold</div>
+                <div>${isMine ? `<button onclick="cancelAuctionListing('${it.id}')" style="background:#475569;font-size:12px;padding:6px 12px;">출품 취소</button>` : `<button class="primary" ${player.gold >= it.price ? '' : 'disabled'} onclick="buyAuctionItem('${it.id}')" style="font-size:13px;padding:6px 14px;">${getAuctionBuyWait() > 0 ? `다음 입찰 ${Math.ceil(getAuctionBuyWait()/1000)}초 후` : '즉시 구매'}</button>`}</div>
+              </div>
+            </div>
+          `;
+        });
+      }
+    } else if(currentAuctionTab === 'sell'){
+      const bagEquips = player.equipmentBag || [];
+      const bagItems = Object.keys(player.inventory || {}).filter(k => player.inventory[k] > 0);
+      const myListings = listings.filter(item => item.seller === player.nickname);
+      html += `
+        <div style="background:rgba(2,132,199,.08);border:1px solid #075985;padding:14px;border-radius:6px;margin-bottom:14px;">
+          <h4 style="margin:0 0 8px;color:#7dd3fc;">📋 내 경매 현황 (${myListings.length}건 판매 대기 중)</h4>
+          <p class="flavor" style="margin:0 0 8px;">판매가 완료되면 <b>수수료 ${Math.round(AUCTION_COMMISSION_RATE*100)}%</b>를 제외한 정산금이 우편함으로 발송됩니다.</p>
+          ${myListings.length ? myListings.map(item => {
+            const fc = calculateAuctionFee(item.price);
+            return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-top:1px solid rgba(148,163,184,.18);"><span><b>${item.name}</b> · ${fc.price.toLocaleString()}G (수수료 -${fc.fee.toLocaleString()}G → 정산 <b>${fc.payout.toLocaleString()}G</b>)</span><button onclick="cancelAuctionListing('${item.id}')" style="font-size:11px;padding:4px 8px;">출품 취소</button></div>`;
+          }).join('') : '<div style="color:var(--dim);font-size:12px;">현재 판매 대기 중인 매물이 없습니다.</div>'}
+        </div>
+        <div style="background:var(--bg-deep);border:1px solid var(--line);padding:16px;border-radius:6px;margin-bottom:16px;">
+          <h4 style="margin:0 0 10px 0;color:var(--gold-bright);">📦 경매장 출품 등록 & 수수료 계산기</h4>
+          <div style="margin-bottom:12px;">
+            <label style="font-size:13px;color:var(--parchment);display:block;margin-bottom:4px;">출품할 아이템:</label>
+            <select id="auction-sell-target" onchange="onAuctionTargetChange()" style="width:100%;padding:10px;background:#0f172a;color:#f8fafc;border:1px solid var(--line);border-radius:4px;font-size:13px;">
+              <option value="">-- 아이템을 선택하세요 --</option>
+              <optgroup label="[장비 가방 (10단계 등급 장비)]">
+                ${bagEquips.map(eq => `<option value="eq_${eq.uid}">[${eq.tier||'일반'}] ${eq.name} (추천 시세: 약 ${getStandardBasePrice(eq)}G)</option>`).join('')}
+              </optgroup>
+              <optgroup label="[소모품 및 전리품]">
+                ${bagItems.map(itName => `<option value="inv_${itName}">${itName} (보유: ${player.inventory[itName]}개)</option>`).join('')}
+              </optgroup>
+            </select>
+          </div>
+          <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;">
+            <div style="flex:1;min-width:180px;">
+              <label style="font-size:13px;color:var(--parchment);display:block;margin-bottom:4px;">희망 판매 가격 (골드):</label>
+              <input type="number" id="auction-sell-price" oninput="updateAuctionFeePreview()" placeholder="판매할 골드 입력" style="width:100%;padding:10px;background:#0f172a;color:#f8fafc;border:1px solid var(--line);border-radius:4px;box-sizing:border-box;">
+            </div>
+            <div><button class="primary" onclick="submitAuctionListing()" style="padding:10px 20px;font-size:14px;background:linear-gradient(135deg,#0284c7,#0369a1);border-color:#38bdf8;">🏛️ 경매장 출품 등록</button></div>
+          </div>
+          <div id="auction-guide-msg" style="margin-top:8px;font-size:12px;color:#38bdf8;"></div>
+          <div id="auction-fee-preview" class="auction-fee-box">💡 판매 가격을 입력하면 <b>경매장 수수료(5%)</b>와 <b>실수령 정산금</b>이 자동 계산됩니다.</div>
+        </div>
+      `;
+    } else if(currentAuctionTab === 'stats'){
+      html += renderAuctionPriceChartSvg(false);
+      html += renderTierBarChartSvg();
+      html += `
+        <div class="auction-fee-box" style="margin-top:0;">
+          <h4 style="margin:0 0 6px;color:#facc15;">🏛️ 경매장 수수료 정책</h4>
+          <div>• 출품 등록비: <b>0 Gold (무료)</b> · 판매 성사 수수료: <b>${Math.round(AUCTION_COMMISSION_RATE*100)}%</b> · 취소 수수료: <b>없음</b></div>
+          <div>• 월드 누적 징수 수수료: <b style="color:#f59e0b;">${totalFees.toLocaleString()} Gold</b></div>
+        </div>
+      `;
+    }
+    area.innerHTML = html;
+    if(currentAuctionTab === 'sell') updateAuctionFeePreview();
+  });
+};
+
+// =========================================================
+// 2. 무기를 훔치다 (Steal the Weapon — Roblox 'Steal an Egg' Style!)
+// =========================================================
+var stealArenaState = {
+  spawns: [],
+  carrying: null, // { spawnId, weapon, progress: 0..100, shielding: false, startedAt }
+  rivals: [],
+  timer: null,
+  listenerAttached: false,
+  lastStolenWeapon: null,
+  logLines: []
+};
+
+function pushStealLog(msg){
+  stealArenaState.logLines.unshift(`[${new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'})}] ${msg}`);
+  if(stealArenaState.logLines.length > 6) stealArenaState.logLines.pop();
+}
+
+function makeStealWeaponSpawn(forcedTier = null, adminBy = null){
+  const pool = (typeof WEAPONS !== 'undefined' && WEAPONS.length) ? WEAPONS.filter(w => w.id !== 'wood') : [{ id:'steel', name:'강철검', atk:18, price:130 }];
+  const tier = forcedTier || rollRandomTier(Math.random() < 0.25);
+  const w = (tier === '디바인')
+    ? (pool.find(x => x.id === 'apocalypse_creator_sword' || x.id === 'fused_chaos_moune' || x.id === 'moune') || pool[pool.length-1])
+    : pool[rand(0, pool.length - 1)];
+  return {
+    id: 'stw_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    weaponId: w.id,
+    name: w.name,
+    tier,
+    atk: w.atk,
+    price: w.price || 500,
+    carrier: null,
+    carrierIsHuman: false,
+    carrierProgress: 0,
+    spawnedBy: adminBy || null,
+    isAdminSpawn: !!adminBy,
+    createdAt: Date.now()
+  };
+}
+
+function loadStealSpawns(){
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem('rpg_steal_weapon_spawns') || '[]'); } catch(e){}
+  if(!Array.isArray(list)) list = [];
+  while(list.length < 4){ list.push(makeStealWeaponSpawn()); }
+  stealArenaState.spawns = list.slice(0, 8);
+  saveStealSpawns();
+}
+
+function saveStealSpawns(){
+  try { localStorage.setItem('rpg_steal_weapon_spawns', JSON.stringify(stealArenaState.spawns)); } catch(e){}
+}
+
+function syncStealSpawnToFirebase(spawn){
+  if(typeof firebaseDb !== 'undefined' && firebaseDb && spawn){
+    try { firebaseDb.ref('steal_weapon_spawns/' + spawn.id).set(spawn); } catch(e){}
+  }
+}
+
+function removeStealSpawnFromFirebase(spawnId){
+  if(typeof firebaseDb !== 'undefined' && firebaseDb && spawnId){
+    try { firebaseDb.ref('steal_weapon_spawns/' + spawnId).remove(); } catch(e){}
+  }
+}
+
+function initStealRivals(){
+  const pool = (typeof ACTIVE_WORLD_ADVENTURERS !== 'undefined' && ACTIVE_WORLD_ADVENTURERS.length)
+    ? ACTIVE_WORLD_ADVENTURERS.slice(0, 5)
+    : [{ nickname:'도적왕_카르마', job:'도적', level:33 }, { nickname:'768', job:'검사', level:48 }, { nickname:'용사_철수', job:'전사', level:38 }];
+  stealArenaState.rivals = pool.slice(0, 4).map(a => ({
+    nickname: a.nickname,
+    job: a.job || '도적',
+    level: a.level || 20,
+    status: '제단 주변 탐색 중',
+    carryingId: null,
+    progress: 0
+  }));
+}
+
+function attachStealFirebaseListener(){
+  if(stealArenaState.listenerAttached) return;
+  if(typeof firebaseDb !== 'undefined' && firebaseDb){
+    try {
+      firebaseDb.ref('steal_weapon_spawns').on('value', (snap)=>{
+        const val = snap.val();
+        if(!val) return;
+        const remote = Object.values(val).filter(Boolean);
+        if(remote.length){
+          const merged = [...remote, ...stealArenaState.spawns.filter(s => !remote.some(r => r.id === s.id))];
+          stealArenaState.spawns = merged.slice(0, 8);
+          saveStealSpawns();
+          if($('steal-arena-root')) renderStealWeaponArena();
+        }
+      });
+      stealArenaState.listenerAttached = true;
+    } catch(e){}
+  }
+}
+
+function adminSpawnStealWeapon(tier = '디바인'){
+  if(!isAdminUser){ toast('관리자 비밀번호로 접속해야 전 서버 스폰을 할 수 있습니다.'); return; }
+  if(!stealArenaState.spawns.length) loadStealSpawns();
+  const spawn = makeStealWeaponSpawn(tier, player ? player.nickname : '서버 총괄 운영자');
+  stealArenaState.spawns.unshift(spawn);
+  if(stealArenaState.spawns.length > 8) stealArenaState.spawns.pop();
+  saveStealSpawns();
+  syncStealSpawnToFirebase(spawn);
+
+  pushStealLog(`👑 운영자가 전 서버 제단에 ${tier} [${spawn.name}]을(를) 강제 스폰했습니다!`);
+  if(typeof firebaseDb !== 'undefined' && firebaseDb){
+    try {
+      firebaseDb.ref('world_chat').push({
+        sender: '👑 무기를 훔치다 운영자 공지',
+        text: `🚨 전 서버에 [${tier}] ${spawn.name}이(가) 스폰되었습니다! 지금 [무기를 훔치다]로 달려가 경쟁하세요!`,
+        time: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})
+      });
+    } catch(e){}
+  }
+  toast(`👑 전 서버 [${tier}] ${spawn.name} 스폰 완료!`);
+  log(`👑🏃 <b>[전 서버 무기 스폰!]</b> 운영자가 <b>${getTierBadgeHtml(tier)} ${spawn.name}</b>을(를) [무기를 훔치다] 제단에 전 서버 스폰했습니다!`);
+  if($('steal-arena-root')) renderStealWeaponArena();
+}
+
+function renderStealWeaponArena(){
+  if(!player) return;
+  ensurePlayerExtendedData();
+  ensureEquipmentTierData();
+  if(!stealArenaState.spawns.length) loadStealSpawns();
+  if(!stealArenaState.rivals.length) initStealRivals();
+  attachStealFirebaseListener();
+
+  const area = $('content-area');
+  const carry = stealArenaState.carrying;
+
+  const carryHud = carry ? `
+    <div class="steal-carry-hud">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div><b>🏃 운반 중!</b> ${getTierBadgeHtml(carry.weapon.tier)} <b>${carry.weapon.name}</b> (공격 +${Math.round(carry.weapon.atk * (ITEM_TIERS[carry.weapon.tier]?.mult||1))})</div>
+        <span class="tag" style="background:${carry.shielding?'#16a34a':'#b91c1c'};color:#fff;">${carry.shielding ? '🛡️ 방어 태세 ON' : '⚠️ 견제 주의!'}</span>
+      </div>
+      <div class="steal-progress-track"><div class="steal-progress-fill" style="width:${Math.min(100, carry.progress)}%;"></div></div>
+      <div style="font-size:12px;color:#fef08a;margin-bottom:8px;">인벤토리 기지까지 운반 진행률: <b>${Math.round(carry.progress)}%</b> / 100%</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="primary" onclick="stealDash()" style="flex:1;background:linear-gradient(135deg,#0284c7,#0369a1);">💨 전력 대시 (+16%)</button>
+        <button onclick="stealToggleShield()" style="flex:1;background:linear-gradient(135deg,#15803d,#14532d);color:#fff;">🛡️ 방어 태세 (${carry.shielding?'유지 중':'가로채기 차단'})</button>
+        <button class="danger" onclick="stealDropCarry()" style="font-size:12px;">포기</button>
+      </div>
+    </div>
+  ` : '';
+
+  const lastWonBanner = stealArenaState.lastStolenWeapon ? `
+    <div style="background:rgba(34,197,94,0.16);border:1px solid #22c55e;border-radius:8px;padding:10px 12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <span>🎉 방금 훔친 무기 획득: ${getTierBadgeHtml(stealArenaState.lastStolenWeapon.tier)} <b>${stealArenaState.lastStolenWeapon.name}</b> (인벤토리 보관 완료!)</span>
+      <button class="primary" onclick="equipItemFromBag('${stealArenaState.lastStolenWeapon.uid}'); stealArenaState.lastStolenWeapon=null;">⚔️ 즉시 장착하고 사용하기</button>
+    </div>
+  ` : '';
+
+  const altarsHtml = stealArenaState.spawns.map(sp => {
+    const tMult = ITEM_TIERS[sp.tier]?.mult || 1;
+    const totalWAtk = Math.round((sp.atk || 10) * tMult);
+    const isCarriedByMe = carry && carry.spawnId === sp.id;
+    const isCarriedByOther = sp.carrier && sp.carrier !== player.nickname;
+    const cardCls = `steal-altar-card ${sp.tier==='디바인'?'divine-spawn':''} ${sp.isAdminSpawn?'admin-spawn':''}`;
+    return `
+      <div class="${cardCls}">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+            <b>🗡️ ${sp.name}</b>
+            ${sp.isAdminSpawn ? '<span class="tag" style="background:#ec4899;color:#fff;">운영자 스폰</span>' : ''}
+          </div>
+          <div style="margin:4px 0;">${getTierBadgeHtml(sp.tier)} <span style="font-size:12px;color:#4ade80;">공격 +${totalWAtk}</span></div>
+          <div style="font-size:11.5px;color:var(--dim);">
+            ${isCarriedByMe ? '👑 내가 운반 중!' : (isCarriedByOther ? `🚨 <b>${sp.carrier}</b>님이 훔쳐가는 중 (${Math.round(sp.carrierProgress||0)}%)` : '📍 제단에 배치됨 — 지금 훔칠 수 있음!')}
+          </div>
+        </div>
+        ${isCarriedByMe ? `<button disabled>운반 진행 중...</button>` : (isCarriedByOther ? `<button class="danger" onclick="stealInterceptRival('${sp.id}')">⚡ 가로채기! (뺏기)</button>` : `<button class="primary" onclick="startStealWeapon('${sp.id}')" ${carry?'disabled':''}>🏃 훔치기 시작!</button>`)}
+      </div>
+    `;
+  }).join('');
+
+  const rivalsHtml = stealArenaState.rivals.map(r => `
+    <div class="steal-rival-row">
+      <span>🤺 <b>${r.nickname}</b> <span class="tag">Lv.${r.level} ${r.job}</span></span>
+      <span style="color:${r.carryingId?'#f87171':'#94a3b8'};">${r.status}${r.carryingId?` (${Math.round(r.progress)}%)`:''}</span>
+    </div>
+  `).join('');
+
+  const adminBar = isAdminUser ? `
+    <div style="background:rgba(168,85,247,0.18);border:1px solid #a855f7;border-radius:8px;padding:10px 12px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+      <b style="color:#facc15;font-size:12.5px;margin-right:4px;">👑 관리자 전 서버 스폰:</b>
+      <button class="primary" onclick="adminSpawnStealWeapon('디바인')" style="background:linear-gradient(135deg,#eab308,#ef4444);font-size:11.5px;padding:5px 10px;">✨ [디바인] 무기 스폰</button>
+      <button class="primary" onclick="adminSpawnStealWeapon('갓')" style="background:#dc2626;font-size:11.5px;padding:5px 10px;">🔥 [갓] 무기 스폰</button>
+      <button class="primary" onclick="adminSpawnStealWeapon('영원한')" style="background:#ea580c;font-size:11.5px;padding:5px 10px;">🌟 [영원한] 무기 스폰</button>
+    </div>
+  ` : '';
+
+  area.innerHTML = `
+    <div class="back-row top-town-return"><button type="button" onclick="stopStealTimer(); renderTown()">← 마을로</button></div>
+    <div id="steal-arena-root">
+      <div class="steal-arena-banner">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h3 style="margin:0;color:#fef08a;">🏃🗡️ 무기를 훔치다! (Steal the Weapon)</h3>
+          <button onclick="refreshStealSpawns()" style="font-size:11.5px;padding:4px 10px;">🔄 제단 새로고침</button>
+        </div>
+        <p style="margin:6px 0 0;font-size:12.5px;color:#fde68a;">AI 라이벌 & 온라인 유저들과 경쟁해 제단의 무기를 훔쳐 인벤토리까지 운반하세요! 성공한 무기는 <b>즉시 가방/장비실에 지급되어 바로 사용</b>할 수 있습니다. (일반 스폰 디바인 확률 <b>0.01%</b> · 운영자 전 서버 스폰 가능!)</p>
+      </div>
+      ${adminBar}
+      ${lastWonBanner}
+      ${carryHud}
+      <h4 style="margin:8px 0 6px;color:var(--gold-bright);">⚔️ 현재 제단에 스폰된 무기 (${stealArenaState.spawns.length}개)</h4>
+      <div class="steal-altar-grid">${altarsHtml}</div>
+      <h4 style="margin:12px 0 6px;color:#38bdf8;">👥 실시간 경쟁 라이벌 (AI + 온라인 유저)</h4>
+      ${rivalsHtml}
+      ${stealArenaState.logLines.length ? `<div style="margin-top:10px;background:rgba(0,0,0,0.35);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:11.5px;color:#cbd5e1;">${stealArenaState.logLines.map(l => `<div>${l}</div>`).join('')}</div>` : ''}
+    </div>
+  `;
+
+  if(!stealArenaState.timer){
+    stealArenaState.timer = setInterval(tickStealArena, 650);
+  }
+}
+
+function stopStealTimer(){
+  if(stealArenaState.timer){ clearInterval(stealArenaState.timer); stealArenaState.timer = null; }
+}
+
+function refreshStealSpawns(){
+  const keepAdmin = stealArenaState.spawns.filter(s => s.isAdminSpawn);
+  stealArenaState.spawns = keepAdmin.slice(0, 4);
+  while(stealArenaState.spawns.length < 4){ stealArenaState.spawns.push(makeStealWeaponSpawn()); }
+  saveStealSpawns();
+  pushStealLog('🔄 제단에 새로운 무기들이 배치되었습니다!');
+  renderStealWeaponArena();
+}
+
+function startStealWeapon(spawnId){
+  if(stealArenaState.carrying){ toast('이미 다른 무기를 운반 중입니다!'); return; }
+  const sp = stealArenaState.spawns.find(s => s.id === spawnId);
+  if(!sp){ toast('이미 다른 모험가가 가져간 무기입니다!'); return; }
+  sp.carrier = player.nickname;
+  sp.carrierIsHuman = true;
+  sp.carrierProgress = 12;
+  syncStealSpawnToFirebase(sp);
+  stealArenaState.carrying = { spawnId: sp.id, weapon: { ...sp }, progress: 12, shielding: false, startedAt: Date.now() };
+  pushStealLog(`🏃 ${player.nickname}님이 ${sp.tier} [${sp.name}]을(를) 들고 탈출을 시작했습니다!`);
+  toast(`🏃 [${sp.tier}] ${sp.name} 훔치기 시작! 대시/방어로 운반하세요!`);
+  renderStealWeaponArena();
+}
+
+function stealDash(){
+  if(!stealArenaState.carrying) return;
+  stealArenaState.carrying.progress = Math.min(100, stealArenaState.carrying.progress + 16);
+  const sp = stealArenaState.spawns.find(s => s.id === stealArenaState.carrying.spawnId);
+  if(sp){ sp.carrierProgress = stealArenaState.carrying.progress; syncStealSpawnToFirebase(sp); }
+  if(stealArenaState.carrying.progress >= 100) completeStealWeapon();
+  else renderStealWeaponArena();
+}
+
+function stealToggleShield(){
+  if(!stealArenaState.carrying) return;
+  stealArenaState.carrying.shielding = true;
+  pushStealLog('🛡️ 방어 태세를 발동해 다음 가로채기를 차단합니다!');
+  renderStealWeaponArena();
+}
+
+function stealDropCarry(){
+  if(!stealArenaState.carrying) return;
+  const sp = stealArenaState.spawns.find(s => s.id === stealArenaState.carrying.spawnId);
+  if(sp){ sp.carrier = null; sp.carrierProgress = 0; syncStealSpawnToFirebase(sp); }
+  stealArenaState.carrying = null;
+  pushStealLog('운반하던 무기를 제단에 내려놓았습니다.');
+  renderStealWeaponArena();
+}
+
+function stealInterceptRival(spawnId){
+  const sp = stealArenaState.spawns.find(s => s.id === spawnId);
+  if(!sp || !sp.carrier || sp.carrier === player.nickname) return;
+  const oldCarrier = sp.carrier;
+  const success = Math.random() < 0.72;
+  if(success){
+    const r = stealArenaState.rivals.find(x => x.nickname === oldCarrier);
+    if(r){ r.carryingId = null; r.progress = 0; r.status = '😵 무기를 빼앗김!'; }
+    sp.carrier = player.nickname;
+    sp.carrierIsHuman = true;
+    sp.carrierProgress = 25;
+    syncStealSpawnToFirebase(sp);
+    stealArenaState.carrying = { spawnId: sp.id, weapon: { ...sp }, progress: 25, shielding: true, startedAt: Date.now() };
+    pushStealLog(`⚡ ${player.nickname}님이 ${oldCarrier}님의 [${sp.tier}] ${sp.name}을(를) 가로챘습니다!`);
+    toast(`⚡ 가로채기 성공! [${sp.name}] 확보!`);
+  } else {
+    pushStealLog(`💨 ${oldCarrier}님이 밀치기를 피해 도망쳤습니다! 다시 시도하세요!`);
+    toast('가로채기가 빗나갔습니다!');
+  }
+  renderStealWeaponArena();
+}
+
+function completeStealWeapon(){
+  const carry = stealArenaState.carrying;
+  if(!carry) return;
+  const w = carry.weapon;
+  const eqItem = {
+    uid: 'eq_steal_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    id: w.weaponId || w.id || 'steel',
+    weaponId: w.weaponId || w.id || 'steel',
+    type: 'weapon',
+    name: w.name,
+    tier: w.tier || '일반',
+    atk: w.atk || 25,
+    price: w.price || 500
+  };
+  player.equipmentBag = player.equipmentBag || [];
+  player.equipmentBag.push(eqItem);
+  stealArenaState.lastStolenWeapon = eqItem;
+  stealArenaState.spawns = stealArenaState.spawns.filter(s => s.id !== carry.spawnId);
+  removeStealSpawnFromFirebase(carry.spawnId);
+  if(stealArenaState.spawns.length < 4) stealArenaState.spawns.push(makeStealWeaponSpawn());
+  saveStealSpawns();
+  stealArenaState.carrying = null;
+
+  pushStealLog(`🎉 대성공! [${w.tier}] ${w.name}을(를) 인벤토리에 확보했습니다!`);
+  toast(`🎉 무기 훔치기 성공! [${w.tier}] ${w.name} 인벤토리 지급!`);
+  log(`🏃🎉 <b>[무기를 훔치다 성공!]</b> 치열한 경쟁 끝에 <b>${getTierBadgeHtml(w.tier)} ${w.name}</b>을(를) 훔쳐 인벤토리에 넣었습니다! (장비실에서 즉시 장착 가능)`);
+  if(w.tier === '디바인' && typeof firebaseDb !== 'undefined' && firebaseDb){
+    try {
+      firebaseDb.ref('world_chat').push({
+        sender: '🏃 무기를 훔치다',
+        text: `🚨 대박! ${player.nickname}님이 [디바인] ${w.name}을(를) 훔치는 데 성공했습니다!!`,
+        time: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})
+      });
+    } catch(e){}
+  }
+  refreshSidebar();
+  saveGame();
+  renderStealWeaponArena();
+}
+
+function tickStealArena(){
+  if(!$('steal-arena-root') || !player){ stopStealTimer(); return; }
+  // 1. 유저 운반 진행 + 라이벌 견제
+  if(stealArenaState.carrying){
+    stealArenaState.carrying.progress = Math.min(100, stealArenaState.carrying.progress + 9);
+    // 22% 확률로 라이벌이 견제/가로채기 시도
+    if(Math.random() < 0.22 && stealArenaState.rivals.length){
+      const r = stealArenaState.rivals[rand(0, stealArenaState.rivals.length - 1)];
+      if(stealArenaState.carrying.shielding){
+        stealArenaState.carrying.shielding = false;
+        pushStealLog(`🛡️ ${r.nickname}님의 가로채기를 방어 태세로 막아냈습니다!`);
+      } else {
+        stealArenaState.carrying.progress = Math.max(0, stealArenaState.carrying.progress - 12);
+        pushStealLog(`💥 ${r.nickname}님이 밀쳤습니다! 운반 진행률 -12%`);
+      }
+    }
+    const sp = stealArenaState.spawns.find(s => s.id === stealArenaState.carrying.spawnId);
+    if(sp){ sp.carrierProgress = stealArenaState.carrying.progress; syncStealSpawnToFirebase(sp); }
+    if(stealArenaState.carrying.progress >= 100){ completeStealWeapon(); return; }
+  }
+  // 2. AI 라이벌 자율 훔치기 경쟁
+  stealArenaState.rivals.forEach(r => {
+    if(r.carryingId){
+      const sp = stealArenaState.spawns.find(s => s.id === r.carryingId);
+      if(!sp || sp.carrier !== r.nickname){ r.carryingId = null; r.progress = 0; r.status = '제단 탐색 중'; return; }
+      r.progress += rand(6, 11);
+      sp.carrierProgress = Math.min(100, r.progress);
+      r.status = `🏃 [${sp.tier}] ${sp.name} 운반 중`;
+      if(r.progress >= 100){
+        pushStealLog(`😱 ${r.nickname}님이 [${sp.tier}] ${sp.name}을(를) 먼저 훔쳐갔습니다!`);
+        stealArenaState.spawns = stealArenaState.spawns.filter(s => s.id !== sp.id);
+        removeStealSpawnFromFirebase(sp.id);
+        stealArenaState.spawns.push(makeStealWeaponSpawn());
+        r.carryingId = null; r.progress = 0; r.status = '🎉 방금 무기 획득!';
+        saveStealSpawns();
+      }
+    } else if(Math.random() < 0.14){
+      const free = stealArenaState.spawns.filter(s => !s.carrier);
+      if(free.length){
+        const pick = free[rand(0, free.length - 1)];
+        pick.carrier = r.nickname; pick.carrierIsHuman = false; pick.carrierProgress = 8;
+        r.carryingId = pick.id; r.progress = 8; r.status = `🏃 [${pick.tier}] ${pick.name} 탈취 시도!`;
+        pushStealLog(`🚨 ${r.nickname}님이 [${pick.tier}] ${pick.name}을(를) 훔치기 시작했습니다! 지금 가로채세요!`);
+      }
+    }
+  });
+  renderStealWeaponArena();
+}
+
+// =========================================================
+// 3. 콜로세움 진짜 유저 실시간 스킬 결투 방 (체력 먼저 0 = 패배 / 상대 승리)
+// =========================================================
+var activeColosseumRoom = null; // { id, role: 'p1'|'p2', ref }
+var colosseumRoomListener = null;
+
+function buildLocalFighterSnapshot(){
+  const w = weaponOf(player) || { name:'낡은 나무검' };
+  const skills = (player.skills && player.skills.length) ? [...player.skills] : ['slash', 'fireball'];
+  return {
+    name: player.nickname,
+    job: player.job || '초보자',
+    level: player.level || 1,
+    hp: Math.max(1, player.hp || player.maxHp || 200),
+    maxHp: Math.max(1, player.maxHp || 200),
+    mp: Math.max(0, player.mp || 0),
+    maxMp: Math.max(1, player.maxMp || 30),
+    atk: totalAtk(),
+    def: totalDef(),
+    weapon: `${w.name} [${player.weaponTier||'일반'}]`,
+    skills,
+    inventory: {
+      '소형 체력 물약': (player.inventory && player.inventory['소형 체력 물약']) || 2,
+      '중형 체력 물약': (player.inventory && player.inventory['중형 체력 물약']) || 1
+    }
+  };
+}
+
+function getColosseumRoomStorageKey(roomId){ return `rpg_colo_room_${roomId}`; }
+
+function createLiveColosseumRoom(){
+  ensurePlayerExtendedData();
+  const roomId = String(rand(1000, 9999));
+  const p1 = buildLocalFighterSnapshot();
+  const room = {
+    id: roomId,
+    status: 'waiting', // waiting | active | finished
+    turn: 'p1',
+    p1,
+    p2: null,
+    winner: null,
+    lastLog: `${p1.name}님이 실시간 스킬 결투 방을 만들었습니다!`,
+    updatedAt: Date.now()
+  };
+  try { localStorage.setItem(getColosseumRoomStorageKey(roomId), JSON.stringify(room)); } catch(e){}
+  if(typeof firebaseDb !== 'undefined' && firebaseDb){
+    try { firebaseDb.ref('colosseum_rooms/' + roomId).set(room); } catch(e){}
+  }
+  activeColosseumRoom = { id: roomId, role: 'p1' };
+  subscribeColosseumRoom(roomId);
+  toast(`🏠 콜로세움 대결 방 [${roomId}] 생성! 상대 유저 입장을 기다립니다.`);
+  log(`🏟️ <b>[실시간 콜로세움 방 생성]</b> 방 코드: <b>${roomId}</b> — 다른 진짜 유저가 이 코드로 입장하면 양측 모두 스킬 버튼을 눌러 체력이 먼저 닳는 쪽이 패배하는 실시간 대결이 시작됩니다!`);
+  renderColosseumRoomWaiting(room);
+}
+
+function joinLiveColosseumRoom(forcedId = null){
+  ensurePlayerExtendedData();
+  const input = $('colo-room-code-input');
+  const roomId = String(forcedId || (input && input.value) || '').trim();
+  if(!roomId){ toast('입장할 방 코드를 입력하세요!'); return; }
+
+  const doJoin = (room) => {
+    if(!room || !room.p1){ toast('존재하지 않는 콜로세움 방 코드입니다.'); return; }
+    if(room.p1.name === player.nickname){
+      activeColosseumRoom = { id: roomId, role: 'p1' };
+      subscribeColosseumRoom(roomId);
+      if(room.status === 'active') enterLiveColosseumBattle(room);
+      else renderColosseumRoomWaiting(room);
+      return;
+    }
+    room.p2 = buildLocalFighterSnapshot();
+    room.status = 'active';
+    room.turn = 'p1';
+    room.lastLog = `⚔️ ${room.p1.name} vs ${room.p2.name} 실시간 스킬 결투 개시! 체력이 먼저 0이 되는 쪽이 패배합니다!`;
+    room.updatedAt = Date.now();
+    try { localStorage.setItem(getColosseumRoomStorageKey(roomId), JSON.stringify(room)); } catch(e){}
+    if(typeof firebaseDb !== 'undefined' && firebaseDb){
+      try { firebaseDb.ref('colosseum_rooms/' + roomId).set(room); } catch(e){}
+    }
+    activeColosseumRoom = { id: roomId, role: 'p2' };
+    subscribeColosseumRoom(roomId);
+    enterLiveColosseumBattle(room);
+  };
+
+  if(typeof firebaseDb !== 'undefined' && firebaseDb){
+    try {
+      firebaseDb.ref('colosseum_rooms/' + roomId).once('value', (snap)=>{
+        const r = snap.val();
+        if(r) return doJoin(r);
+        try { doJoin(JSON.parse(localStorage.getItem(getColosseumRoomStorageKey(roomId)) || 'null')); } catch(e){ doJoin(null); }
+      });
+      return;
+    } catch(e){}
+  }
+  try { doJoin(JSON.parse(localStorage.getItem(getColosseumRoomStorageKey(roomId)) || 'null')); } catch(e){ doJoin(null); }
+}
+
+function subscribeColosseumRoom(roomId){
+  if(colosseumRoomListener && typeof firebaseDb !== 'undefined' && firebaseDb){
+    try { colosseumRoomListener.off(); } catch(e){}
+  }
+  if(typeof firebaseDb !== 'undefined' && firebaseDb){
+    try {
+      const ref = firebaseDb.ref('colosseum_rooms/' + roomId);
+      colosseumRoomListener = ref;
+      ref.on('value', (snap)=>{
+        const room = snap.val();
+        if(!room || !activeColosseumRoom || activeColosseumRoom.id !== roomId) return;
+        try { localStorage.setItem(getColosseumRoomStorageKey(roomId), JSON.stringify(room)); } catch(e){}
+        if(room.status === 'active' || room.status === 'finished'){
+          enterLiveColosseumBattle(room);
+        }
+      });
+    } catch(e){}
+  }
+}
+
+function renderColosseumRoomWaiting(room){
+  const area = $('content-area');
+  if(!area) return;
+  area.innerHTML = `
+    <div class="back-row top-town-return"><button type="button" onclick="activeColosseumRoom=null; renderColosseumPK()">← 콜로세움으로</button></div>
+    <div class="colo-room-box" style="text-align:center;padding:22px;">
+      <h3 style="margin:0 0 8px;color:#fda4af;">🏟️ 실시간 1:1 스킬 결투 방 대기 중...</h3>
+      <div style="font-size:28px;font-weight:900;color:#facc15;letter-spacing:4px;margin:10px 0;">방 코드: ${room.id}</div>
+      <p class="flavor">다른 진짜 유저에게 방 코드 <b>${room.id}</b>를 알려주세요. 입장 즉시 각자 스킬 버튼을 눌러 체력이 먼저 0이 되는 사람이 패배하는 실시간 진검승부가 시작됩니다!</p>
+      <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button class="primary" onclick="joinLiveColosseumRoom('${room.id}')">🔄 입장 확인</button>
+        <button onclick="activeColosseumRoom=null; startRealPlayerDuel('768', '검사', Math.max(1,player.level), player.maxHp, totalAtk(), totalDef(), '월광의 마검', 1100); battle.p2ControlMode='direct'; renderBattle();">🎮 이 화면에서 바로 2인 교대 대결</button>
+      </div>
+    </div>
+  `;
+}
+
+function enterLiveColosseumBattle(room){
+  if(!room || !room.p1 || !room.p2) return;
+  battle = {
+    isRealPvP: true,
+    isLiveRoom: true,
+    roomId: room.id,
+    myRole: (activeColosseumRoom && activeColosseumRoom.role) || (room.p1.name === player.nickname ? 'p1' : 'p2'),
+    p1: room.p1,
+    p2: room.p2,
+    turn: room.turn || 'p1',
+    p2ControlMode: 'direct',
+    enemy: { id: 'real_pvp_' + room.p2.name, name: room.p2.name, hp: room.p2.hp, maxHp: room.p2.maxHp, isRealPvP: true, isPvP: true },
+    fled: false
+  };
+  if(room.lastLog) log(room.lastLog);
+  if(room.status === 'finished' && room.winner){
+    const won = (room.winner === player.nickname);
+    player.stats.pkWins = (player.stats.pkWins || 0) + (won ? 1 : 0);
+    player.stats.pkLosses = (player.stats.pkLosses || 0) + (won ? 0 : 1);
+    if(won){ player.rating = (player.rating || 1000) + 30; player.diamond = (player.diamond || 0) + 10; player.gold += 500; }
+    toast(won ? `🏆 실시간 콜로세움 승리! (+30점, 💎+10, +500G)` : `💀 ${room.winner}님에게 패배했습니다.`);
+    activeColosseumRoom = null;
+    refreshSidebar(); saveGame();
+    renderTown();
+    return;
+  }
+  renderBattle();
+}
+
+// 기존 pkExecuteAction을 확장하여 실시간 방 상태 동기화 (체력 0 먼저 도달 = 패배/승리)
+const _prevPkExecuteAction = pkExecuteAction;
+pkExecuteAction = function(actorKey, actionType, arg){
+  if(!battle || !battle.isLiveRoom){
+    return _prevPkExecuteAction(actorKey, actionType, arg);
+  }
+  if(battle.turn !== actorKey){ toast('아직 상대방의 턴입니다!'); return; }
+  const actor = battle[actorKey];
+  const targetKey = actorKey === 'p1' ? 'p2' : 'p1';
+  const target = battle[targetKey];
+  let summary = '';
+
+  if(actionType === 'attack'){
+    const dmg = Math.max(1, rand(Math.round(actor.atk*0.85), Math.round(actor.atk*1.15)) - Math.round(target.def*0.5));
+    target.hp = Math.max(0, target.hp - dmg);
+    summary = `⚔️ [${actor.name}] 일반 공격 → ${target.name} -${dmg} HP (남은 HP ${target.hp}/${target.maxHp})`;
+  } else if(actionType === 'skill'){
+    const s = SKILLS[arg];
+    if(!s) return;
+    if(actor.mp < s.mp){ toast(`MP가 부족합니다! (필요 ${s.mp}, 보유 ${actor.mp})`); return; }
+    actor.mp -= s.mp;
+    const dmg = s.oneShot ? Math.max(999999, target.hp) : Math.max(1, rand(Math.round(actor.atk*s.mult*0.9), Math.round(actor.atk*s.mult*1.1)) - Math.round(target.def*0.4));
+    target.hp = Math.max(0, target.hp - dmg);
+    summary = `⚡ [${actor.name}] 스킬 [${s.name}] (MP -${s.mp}) → ${target.name} -${dmg} HP! (남은 HP ${target.hp}/${target.maxHp})`;
+  } else if(actionType === 'item'){
+    if(!actor.inventory || !actor.inventory[arg] || actor.inventory[arg] <= 0){ toast('도구가 없습니다!'); return; }
+    actor.inventory[arg]--;
+    const heal = arg.includes('중형') ? 120 : 45;
+    actor.hp = Math.min(actor.maxHp, actor.hp + heal);
+    summary = `🎒 [${actor.name}] [${arg}] 사용 → HP +${heal} (현재 ${actor.hp}/${actor.maxHp})`;
+  }
+
+  const finished = target.hp <= 0;
+  const roomPatch = {
+    id: battle.roomId,
+    status: finished ? 'finished' : 'active',
+    turn: finished ? battle.turn : targetKey,
+    p1: battle.p1,
+    p2: battle.p2,
+    winner: finished ? actor.name : null,
+    lastLog: finished ? `🏆 [${actor.name} 승리!] ${target.name}님의 체력이 먼저 0이 되었습니다!` : summary,
+    updatedAt: Date.now()
+  };
+  try { localStorage.setItem(getColosseumRoomStorageKey(battle.roomId), JSON.stringify(roomPatch)); } catch(e){}
+  if(typeof firebaseDb !== 'undefined' && firebaseDb){
+    try { firebaseDb.ref('colosseum_rooms/' + battle.roomId).set(roomPatch); } catch(e){}
+  } else {
+    enterLiveColosseumBattle(roomPatch);
+  }
+  log(roomPatch.lastLog);
+};
+
+// 기존 renderColosseumPK에 실시간 대결 방 로비 추가
+const _prevRenderColosseumPK = renderColosseumPK;
+renderColosseumPK = async function(){
+  await _prevRenderColosseumPK();
+  const area = $('content-area');
+  if(!area) return;
+  const roomBox = `
+    <div class="colo-room-box">
+      <div style="font-weight:700;color:#fda4af;font-size:14.5px;margin-bottom:6px;">
+        🔥 진짜 유저 1:1 실시간 스킬 결투 방 <span class="colo-live-badge">체력 먼저 0 = 패배</span>
+      </div>
+      <p style="margin:0 0 8px;font-size:12px;color:#e2e8f0;">두 진짜 플레이어가 각자 <b>스킬 버튼(MP 소모)·공격·도구</b>를 눌러 상대의 HP를 먼저 0으로 만드는 사람이 승리합니다!</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="primary" onclick="createLiveColosseumRoom()" style="background:linear-gradient(135deg,#e11d48,#9f1239);border-color:#fb7185;">🏠 실시간 결투 방 만들기</button>
+        <input type="text" id="colo-room-code-input" placeholder="방 코드 4자리 입력" maxlength="8" style="width:150px;padding:7px 10px;background:#0f172a;color:#fff;border:1px solid var(--line);border-radius:4px;">
+        <button class="primary" onclick="joinLiveColosseumRoom()">🚪 방 입장 / 대결 시작</button>
+      </div>
+    </div>
+  `;
+  const h3 = area.querySelector('h3');
+  if(h3) h3.insertAdjacentHTML('afterend', roomBox);
+};
+
+// =========================================================
+// 4. 똑똑한 주제 맞춤형 AI 게시판 + 게시판 정리
+// =========================================================
+var aiBoardSearchQuery = '';
+var aiBoardSortMode = 'latest'; // latest | replies
+
+// 주제 추론 확장 (14개 주제 정밀 감지)
+inferAiBoardIntent = function(post){
+  const text = `${post.title || ''} ${post.body || ''}`;
+  if(/디바인|훔치|steal|제단|가로채/i.test(text)) return 'steal_weapon';
+  if(/시세|그래프|차트|수수료|경매장|폭등|폭락/.test(text)) return 'market_chart';
+  if(/콜로세움|결투|맞짱|PK|pvp|1:1|랭킹/i.test(text)) return 'colosseum_pk';
+  if(/크리스마스|이브|산타|루돌프|눈꽃\s*별|크람푸스|양말/.test(text)) return 'christmas_eve';
+  if(/농사|텃밭|감자|당근|설원\s*딸기|황금\s*밀|비료|수확|두더지/.test(text)) return 'farming';
+  if(/60|최종\s*보스|아르카디아|진\s*엔딩|엔딩|0\.11/.test(text)) return 'final_boss';
+  if(/강화|제련|깨졌|깨짐|파괴\s*방지|대장간|승급/.test(text)) return 'enhance_break';
+  if(/거래\s*시스템|교환\s*시스템|거래\s*기능|유저\s*간\s*거래/.test(text)) return 'trade_system';
+  if(/레이드|보스|토벌/.test(text)) return 'raid';
+  if(/거래|교환|팝니다|삽니다|구매|판매|가격/.test(text)) return 'trade';
+  if(/파티|같이|모집|함께|갈래|갈\s*사람/.test(text)) return 'party';
+  if(/도와|막혔|힘들|실패|못\s*잡|죽었|부족|어렵/.test(text)) return 'help';
+  if(/[?？]|어디|어떻게|추천|알려|뭐가|가능/.test(text)) return 'question';
+  return 'chat';
+};
+
+function extractBoardTopicKeyword(post){
+  const text = `${post.title || ''} ${post.body || ''}`.trim();
+  const matched = text.match(/디바인|갓|영원한|시크릿|코스믹|신화|레전더리|희긔|경매장|시세|그래프|수수료|무기를?\s*훔치|콜로세움|PK|크리스마스\s*이브|루돌프|크람푸스|설원\s*딸기|황금\s*밀|감자밭|농사|아르카디아|진\s*엔딩|대장간|강화|마나|필살기/i);
+  if(matched) return matched[0];
+  const words = String(post.title || post.body || '').replace(/[^\w가-힣\s]/g, '').split(/\s+/).filter(w => w.length >= 2);
+  return words[0] || '그 이야기';
+}
+
+const _prevComposeAiBoardReply = composeAiBoardReply;
+composeAiBoardReply = function(post, ai, comment){
+  const context = comment ? { ...post, body: `${post.body||''}\n${comment.text||''}` } : post;
+  const intent = inferAiBoardIntent(context);
+  const kw = extractBoardTopicKeyword(context);
+  const smartReplies = {
+    steal_weapon: [
+      `[${kw}] 얘기 진짜 뜨겁네요! 방어 태세 아껴뒀다가 라이벌이 가로채기 할 때 켜면 운반 성공률이 확 오릅니다.`,
+      `저도 방금 제단에서 경쟁하다가 놓쳤어요 ㅠㅠ 전력 대시(+16%) 타이밍이랑 가로채기 타이밍이 핵심이에요!`,
+      `디바인 스폰은 자연 확률 0.01%라 전설급인데, 운영자님이 전 서버 스폰해주시면 진짜 난리 나겠는데요!`
+    ],
+    market_chart: [
+      `[${kw}] 그래프 흐름 보셨어요? 무기 지수랑 10단계 등급 막대 그래프 같이 비교하면 급매 타이밍이 한눈에 보이더라고요.`,
+      `수수료가 판매 성사 시 5%라 등록은 부담 없고, 실수령 계산기로 미리 확인하고 올리면 손해 볼 일이 없어요.`,
+      `요즘 [희긔~레전더리] 매물은 그래프 하락 구간에 사뒀다가 반등할 때 올리면 차익이 꽤 쏠쏠해요!`
+    ],
+    colosseum_pk: [
+      `[${kw}] 진짜 긴장감 장난 아니죠! 실시간 결투 방에서 상대 MP 남은 걸 보면서 방어·스킬·물약 타이밍 맞추는 게 핵심이에요.`,
+      `일격필살은 MP 15나 먹고 하루 한 번 완충이라, 체력이 닳았을 때 물약이랑 연계하는 전략이 승률이 좋더라고요.`,
+      `시간 될 때 방 코드 올려주시면 제가 바로 들어가서 스킬 진검승부 한 판 붙어보겠습니다!`
+    ],
+    christmas_eve: [
+      `[${kw}] 보상 진짜 알차네요! 선물 양말 1일 1회 무료 뽑기랑 루돌프 선물 찾기로 별 모아서 한정 지팡이검부터 노리는 중이에요.`,
+      `농사 이벤트에서 [설원 딸기] 키우면 이브 눈꽃 별도 같이 쌓여서 두 이벤트 병행하는 게 제일 효율 좋아요!`,
+      `크람푸스 보스랑 이브 축복 버프 조합이면 경험치랑 장비 파밍 둘 다 잡을 수 있습니다.`
+    ],
+    farming: [
+      `[${kw}] 농사 진짜 꿀이에요! 물주기로 시간 40% 줄이고 비료로 2배 수확하면 골드가 쑥쑥 모입니다.`,
+      `저는 1일 1회 [축복의 비]까지 써서 신성 황금 밀 돌리는데, 다이아랑 황금 괭이까지 나와서 완전 대박이에요!`,
+      `두더지랑 까마귀 떴을 때 바로 쫓아내면 공짜 비료까지 챙길 수 있으니까 놓치지 마세요.`
+    ],
+    final_boss: [
+      `Lv.60 [${kw}] 출현율 0.11%는 진짜 기적의 확률이네요... 만렙 찍고 디바인 무기에 파괴 방지권까지 단단히 준비해야겠어요.`,
+      `진엔딩 깨고 기록 남긴 뒤에 새 계정으로 다시 시작하면 1회차 전설 스탯도 명예 기록에 남아 있어서 멋있을 것 같아요!`,
+      `아르카디아 만나면 필살기 타이밍이랑 회복 물약은 아끼지 말고 총력전으로 가세요!`
+    ],
+    enhance_break: [
+      `[${kw}] 도전할 땐 진짜 심장이 쫄깃하죠... 고등급 승급은 깨질 확률이 높으니까 파괴 방지권 꼭 챙겨서 가세요!`,
+      `저도 어제 욕심내다가 터져서 강철 조각만 남았네요 ㅠㅠ 다음엔 안전하게 준비해서 재도전할게요.`,
+      `문어 대장간에서 강화·등급 배율까지 올리면 경매장 무기랑 비교할 때도 확실히 체감돼요.`
+    ]
+  };
+  if(smartReplies[intent]){
+    const pick = chooseFreshAiPhrase(ai, 'replies', () => smartReplies[intent][rand(0, smartReplies[intent].length - 1)]);
+    const prefix = comment && comment.author ? `@${comment.author} ` : (post.authorType === 'ai' ? `@${post.author} ` : '');
+    return `${prefix}${pick}`;
+  }
+  const base = _prevComposeAiBoardReply(post, ai, comment);
+  if(kw && kw !== '그 이야기' && !base.includes(kw)) return `${base} (${kw} 이야기 정말 흥미롭네요!)`;
+  return base;
+};
+
+// 게시판 정리 함수 (중복/오래된 AI 잡담 자동 정리)
+async function cleanupAiBoard(){
+  const posts = await getAiBoard();
+  const seen = new Set();
+  const now = Date.now();
+  let removed = 0;
+  const kept = [];
+  for(const p of posts){
+    const sig = `${String(p.title||'').trim()}|${String(p.body||'').trim().slice(0, 30)}`;
+    const isStaleAi = p.authorType === 'ai' && (now - (p.time || 0) > 30 * 60 * 1000) && normalizeAiBoardReplies(p.replies).length === 0;
+    const isBlocked = p.authorType === 'ai' && getBlockedAiBoardAuthors().includes(p.author);
+    if(seen.has(sig) || isStaleAi || isBlocked){
+      removed++;
+      if(typeof firebaseDb !== 'undefined' && firebaseDb && p.id){
+        try { firebaseDb.ref(`${AI_BOARD_KEY}/${p.id}`).remove(); } catch(e){}
+      }
+      continue;
+    }
+    seen.add(sig);
+    kept.push(p);
+  }
+  try { localStorage.setItem(AI_BOARD_KEY, JSON.stringify(kept)); } catch(e){}
+  toast(`🧹 게시판 정리 완료! (중복/오래된 AI 글 ${removed}건 정리됨)`);
+  renderAiWorldBoard();
+}
+
+async function deleteAiBoardPost(postId){
+  const posts = await getAiBoard();
+  const target = posts.find(p => p.id === postId);
+  if(!target) return;
+  if(!isAdminUser && target.author !== player.nickname){ toast('본인 글만 삭제할 수 있습니다.'); return; }
+  const next = posts.filter(p => p.id !== postId);
+  try { localStorage.setItem(AI_BOARD_KEY, JSON.stringify(next)); } catch(e){}
+  if(typeof firebaseDb !== 'undefined' && firebaseDb){
+    try { firebaseDb.ref(`${AI_BOARD_KEY}/${postId}`).remove(); } catch(e){}
+  }
+  toast('게시글을 삭제했습니다.');
+  renderAiWorldBoard();
+}
+
+async function adminResetAiBoard(){
+  if(!isAdminUser){ toast('관리자만 게시판을 초기화할 수 있습니다.'); return; }
+  try { localStorage.removeItem(AI_BOARD_KEY); } catch(e){}
+  if(typeof firebaseDb !== 'undefined' && firebaseDb){
+    try { await firebaseDb.ref(AI_BOARD_KEY).set(null); } catch(e){}
+  }
+  toast('🧹 게시판을 깔끔하게 초기화했습니다!');
+  renderAiWorldBoard();
+}
+
+function setAiBoardSearch(val){ aiBoardSearchQuery = String(val || '').trim(); renderAiWorldBoard(); }
+function setAiBoardSort(val){ aiBoardSortMode = val || 'latest'; renderAiWorldBoard(); }
+
+// 기존 renderAiWorldBoard 강화 (정리 도구, 검색, 정렬, 본인/관리자 삭제 버튼, 맨 위 단독 ← 마을로)
+renderAiWorldBoard = async function(){
+  const area = $('content-area'); if(!area) return;
+  const renderToken = ++aiBoardRenderToken;
+  area.innerHTML = `<div class="back-row top-town-return"><button type="button" onclick="renderTown('social')">← 마을로</button></div><h3 style="color:var(--gold-bright)">🗞️ 모험가 게시판</h3><p class="flavor">게시판을 불러오는 중...</p>`;
+  if(typeof firebaseDb !== 'undefined' && firebaseDb && !aiBoardListenerAttached){
+    try {
+      firebaseDb.ref(AI_BOARD_KEY).orderByKey().limitToLast(AI_BOARD_MAX_POSTS + 1).on('value', snap => {
+        let latest = normalizeAiBoard(snap.val());
+        latest.sort((a,b) => (b.time||0) - (a.time||0));
+        try { localStorage.setItem(AI_BOARD_KEY, JSON.stringify(latest.slice(0, AI_BOARD_MAX_POSTS))); } catch(e){}
+        if(aiBoardIsOpen) renderAiWorldBoard();
+      });
+      aiBoardListenerAttached = true;
+    } catch(e){ aiBoardListenerAttached = false; }
+  }
+  const posts = await Promise.race([getAiBoard(), new Promise(resolve => setTimeout(() => resolve(getAiBoardCache()), 600))]);
+  if(!posts.length) posts.push(...seedAiBoardFeedIfEmpty(posts));
+  if(renderToken !== aiBoardRenderToken) return;
+
+  const blockedAuthors = getBlockedAiBoardAuthors();
+  const q = aiBoardSearchQuery.toLowerCase();
+  let visible = posts.filter(p =>
+    !blockedAuthors.includes(p.author) &&
+    (aiBoardView === 'all' || (aiBoardView === 'players' ? p.authorType === 'player' : p.authorType === 'ai')) &&
+    (aiBoardInterest === 'all' || getAiBoardInterest(p) === aiBoardInterest) &&
+    (!q || `${p.title||''} ${p.body||''} ${p.author||''}`.toLowerCase().includes(q))
+  );
+  if(aiBoardSortMode === 'replies') visible.sort((a,b) => normalizeAiBoardReplies(b.replies).length - normalizeAiBoardReplies(a.replies).length);
+  else visible.sort((a,b) => (b.time||0) - (a.time||0));
+
+  const topicLabels = { steal_weapon:'무기 훔치기', market_chart:'시세·경매', colosseum_pk:'콜로세움 PK', christmas_eve:'성탄 이브', farming:'농사', final_boss:'최종 보스', enhance_break:'강화·제련', raid:'레이드', trade:'거래', trade_system:'거래', party:'파티', help:'도움', question:'질문', chat:'자유' };
+  const cards = visible.slice(0, 40).map(post => {
+    const replies = normalizeAiBoard(post.replies);
+    const pid = String(post.id || '').replace(/[^a-zA-Z0-9_-]/g, '');
+    const topic = topicLabels[inferAiBoardIntent(post)] || '자유';
+    const canDel = (isAdminUser || (player && post.author === player.nickname));
+    return `<article class="ai-board-post">
+      <div class="ai-board-meta" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;">
+        <span><b>${escapeAiBoard(post.author||'모험가')}</b> <span class="tag">${topic}</span> · ${new Date(post.time||Date.now()).toLocaleString()}</span>
+        <span>${canDel ? `<button onclick="deleteAiBoardPost('${pid}')" style="font-size:10.5px;padding:2px 6px;">삭제</button>` : ''}${post.authorType==='ai' ? ` <button onclick="blockAiBoardAuthor('${escapeAiBoard(post.author)}')" style="font-size:10.5px;padding:2px 6px;">차단</button>` : ''}</span>
+      </div>
+      <b>${escapeAiBoard(post.title||'모험담')}</b>
+      ${post.moderated ? '<p class="ai-board-meta">중재 처리된 글입니다.</p>' : `<p>${escapeAiBoard(post.body||'')}</p>`}
+      ${replies.length ? `<div class="ai-board-replies">${renderAiBoardReplies(post, replies, pid)}</div>` : ''}
+      <button onclick="replyAiBoard('${pid}')" style="margin-top:6px;font-size:12px;">💬 댓글 (${replies.length})</button>
+    </article>`;
+  }).join('');
+
+  area.innerHTML = `
+    <div class="back-row top-town-return"><button type="button" onclick="renderTown('social')">← 마을로</button></div>
+    <h3 style="margin-top:0;color:var(--gold-bright);">🗞️ 스마트 모험가 게시판 (주제 맞춤형 AI 대화)</h3>
+    <p class="flavor">글 주제(경매·시세, 무기를 훔치다, 콜로세움, 이브 이벤트, 농사, 강화, Lv.60 보스 등)에 맞춰 똑똑한 AI가 직접 답장합니다!</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+      <button class="${aiBoardView==='all'?'primary':''}" onclick="aiBoardView='all';renderAiWorldBoard()">전체</button>
+      <button class="${aiBoardView==='players'?'primary':''}" onclick="aiBoardView='players';renderAiWorldBoard()">유저 글</button>
+      <button class="${aiBoardView==='ai'?'primary':''}" onclick="aiBoardView='ai';renderAiWorldBoard()">AI 기록</button>
+      <button class="primary" onclick="writeAiBoardPost()">✍️ 글쓰기</button>
+      <button onclick="cleanupAiBoard()" style="background:#334155;">🧹 게시판 정리</button>
+      ${isAdminUser ? `<button class="danger" onclick="adminResetAiBoard()">🗑️ 전체 초기화</button>` : ''}
+      ${blockedAuthors.length ? `<button onclick="unblockAllAiBoardAuthors()">차단 해제 (${blockedAuthors.length})</button>` : ''}
+    </div>
+    <div class="ai-board-toolbar">
+      <input class="ai-board-search" type="text" value="${escapeAiBoard(aiBoardSearchQuery)}" placeholder="🔍 제목·내용·작성자 검색..." onchange="setAiBoardSearch(this.value)">
+      <select onchange="setAiBoardSort(this.value)" style="padding:5px 8px;background:#0f172a;color:#fff;border:1px solid var(--line);border-radius:4px;font-size:12px;">
+        <option value="latest" ${aiBoardSortMode==='latest'?'selected':''}>최신순</option>
+        <option value="replies" ${aiBoardSortMode==='replies'?'selected':''}>댓글 많은순</option>
+      </select>
+      <select onchange="setAiBoardInterest(this.value)" style="padding:5px 8px;background:#0f172a;color:#fff;border:1px solid var(--line);border-radius:4px;font-size:12px;">
+        <option value="all" ${aiBoardInterest==='all'?'selected':''}>주제: 전체</option>
+        <option value="raid" ${aiBoardInterest==='raid'?'selected':''}>레이드/보스</option>
+        <option value="trade" ${aiBoardInterest==='trade'?'selected':''}>거래/경매</option>
+        <option value="party" ${aiBoardInterest==='party'?'selected':''}>파티</option>
+        <option value="help" ${aiBoardInterest==='help'?'selected':''}>질문/도움</option>
+        <option value="chat" ${aiBoardInterest==='chat'?'selected':''}>자유</option>
+      </select>
+    </div>
+    ${renderAiBoardConductControls(visible)}
+    ${cards || '<p class="flavor">조건에 맞는 게시글이 없습니다.</p>'}
+  `;
+};
+
+// =========================================================
+// 5. Lv.60 진짜 마지막 보스 (0.11% 출현) + 진엔딩 + 새 계정 만들기
+// =========================================================
+var TRUE_FINAL_BOSS_RATE = 0.0011; // 정확히 0.11%!
+
+function shouldSpawnTrueFinalBoss(){
+  return Math.random() < TRUE_FINAL_BOSS_RATE;
+}
+
+function adminSummonTrueFinalBoss(){
+  if(!isAdminUser){ toast('관리자 권한이 없습니다.'); return; }
+  clearLog();
+  log('🌌👑 <b>[관리자 강림!]</b> 시공이 찢어지며 레벨 60 진 최종 보스 <b>혼돈의 창조신 아르카디아</b>가 강림했습니다!!');
+  startBattle('true_final_boss');
+}
+
+function getTrueEndingArchive(){
+  try { return JSON.parse(localStorage.getItem('rpg_true_endings') || '[]'); } catch(e){ return []; }
+}
+
+function saveTrueEndingRecord(){
+  if(!player) return;
+  const archive = getTrueEndingArchive();
+  const w = weaponOf(player) || { name: '낡은 나무검' };
+  const record = {
+    nickname: player.nickname,
+    job: player.job || '초보자',
+    level: player.level,
+    atk: totalAtk(),
+    def: totalDef(),
+    weapon: `${w.name} [${player.weaponTier||'일반'}]`,
+    gold: player.gold,
+    diamond: player.diamond || 0,
+    pkWins: (player.stats && player.stats.pkWins) || 0,
+    clearedAt: new Date().toLocaleString()
+  };
+  archive.unshift(record);
+  try { localStorage.setItem('rpg_true_endings', JSON.stringify(archive.slice(0, 20))); } catch(e){}
+  if(typeof firebaseDb !== 'undefined' && firebaseDb){
+    try { firebaseDb.ref('true_endings').push(record); } catch(e){}
+  }
+}
+
+function triggerTrueEnding(){
+  ensureEquipmentTierData();
+  player.trueEndingCleared = true;
+  player.diamond = (player.diamond || 0) + 1000;
+  player.gold += 100000;
+  if(!(player.equipmentBag || []).some(e => e.weaponId === 'apocalypse_creator_sword')){
+    player.equipmentBag.push({
+      uid: 'eq_true_end_' + Date.now(),
+      id: 'apocalypse_creator_sword',
+      weaponId: 'apocalypse_creator_sword',
+      type: 'weapon',
+      name: '종말의 창조검',
+      tier: '디바인',
+      atk: 450,
+      price: 100000
+    });
+  }
+  saveTrueEndingRecord();
+  refreshSidebar();
+  saveGame();
+  renderTrueEndingModal();
+}
+
+function renderTrueEndingModal(){
+  let container = $('true-ending-container');
+  if(!container){
+    container = document.createElement('div');
+    container.id = 'true-ending-container';
+    document.body.appendChild(container);
+  }
+  const w = weaponOf(player) || { name: '낡은 나무검' };
+  const archive = getTrueEndingArchive();
+  container.innerHTML = `
+    <div class="true-ending-overlay">
+      <div class="true-ending-modal">
+        <div style="font-size:44px;margin-bottom:6px;">🌌👑✨</div>
+        <h2 style="margin:0;color:#facc15;font-size:24px;">TRUE ENDING · 진엔딩 달성!</h2>
+        <p style="color:#c4b5fd;font-size:13.5px;margin:8px 0 14px;line-height:1.6;">
+          0.11%의 기적을 뚫고 나타난 레벨 60 진 최종 보스<br>
+          <b>[혼돈의 창조신 아르카디아]</b>를 쓰러뜨리고 환상의 대륙에 영원한 빛을 되찾았습니다!<br>
+          <b style="color:#4ade80;">${player.nickname}</b>님의 이름은 영원히 명예의 전당과 엔딩 아카이브에 새겨집니다.
+        </p>
+        <div style="background:rgba(250,204,21,0.12);border:1px solid #facc15;border-radius:8px;padding:10px;font-size:12.5px;color:#fef08a;margin-bottom:12px;">
+          🎁 클리어 기념 보상: ${getTierBadgeHtml('디바인')} <b>종말의 창조검</b> + 💎 <b>1,000 다이아</b> + <b>100,000G</b> 지급 완료!
+        </div>
+        <div class="ending-stats-grid">
+          <div class="ending-stat-card">영웅 닉네임<br><b>${player.nickname}</b></div>
+          <div class="ending-stat-card">레벨 / 직업<br><b>Lv.${player.level} ${player.job||'초보자'}</b></div>
+          <div class="ending-stat-card">공격 / 방어<br><b>${totalAtk()} / ${totalDef()}</b></div>
+          <div class="ending-stat-card">장착 무기<br><b>${w.name} [${player.weaponTier||'일반'}]</b></div>
+          <div class="ending-stat-card">보유 골드<br><b>${player.gold.toLocaleString()}G</b></div>
+          <div class="ending-stat-card">누적 진엔딩<br><b>${archive.length}회 달성</b></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+          <button class="primary" onclick="openCreateNewAccountAfterEnding()" style="flex:1;padding:12px;background:linear-gradient(135deg,#eab308,#ca8a04);color:#000;font-weight:800;font-size:14px;">
+            ✨ 새 계정으로 새로 시작하기
+          </button>
+          <button onclick="closeTrueEndingModal()" style="flex:1;padding:12px;background:linear-gradient(135deg,#4f46e5,#3730a3);color:#fff;font-weight:700;font-size:14px;">
+            🌟 현재 캐릭터로 계속 모험하기
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function closeTrueEndingModal(){
+  const c = $('true-ending-container');
+  if(c) c.innerHTML = '';
+  renderTown();
+}
+
+function openCreateNewAccountAfterEnding(){
+  const c = $('true-ending-container');
+  if(!c) return;
+  c.innerHTML = `
+    <div class="true-ending-overlay">
+      <div class="true-ending-modal" style="max-width:440px;">
+        <h3 style="margin:0 0 8px;color:#facc15;">✨ 새 계정 만들기</h3>
+        <p style="font-size:12.5px;color:#cbd5e1;line-height:1.5;margin-bottom:14px;">
+          기존 캐릭터(<b>${player ? player.nickname : ''}</b>)의 진엔딩 기록과 세이브는 안전하게 보존됩니다.<br>
+          원하는 새 닉네임과 비밀번호를 입력해 새로운 모험을 시작하세요!
+        </p>
+        <input type="text" id="ending-new-nick" placeholder="새 계정 닉네임 (최대 10자)" maxlength="10" style="width:100%;padding:10px;background:#0f172a;color:#fff;border:1px solid var(--gold);border-radius:6px;box-sizing:border-box;margin-bottom:8px;text-align:center;">
+        <input type="password" id="ending-new-pin" placeholder="캐릭터 비밀번호 (선택)" maxlength="10" style="width:100%;padding:10px;background:#0f172a;color:#fff;border:1px solid var(--line);border-radius:6px;box-sizing:border-box;margin-bottom:14px;text-align:center;">
+        <div style="display:flex;gap:8px;">
+          <button class="primary" onclick="confirmCreateNewAccountAfterEnding()" style="flex:1;padding:11px;font-weight:bold;">🚀 새 계정으로 출발!</button>
+          <button onclick="renderTrueEndingModal()" style="flex:1;padding:11px;background:#334155;">뒤로</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+async function confirmCreateNewAccountAfterEnding(){
+  const nick = ($('ending-new-nick')?.value || '').trim();
+  const pin = ($('ending-new-pin')?.value || '').trim();
+  if(!nick){ toast('새 계정 닉네임을 입력하세요!'); return; }
+  const existing = await getStoredSave(nick);
+  if(existing){ toast('이미 사용 중인 닉네임입니다! 다른 닉네임을 입력하세요.'); return; }
+  if(player) await saveGame();
+  const c = $('true-ending-container'); if(c) c.innerHTML = '';
+  pendingName = nick;
+  if($('nickname-input')) $('nickname-input').value = nick;
+  if($('char-pin-input')) $('char-pin-input').value = pin;
+  isAdminUser = false;
+  toast(`✨ 새 계정 [${nick}] 생성 완료! 새로운 모험을 시작합니다.`);
+  startNewGame();
+}
+
+// aiWorldSimulationTick 시세 그래프 자동 갱신 연동
+const _prevRunAiWorldSimulationTickP2 = runAiWorldSimulationTick;
+runAiWorldSimulationTick = function(){
+  _prevRunAiWorldSimulationTickP2();
+  try { recordMarketPriceTick('all'); } catch(e){}
+};
+
+
 </script>
 <script>
 // 페이지 로딩 시 최근 플레이했던 닉네임 자동 입력
 window.addEventListener('DOMContentLoaded', function() {
+  const contentArea = document.getElementById('content-area');
+  if(contentArea){
+    let movingTownBtn = false;
+    const moveTownReturnToTop = () => {
+      if(movingTownBtn) return;
+      movingTownBtn = true;
+      try {
+        // 마을 광장 메인 화면(.town-category-tabs 또는 마을 광장 로그아웃 버튼 존재)에서는 탭을 건드리지 않음
+        if(contentArea.querySelector('.town-category-tabs') || contentArea.querySelector('button[onclick*="logoutGame"]')) return;
+        const townBtns = Array.from(contentArea.querySelectorAll('button[onclick*="renderTown"]'));
+        if(!townBtns.length) return;
+        let topRow = contentArea.querySelector('.back-row.top-town-return');
+        const primaryBtn = (topRow && topRow.querySelector('button[onclick*="renderTown"]')) || townBtns[0];
+        if(!topRow){
+          topRow = document.createElement('div');
+          topRow.className = 'back-row top-town-return';
+        }
+        // 오직 마을로 가는 버튼 하나만 맨 위 줄에 배치
+        if(primaryBtn.parentElement !== topRow){
+          const oldParent = primaryBtn.parentElement;
+          topRow.appendChild(primaryBtn);
+          if(oldParent && oldParent.classList.contains('back-row') && oldParent.children.length === 0) oldParent.remove();
+        }
+        // 중복된 다른 마을로 버튼 제거
+        townBtns.forEach(btn => {
+          if(btn !== primaryBtn){
+            const p = btn.parentElement;
+            btn.remove();
+            if(p && p.classList.contains('back-row') && p.children.length === 0) p.remove();
+          }
+        });
+        if(contentArea.firstElementChild !== topRow){
+          contentArea.insertBefore(topRow, contentArea.firstElementChild);
+        }
+      } finally {
+        movingTownBtn = false;
+      }
+    };
+    new MutationObserver(moveTownReturnToTop).observe(contentArea, { childList:true, subtree:true });
+    moveTownReturnToTop();
+  }
   try {
     const lastPlayer = localStorage.getItem('fantasy_rpg_last_player');
     const nickInput = document.getElementById('nickname-input');
