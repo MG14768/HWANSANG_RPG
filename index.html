@@ -2017,6 +2017,317 @@
   font-size: 12px;
 }
 
+
+/* =========================================================
+   [환상RPG] 2D 무기를 훔치다 · 모두 판매 · AI 충전 · Gemini/ChatGPT 스타일
+   ========================================================= */
+
+/* --- 1. 2D 무기를 훔치다 캔버스 & 컨트롤 --- */
+.steal-2d-wrap {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #f59e0b;
+  box-shadow: 0 0 22px rgba(245, 158, 11, 0.25);
+  margin: 10px 0;
+  background: #0f172a;
+}
+#steal-2d-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+}
+.steal-night-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.62);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fde68a;
+  pointer-events: none;
+  padding: 12px;
+}
+.steal-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0;
+}
+.steal-ctrl-group {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.steal-ctrl-btn {
+  padding: 10px 14px;
+  font-size: 13.5px;
+  font-weight: 800;
+  border-radius: 8px;
+  user-select: none;
+  cursor: pointer;
+}
+.steal-treadmill-box {
+  background: linear-gradient(135deg, rgba(14, 116, 144, 0.28), rgba(15, 23, 42, 0.9));
+  border: 1px solid #06b6d4;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.steal-daynight-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+.steal-day-pill   { background: rgba(250, 204, 21, 0.22); color: #fef08a; border: 1px solid #facc15; }
+.steal-night-pill { background: rgba(99, 102, 241, 0.28); color: #c7d2fe; border: 1px solid #818cf8; }
+
+/* --- 2. 모두 판매 바 --- */
+.bulk-sell-bar {
+  background: linear-gradient(120deg, rgba(180, 83, 9, 0.22), rgba(15, 23, 42, 0.85));
+  border: 1px solid #f59e0b;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 10px 0 12px 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+/* --- 3. AI 충전 버튼 & Gemini / ChatGPT 버튼 --- */
+.ai-charge-btn {
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #d97706, #b45309);
+  border: 1px solid #fbbf24;
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ai-charge-btn:hover { filter: brightness(1.12); }
+
+.assistant-btn-gemini {
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #4285f4, #8b5cf6);
+  border: 1px solid #a5b4fc;
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.assistant-btn-chatgpt {
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #10a37f, #0d9488);
+  border: 1px solid #5eead4;
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* --- 4. Gemini / ChatGPT 대화 모달 --- */
+.ai-chat-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10040;
+  padding: 14px;
+  backdrop-filter: blur(5px);
+}
+.ai-chat-modal {
+  background: #0f172a;
+  border: 2px solid #818cf8;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 540px;
+  max-height: 84vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #f8fafc;
+  box-shadow: 0 0 38px rgba(99, 102, 241, 0.45);
+}
+.ai-chat-modal.chatgpt {
+  border-color: #10a37f;
+  box-shadow: 0 0 38px rgba(16, 163, 127, 0.42);
+}
+.ai-chat-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid #1e293b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(15, 23, 42, 0.96);
+}
+.ai-chat-messages {
+  padding: 12px 14px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 220px;
+}
+.ai-msg {
+  max-width: 88%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+.ai-msg.user {
+  align-self: flex-end;
+  background: #334155;
+  color: #f8fafc;
+}
+.ai-msg.bot.gemini {
+  align-self: flex-start;
+  background: linear-gradient(135deg, rgba(66, 133, 244, 0.2), rgba(139, 92, 246, 0.22));
+  border: 1px solid rgba(129, 140, 248, 0.5);
+}
+.ai-msg.bot.chatgpt {
+  align-self: flex-start;
+  background: rgba(16, 163, 127, 0.18);
+  border: 1px solid rgba(45, 212, 191, 0.45);
+}
+.ai-chat-chips {
+  padding: 8px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  border-top: 1px solid #1e293b;
+  background: rgba(2, 6, 23, 0.4);
+}
+.ai-chat-input-row {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid #1e293b;
+  background: #0b1220;
+}
+.ai-chat-input-row input {
+  flex: 1;
+  padding: 9px 12px;
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   [환상RPG] 어드민 트레일 5X (어드민 어뷰즈) & [시크릿] 스폰 스타일
+   ========================================================= */
+.admin-abuse-banner {
+  background: linear-gradient(90deg, #dc2626, #f59e0b, #22c55e, #06b6d4, #8b5cf6, #ec4899);
+  background-size: 300% 100%;
+  animation: abuseRainbowFlow 4s linear infinite;
+  border: 2px solid #fef08a;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.85);
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-weight: 800;
+  box-shadow: 0 0 24px rgba(250, 204, 21, 0.55);
+}
+@keyframes abuseRainbowFlow {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+.admin-trail-btn {
+  background: linear-gradient(135deg, #f59e0b, #ec4899, #8b5cf6) !important;
+  border: 1px solid #fef08a !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+  box-shadow: 0 0 14px rgba(236, 72, 153, 0.45) !important;
+}
+.steal-altar-card.secret-spawn {
+  border: 2px solid #06b6d4;
+  box-shadow: 0 0 18px rgba(6, 182, 212, 0.5);
+  background: linear-gradient(160deg, rgba(6, 182, 212, 0.2), #0f172a);
+}
+
+
+/* =========================================================
+   [환상RPG] 플로팅 Gemini/ChatGPT 도크 & 바이옴 미니맵 스타일
+   ========================================================= */
+.floating-ai-dock {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 10020;
+}
+.floating-ai-dock button {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+  padding: 9px 14px;
+  font-size: 13px;
+}
+.biome-minimap {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin: 6px 0 8px 0;
+}
+.biome-chip {
+  font-size: 10.5px;
+  padding: 4px 5px;
+  border-radius: 5px;
+  text-align: center;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.85);
+  color: #cbd5e1;
+  line-height: 1.25;
+}
+.biome-chip.unlocked {
+  border-color: #22c55e;
+  color: #bbf7d0;
+}
+.biome-chip.locked {
+  border-color: #ef4444;
+  color: #fca5a5;
+}
+.biome-chip.current {
+  box-shadow: 0 0 10px #facc15;
+  border-color: #facc15;
+  font-weight: 800;
+}
+
 </style>
   <!-- Firebase 실시간 멀티플레이어 라이브러리 (v9 compat) -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -2035,6 +2346,8 @@
 <div id="app">
   <!-- 배경 테마 전환 토글 버튼 -->
   <div class="theme-switch-bar">
+    <button id="top-gemini-btn" class="assistant-btn-gemini" onclick="openAiAssistantModal('gemini')" style="margin-right:6px;">✨ Gemini 꿀팁</button>
+    <button id="top-chatgpt-btn" class="assistant-btn-chatgpt" onclick="openAiAssistantModal('chatgpt')" style="margin-right:6px;">💬 ChatGPT 꿀팁</button>
     <button class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="기본 배경 / 크리스마스 배경 전환">
       <span id="theme-icon">🎄</span> <span id="theme-text">크리스마스 테마 (클릭 시 기본배경)</span>
     </button>
@@ -2126,6 +2439,7 @@
     <!-- 메인 게임 (사이드바 + 컨텐츠) -->
     <div class="screen" id="screen-game">
 
+      <div id="admin-abuse-banner" class="admin-abuse-banner"></div>
       <!-- 🤖 AI 자동 플레이 & 🌍 실시간 월드 접속자 HUD 바 -->
       <div class="ai-autopilot-bar" id="ai-autopilot-bar">
         <div class="ai-bar-left">
@@ -2135,12 +2449,15 @@
           </button>
           <div class="ai-speed-group">
             <span id="ai-daily-remaining" class="ai-daily-badge">남은 60분 00초 / 1시간</span>
+            <button id="ai-charge-btn" class="ai-charge-btn" onclick="openAiChargeModal()" title="AI 자동 플레이 시간 충전">🔋 충전</button>
             <button class="ai-speed-btn" id="ai-speed-1" onclick="setAiSpeed('normal')">1x 보통</button>
             <button class="ai-speed-btn active" id="ai-speed-2" onclick="setAiSpeed('fast')">2x ⚡ 쾌속</button>
             <button class="ai-speed-btn" id="ai-speed-3" onclick="setAiSpeed('turbo')">4x 🚀 초고속</button>
           </div>
         </div>
         <div class="ai-bar-right">
+          <button class="assistant-btn-gemini" onclick="openAiAssistantModal('gemini')" title="제미나이와 대화하고 꿀팁 듣기">✨ Gemini</button>
+          <button class="assistant-btn-chatgpt" onclick="openAiAssistantModal('chatgpt')" title="챗GPT와 대화하고 꿀팁 듣기">💬 ChatGPT</button>
           <button class="world-online-btn" id="world-online-btn" onclick="openWorldAdventurersModal()" title="클릭하여 실시간 월드 접속자 명부 확인">
             <span class="online-indicator-dot"></span>
             <span>월드 접속자: <b id="world-online-count" style="color:#38bdf8;">--명</b></span>
@@ -5492,6 +5809,7 @@ let saveVersion = "new";
 
 function freshPlayer(nickname){
   return {
+    partyId: null,
     nickname,
     level:1, exp:0, expNeed:60,
     maxHp:80, hp:80, maxMp:30, mp:30,
@@ -7314,6 +7632,13 @@ function onEnemyDefeated(){
     }
   }
 
+  const abuseMult = (typeof getAdminAbuseMult === 'function') ? getAdminAbuseMult() : 1;
+  if(abuseMult > 1){
+    expGain *= abuseMult;
+    goldGain *= abuseMult;
+    if(diaGain > 0) diaGain *= abuseMult;
+    log(`👑🌈 <b>[어드민 트레일 5X 적용!]</b> 보상 5배 폭증! (EXP ${expGain} / Gold ${goldGain}G${diaGain>0?` / 💎 ${diaGain}`:''})`);
+  }
   player.exp += expGain;
   player.gold += goldGain;
   if(diaGain > 0){
@@ -7993,6 +8318,7 @@ async function leaveParty(){
     }
   }catch(e){}
   player.partyId = null;
+  if(typeof battle !== 'undefined' && battle) battle.partyMembers = [];
   toast('파티를 탈퇴했습니다.');
   saveGame();
   renderPartyHub();
@@ -9012,6 +9338,8 @@ function renderTown(selectedCat){
         ${isCategoryMode ? '📋 전체 메뉴 보기' : '🗂️ 카테고리별 묶어보기'}
       </button>
       <button type="button" class="primary board-launch-button" onclick="openUserBoard(event);return false;" style="font-size:11.5px;padding:3px 9px;cursor:pointer;">🗞️ 게시판</button>
+      <button type="button" class="assistant-btn-gemini" onclick="openAiAssistantModal('gemini')" style="font-size:11px;padding:3px 8px;">✨ Gemini</button>
+      <button type="button" class="assistant-btn-chatgpt" onclick="openAiAssistantModal('chatgpt')" style="font-size:11px;padding:3px 8px;">💬 ChatGPT</button>
     </div>
   `;
 
@@ -9326,7 +9654,22 @@ function renderTown(selectedCat){
       <div class="admin-master-console">
         <h4 style="margin:0 0 10px 0;color:#facc15;font-size:16px;">👑 환상 대륙 마스터 서버 총괄 운영자 콘솔</h4>
         <div class="btn-grid">
-          <button class="admin-btn-eternal" onclick="adminBroadcastEternalItems()" style="grid-column: span 2; padding:14px;">
+          <button class="admin-trail-btn" onclick="adminPromptSummonTrail5x()" style="grid-column: span 2; padding:13px; font-size:14.5px;">
+            👑🏃 어드민 트레일 [런닝머신] 5X 전 서버 소환 / ON·OFF (모두에게 적용!)
+          </button>
+          <button class="primary" onclick="adminSpawnStealWeapon('시크릿')" style="background:linear-gradient(135deg,#0891b2,#0e7490);border-color:#22d3ee;font-weight:800;">
+            🔮 전 서버 [시크릿] 무기 스폰
+          </button>
+          <button class="primary" onclick="adminSpawnStealWeapon('디바인')" style="background:linear-gradient(135deg,#eab308,#ef4444);color:#000;font-weight:800;">
+            ✨ 전 서버 [디바인] 무기 스폰
+          </button>
+          <button class="primary" onclick="adminSpawnStealWeapon('갓')" style="background:#dc2626;font-weight:800;">
+            🔥 전 서버 [갓] 무기 스폰
+          </button>
+          <button class="danger" onclick="adminSummonTrueFinalBoss()" style="background:linear-gradient(135deg,#581c87,#dc2626);font-weight:800;">
+            🌌 Lv.60 진 최종 보스 소환
+          </button>
+                    <button class="admin-btn-eternal" onclick="adminBroadcastEternalItems()" style="grid-column: span 2; padding:14px;">
             🎁✨ 전 세계 사람들에게 [영원한] 아이템 & 💎 500 다이아 대량 뿌리기 (Airdrop)
           </button>
           <button class="primary" onclick="adminTriggerGlobalEvent()" style="grid-column: span 2; background:linear-gradient(135deg,#7e22ce,#6b21a8);">
@@ -13841,7 +14184,7 @@ renderAiWorldBoard = async function(){
 
   area.innerHTML = `
     <div class="back-row top-town-return"><button type="button" onclick="renderTown('social')">← 마을로</button></div>
-    <h3 style="margin-top:0;color:var(--gold-bright);">🗞️ 스마트 모험가 게시판 (주제 맞춤형 AI 대화)</h3>
+    <h3 style="margin-top:0;color:var(--gold-bright);">🗞️ 스마트 모험가 게시판 (실제 유저 감성 · 유튜브 스타일 AI 댓글)</h3>
     <p class="flavor">글 주제(경매·시세, 무기를 훔치다, 콜로세움, 이브 이벤트, 농사, 강화, Lv.60 보스 등)에 맞춰 똑똑한 AI가 직접 답장합니다!</p>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
       <button class="${aiBoardView==='all'?'primary':''}" onclick="aiBoardView='all';renderAiWorldBoard()">전체</button>
@@ -14033,6 +14376,2085 @@ runAiWorldSimulationTick = function(){
 };
 
 
+
+
+/* =========================================================
+   [환상RPG] 2D 무기를 훔치다(이동/점프/방망이/런닝머신/낮밤6초휴식) ·
+             파티 협공 버그 수정 · 무기/아이템 모두 판매 ·
+             AI 1시간 충전 · Gemini & ChatGPT 꿀팁 도우미
+   ========================================================= */
+
+// =========================================================
+// 1. 파티 협공 버그 완벽 수정 (파티 미가입 시 절대 협공 불가!)
+// =========================================================
+getPartyBattleMembers = async function(){
+  if(!player || !player.partyId) return [];
+  try {
+    const party = await safeGet('party:' + player.partyId);
+    if(!party || !Array.isArray(party.members) || !party.members.includes(player.nickname)){
+      // 실제로 소속되어 있지 않은 오래된/유효하지 않은 partyId 자동 정리
+      player.partyId = null;
+      return [];
+    }
+    const names = party.members.filter(name => name && name !== player.nickname).slice(0, 3);
+    if(!names.length) return [];
+    const members = [];
+    for(const nickname of names){
+      const ai = Array.isArray(ACTIVE_WORLD_ADVENTURERS) ? ACTIVE_WORLD_ADVENTURERS.find(a => a.nickname === nickname) : null;
+      let record = null;
+      if(!ai){ try { record = await safeGet('leaderboard:' + nickname); } catch(e){} }
+      const level = Math.max(1, (ai && ai.level) || (record && record.level) || player.level || 1);
+      members.push({
+        nickname,
+        job: (ai && ai.job) || (record && record.job) || '모험가',
+        level,
+        maxHp: Math.round(180 + level * 22),
+        hp: Math.round(180 + level * 22),
+        atk: Math.round(28 + level * 4.2),
+        def: Math.round(8 + level * 1.4),
+        lastBattleAt: 0
+      });
+    }
+    return members;
+  } catch(e){
+    return [];
+  }
+};
+
+const _origPartyAssistAttack = partyAssistAttack;
+partyAssistAttack = function(){
+  if(!player || !player.partyId || !battle || !battle.enemy || !Array.isArray(battle.partyMembers) || battle.partyMembers.length === 0 || battle.enemy.hp <= 0){
+    if(battle && (!player || !player.partyId)) battle.partyMembers = [];
+    return;
+  }
+  return _origPartyAssistAttack();
+};
+
+// =========================================================
+// 2. 2D 무기를 훔치다 (직접 이동 · 점프 · 방망이 치기 · 런닝머신 · 낮/밤 6초 휴식)
+// =========================================================
+var STEAL_DAY_SEC = 25;
+var STEAL_NIGHT_SEC = 6; // 밤이 되면 정확히 6초 동안 휴식!
+var STEAL_CANVAS_W = 680;
+var STEAL_CANVAS_H = 290;
+var STEAL_GROUND_Y = 244;
+var STEAL_PLATFORMS = [
+  { x: 185, y: 184, w: 110, h: 12 },
+  { x: 350, y: 152, w: 115, h: 12 },
+  { x: 505, y: 188, w: 105, h: 12 }
+];
+var STEAL_BASE_ZONE = { x: 10, w: 108 }; // 왼쪽 녹색 기지(귀환 시 인벤토리 지급!)
+
+var steal2d = {
+  phase: 'day',        // 'day' | 'night'
+  phaseLeft: STEAL_DAY_SEC,
+  cycleTickAccum: 0,
+  keys: { left:false, right:false },
+  px: 56, py: STEAL_GROUND_Y, vx: 0, vy: 0, onGround: true, facing: 1,
+  batTimer: 0, batCooldown: 0, stunTimer: 0, treadmillAnim: 0,
+  carryingSpawnId: null,
+  altars: [], // { spawnId, x, y }
+  rivals: [], // { nickname, x, y, vx, vy, onGround, facing, stun, carryingId, batTimer, aiJumpCd }
+  sparks: [], // { x, y, text, life }
+  rafId: null,
+  lastFrameAt: 0,
+  keysBound: false,
+  keyDownHandler: null,
+  keyUpHandler: null
+};
+
+function ensureTreadmillData(){
+  if(!player) return;
+  if(typeof player.treadmillLevel !== 'number') player.treadmillLevel = 0;
+  if(typeof player.stealSpeedBonus !== 'number') player.stealSpeedBonus = 0;
+}
+
+function getTreadmillUpgradeCost(lv){
+  return Math.round(500 * Math.pow(1.65, lv));
+}
+
+function getStealMoveSpeed(){
+  ensureTreadmillData();
+  return Number((3.4 + player.treadmillLevel * 0.55 + player.stealSpeedBonus).toFixed(2));
+}
+
+function buyOrUpgradeTreadmill(){
+  ensureTreadmillData();
+  if(player.treadmillLevel >= 10){ toast('이미 최고 레벨 런닝머신(Lv.10)입니다!'); return; }
+  const cost = getTreadmillUpgradeCost(player.treadmillLevel);
+  if(player.gold < cost){ toast(`골드가 부족합니다! (필요: ${cost.toLocaleString()}G)`); return; }
+  player.gold -= cost;
+  player.treadmillLevel++;
+  toast(`🏃 런닝머신 Lv.${player.treadmillLevel} 구매/업그레이드 완료! 속도: ${getStealMoveSpeed()}`);
+  log(`🏃💨 <b>[런닝머신 업그레이드]</b> 런닝머신 <b>Lv.${player.treadmillLevel}</b> 장착! 이제 [무기를 훔치다] 이동 속도가 <b>${getStealMoveSpeed()}</b>가 되어 더 좋은 무기를 빠르게 가져올 수 있습니다!`);
+  refreshSidebar();
+  saveGame();
+  renderStealWeaponArena();
+}
+
+function runOnTreadmill(){
+  ensureTreadmillData();
+  if(player.treadmillLevel <= 0){ toast('먼저 골드로 런닝머신을 구매하세요! (Lv.1: 500G)'); return; }
+  const gain = Number((0.08 + player.treadmillLevel * 0.03).toFixed(2));
+  player.stealSpeedBonus = Math.min(4.0, Number((player.stealSpeedBonus + gain).toFixed(2)));
+  steal2d.treadmillAnim = 18;
+  steal2d.sparks.push({ x: 85, y: 190, text: `+${gain} SPEED!`, life: 40 });
+  toast(`🏃 런닝머신 훈련! 속도 +${gain} (현재 속도: ${getStealMoveSpeed()})`);
+  saveGame();
+  updateStealHudInline();
+}
+
+function layoutStealAltars(){
+  const slots = [
+    { x: 240, y: 184 },
+    { x: 408, y: 152 },
+    { x: 558, y: 188 },
+    { x: 325, y: STEAL_GROUND_Y },
+    { x: 485, y: STEAL_GROUND_Y },
+    { x: 625, y: STEAL_GROUND_Y },
+    { x: 205, y: STEAL_GROUND_Y },
+    { x: 595, y: 120 }
+  ];
+  steal2d.altars = stealArenaState.spawns.map((sp, i) => {
+    const pos = slots[i % slots.length];
+    return { spawnId: sp.id, x: pos.x, y: pos.y };
+  });
+}
+
+function initSteal2dRivals(){
+  const names = (typeof ACTIVE_WORLD_ADVENTURERS !== 'undefined' && ACTIVE_WORLD_ADVENTURERS.length)
+    ? ACTIVE_WORLD_ADVENTURERS.slice(0, 3).map(a => a.nickname)
+    : ['768', '용사_철수', '도적왕_카르마'];
+  steal2d.rivals = names.map((nickname, idx) => ({
+    nickname,
+    x: 430 + idx * 75,
+    y: STEAL_GROUND_Y,
+    vx: 0, vy: 0, onGround: true, facing: -1,
+    stun: 0, batTimer: 0, batCd: 0, carryingId: null,
+    speed: 1.85 + idx * 0.25,
+    homeX: 645
+  }));
+}
+
+function refreshStealSpawns(keepAdmin = false){
+  const kept = keepAdmin ? stealArenaState.spawns.filter(s => s.isAdminSpawn) : [];
+  stealArenaState.spawns = kept.slice(0, 4);
+  while(stealArenaState.spawns.length < 5){ stealArenaState.spawns.push(makeStealWeaponSpawn()); }
+  if(steal2d.carryingSpawnId && !stealArenaState.spawns.some(s => s.id === steal2d.carryingSpawnId)){
+    steal2d.carryingSpawnId = null;
+  }
+  steal2d.rivals.forEach(r => { r.carryingId = null; });
+  saveStealSpawns();
+  layoutStealAltars();
+  pushStealLog('☀️ 낮이 밝아 제단의 무기들이 새로고침되었습니다!');
+  updateStealAltarsGrid();
+}
+
+function triggerStealJump(){
+  if(steal2d.phase === 'night'){ toast('🌙 밤에는 6초 동안 휴식 중입니다!'); return; }
+  if(steal2d.stunTimer > 0) return;
+  if(steal2d.onGround){
+    steal2d.vy = -10.8;
+    steal2d.onGround = false;
+    steal2d.sparks.push({ x: steal2d.px, y: steal2d.py - 8, text: '점프!', life: 22 });
+  }
+}
+
+function triggerStealBat(){
+  if(steal2d.phase === 'night'){ toast('🌙 밤에는 6초 동안 휴식 중입니다!'); return; }
+  if(steal2d.batCooldown > 0 || steal2d.stunTimer > 0) return;
+  steal2d.batTimer = 14;
+  steal2d.batCooldown = 26;
+  let hitCount = 0;
+
+  steal2d.rivals.forEach(r => {
+    const dx = r.x - steal2d.px;
+    const dy = Math.abs(r.y - steal2d.py);
+    if(Math.abs(dx) <= 68 && dy <= 52){
+      hitCount++;
+      r.stun = 95; // ~1.6초 기절
+      r.vx = (dx >= 0 ? 1 : -1) * 6.5;
+      r.vy = -5.5;
+      r.onGround = false;
+      steal2d.sparks.push({ x: r.x, y: r.y - 30, text: '💥 퍽!!', life: 36 });
+      if(r.carryingId){
+        const droppedId = r.carryingId;
+        const sp = stealArenaState.spawns.find(s => s.id === droppedId);
+        if(sp){
+          sp.carrier = null;
+          const al = steal2d.altars.find(a => a.spawnId === droppedId);
+          if(al){ al.x = Math.max(150, Math.min(STEAL_CANVAS_W - 35, r.x)); al.y = STEAL_GROUND_Y; }
+          if(!steal2d.carryingSpawnId){
+            // 바로 내 손으로 가로채기 가능!
+            pushStealLog(`🏏 ${r.nickname}님을 방망이로 쳐서 [${sp.tier}] ${sp.name}을(를) 떨어뜨렸습니다!`);
+          }
+        }
+        r.carryingId = null;
+      }
+    }
+  });
+  if(hitCount > 0) toast(`🏏 퍽!! 라이벌 ${hitCount}명을 방망이로 날려버렸습니다!`);
+}
+
+function tryStealPickupNearby(){
+  if(steal2d.phase === 'night'){ toast('🌙 밤에는 6초 동안 휴식 중입니다!'); return; }
+  if(steal2d.carryingSpawnId){ return; }
+  for(const al of steal2d.altars){
+    const sp = stealArenaState.spawns.find(s => s.id === al.spawnId);
+    if(!sp) continue;
+    if(Math.abs(steal2d.px - al.x) <= 40 && Math.abs(steal2d.py - al.y) <= 44){
+      // 다른 라이벌이 들고 있으면 자동으로 빼앗기
+      if(sp.carrier && sp.carrier !== player.nickname){
+        const rival = steal2d.rivals.find(r => r.nickname === sp.carrier);
+        if(rival && rival.stun <= 0){ continue; }
+        if(rival) rival.carryingId = null;
+      }
+      sp.carrier = player.nickname;
+      sp.carrierIsHuman = true;
+      steal2d.carryingSpawnId = sp.id;
+      pushStealLog(`🏃 [${sp.tier}] ${sp.name}을(를) 들었습니다! 왼쪽 🏠 기지로 뛰어가세요!`);
+      toast(`🗡️ [${sp.tier}] ${sp.name} 획득! 왼쪽 기지로 도망치세요!`);
+      updateStealAltarsGrid();
+      return;
+    }
+  }
+}
+
+function completeSteal2dDelivery(){
+  const sid = steal2d.carryingSpawnId;
+  if(!sid) return;
+  const sp = stealArenaState.spawns.find(s => s.id === sid);
+  steal2d.carryingSpawnId = null;
+  if(!sp) return;
+  const eqItem = {
+    uid: 'eq_steal_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    id: sp.weaponId || sp.id || 'steel',
+    weaponId: sp.weaponId || sp.id || 'steel',
+    type: 'weapon',
+    name: sp.name,
+    tier: sp.tier || '일반',
+    atk: sp.atk || 25,
+    price: sp.price || 500
+  };
+  player.equipmentBag = player.equipmentBag || [];
+  player.equipmentBag.push(eqItem);
+  stealArenaState.lastStolenWeapon = eqItem;
+  stealArenaState.spawns = stealArenaState.spawns.filter(s => s.id !== sid);
+  removeStealSpawnFromFirebase(sid);
+  while(stealArenaState.spawns.length < 5) stealArenaState.spawns.push(makeStealWeaponSpawn());
+  saveStealSpawns();
+  layoutStealAltars();
+  steal2d.sparks.push({ x: steal2d.px, y: steal2d.py - 45, text: '🎉 득템!!', life: 60 });
+  pushStealLog(`🎉 기지 도착! [${sp.tier}] ${sp.name}이(가) 인벤토리에 지급되었습니다!`);
+  toast(`🎉 무기 획득 완료! [${sp.tier}] ${sp.name} → 인벤토리 지급!`);
+  log(`🏃🎉 <b>[2D 무기를 훔치다 성공!]</b> <b>${getTierBadgeHtml(sp.tier)} ${sp.name}</b>을(를) 기지까지 운반해 인벤토리에 넣었습니다!`);
+  refreshSidebar();
+  saveGame();
+  updateStealAltarsGrid();
+  updateStealLastWonBanner();
+}
+
+function setStealMoveKey(dir, active){
+  if(dir === 'left') steal2d.keys.left = !!active;
+  if(dir === 'right') steal2d.keys.right = !!active;
+}
+
+function bindStealKeys(){
+  if(steal2d.keysBound) return;
+  steal2d.keyDownHandler = function(e){
+    if(!$('steal-2d-canvas')) return;
+    const k = (e.key || '').toLowerCase();
+    if(k === 'arrowleft' || k === 'a'){ steal2d.keys.left = true; e.preventDefault(); }
+    if(k === 'arrowright' || k === 'd'){ steal2d.keys.right = true; e.preventDefault(); }
+    if(k === 'arrowup' || k === 'w' || k === ' '){ triggerStealJump(); e.preventDefault(); }
+    if(k === 'j' || k === 'f' || k === 'enter'){ triggerStealBat(); e.preventDefault(); }
+    if(k === 'e'){ tryStealPickupNearby(); e.preventDefault(); }
+  };
+  steal2d.keyUpHandler = function(e){
+    const k = (e.key || '').toLowerCase();
+    if(k === 'arrowleft' || k === 'a') steal2d.keys.left = false;
+    if(k === 'arrowright' || k === 'd') steal2d.keys.right = false;
+  };
+  window.addEventListener('keydown', steal2d.keyDownHandler);
+  window.addEventListener('keyup', steal2d.keyUpHandler);
+  steal2d.keysBound = true;
+}
+
+function unbindStealKeys(){
+  if(!steal2d.keysBound) return;
+  try { window.removeEventListener('keydown', steal2d.keyDownHandler); } catch(e){}
+  try { window.removeEventListener('keyup', steal2d.keyUpHandler); } catch(e){}
+  steal2d.keys.left = false; steal2d.keys.right = false;
+  steal2d.keysBound = false;
+}
+
+function stepSteal2d(dtSec){
+  // 1. 낮/밤 사이클 진행 (밤 = 정확히 6초 휴식 -> 낮이 되면 무기 새로고침!)
+  steal2d.cycleTickAccum += dtSec;
+  if(steal2d.cycleTickAccum >= 1){
+    steal2d.cycleTickAccum -= 1;
+    steal2d.phaseLeft = Math.max(0, steal2d.phaseLeft - 1);
+    if(steal2d.phaseLeft <= 0){
+      if(steal2d.phase === 'day'){
+        steal2d.phase = 'night';
+        steal2d.phaseLeft = STEAL_NIGHT_SEC; // 정확히 6초!
+        pushStealLog('🌙 밤이 되었습니다! 6초 동안 휴식 시간입니다...');
+      } else {
+        steal2d.phase = 'day';
+        steal2d.phaseLeft = STEAL_DAY_SEC;
+        refreshStealSpawns(true);
+        toast('☀️ 낮이 되었습니다! 제단의 모든 무기가 새로고침되었습니다!');
+      }
+    }
+    updateStealHudInline();
+  }
+
+  // 밤에는 6초간 휴식!
+  if(steal2d.phase === 'night'){
+    const ov = $('steal-night-overlay');
+    if(ov){ ov.style.display = 'flex'; ov.innerHTML = `<div style="font-size:32px;">🌙💤</div><div style="font-size:18px;font-weight:900;margin:6px 0;">밤이 되었습니다! 휴식 시간</div><div style="font-size:14px;">${steal2d.phaseLeft}초 후 낮이 되면 제단의 무기가 새로고침됩니다!</div>`; }
+    return;
+  } else {
+    const ov = $('steal-night-overlay');
+    if(ov) ov.style.display = 'none';
+  }
+
+  // 2. 플레이어 물리/이동
+  const speed = getStealMoveSpeed();
+  if(steal2d.batTimer > 0) steal2d.batTimer--;
+  if(steal2d.batCooldown > 0) steal2d.batCooldown--;
+  if(steal2d.stunTimer > 0) steal2d.stunTimer--;
+  if(steal2d.treadmillAnim > 0) steal2d.treadmillAnim--;
+
+  if(steal2d.stunTimer <= 0){
+    if(steal2d.keys.left){ steal2d.vx = -speed; steal2d.facing = -1; }
+    else if(steal2d.keys.right){ steal2d.vx = speed; steal2d.facing = 1; }
+    else { steal2d.vx *= 0.72; if(Math.abs(steal2d.vx) < 0.1) steal2d.vx = 0; }
+  } else {
+    steal2d.vx *= 0.9;
+  }
+
+  const prevY = steal2d.py;
+  steal2d.px = Math.max(18, Math.min(STEAL_CANVAS_W - 18, steal2d.px + steal2d.vx));
+  steal2d.vy += 0.56;
+  steal2d.py += steal2d.vy;
+  steal2d.onGround = false;
+
+  // 플랫폼 착지
+  if(steal2d.vy >= 0){
+    for(const pf of STEAL_PLATFORMS){
+      if(steal2d.px >= pf.x - 10 && steal2d.px <= pf.x + pf.w + 10 && prevY <= pf.y + 4 && steal2d.py >= pf.y){
+        steal2d.py = pf.y; steal2d.vy = 0; steal2d.onGround = true;
+      }
+    }
+  }
+  if(steal2d.py >= STEAL_GROUND_Y){ steal2d.py = STEAL_GROUND_Y; steal2d.vy = 0; steal2d.onGround = true; }
+
+  // 무기 자동 줍기 (가까이 가면 즉시 획득 시도)
+  if(!steal2d.carryingSpawnId) tryStealPickupNearby();
+
+  // 들고 왼쪽 기지로 돌아오면 즉시 인벤토리 지급!
+  if(steal2d.carryingSpawnId && steal2d.px <= STEAL_BASE_ZONE.x + STEAL_BASE_ZONE.w){
+    completeSteal2dDelivery();
+  }
+
+  // 3. AI 라이벌 움직임 / 점프 / 방망이 견제
+  steal2d.rivals.forEach(r => {
+    if(r.batTimer > 0) r.batTimer--;
+    if(r.batCd > 0) r.batCd--;
+    if(r.stun > 0){
+      r.stun--;
+      r.x = Math.max(130, Math.min(STEAL_CANVAS_W - 20, r.x + r.vx));
+      r.vx *= 0.88;
+      r.vy += 0.55; r.y += r.vy;
+      if(r.y >= STEAL_GROUND_Y){ r.y = STEAL_GROUND_Y; r.vy = 0; r.onGround = true; }
+      return;
+    }
+
+    let targetX = r.homeX;
+    if(r.carryingId){
+      targetX = r.homeX;
+      if(r.x >= r.homeX - 18){
+        const sp = stealArenaState.spawns.find(s => s.id === r.carryingId);
+        if(sp){
+          pushStealLog(`😱 ${r.nickname}님이 [${sp.tier}] ${sp.name}을(를) 들고 탈출했습니다!`);
+          stealArenaState.spawns = stealArenaState.spawns.filter(s => s.id !== sp.id);
+          stealArenaState.spawns.push(makeStealWeaponSpawn());
+          saveStealSpawns(); layoutStealAltars(); updateStealAltarsGrid();
+        }
+        r.carryingId = null;
+      }
+    } else if(steal2d.carryingSpawnId && Math.abs(r.x - steal2d.px) < 160){
+      // 들고 도망가는 유저 추격!
+      targetX = steal2d.px;
+      if(Math.abs(r.x - steal2d.px) < 42 && Math.abs(r.y - steal2d.py) < 40 && r.batCd <= 0){
+        r.batTimer = 12; r.batCd = 95;
+        steal2d.stunTimer = 28;
+        steal2d.vx = -5; steal2d.vy = -4.2;
+        steal2d.sparks.push({ x: steal2d.px, y: steal2d.py - 30, text: '💢 견제!', life: 28 });
+      }
+    } else {
+      const freeAltar = steal2d.altars.find(a => {
+        const sp = stealArenaState.spawns.find(s => s.id === a.spawnId);
+        return sp && !sp.carrier;
+      });
+      if(freeAltar){
+        targetX = freeAltar.x;
+        if(freeAltar.y < STEAL_GROUND_Y - 20 && r.onGround && Math.abs(r.x - freeAltar.x) < 60){
+          r.vy = -10; r.onGround = false;
+        }
+        if(Math.abs(r.x - freeAltar.x) < 28 && Math.abs(r.y - freeAltar.y) < 34){
+          const sp = stealArenaState.spawns.find(s => s.id === freeAltar.spawnId);
+          if(sp && !sp.carrier){
+            sp.carrier = r.nickname; r.carryingId = sp.id;
+            pushStealLog(`🚨 ${r.nickname}님이 [${sp.tier}] ${sp.name}을(를) 훔쳤습니다! 방망이로 쳐서 빼앗으세요!`);
+          }
+        }
+      }
+    }
+    const dir = targetX > r.x + 6 ? 1 : (targetX < r.x - 6 ? -1 : 0);
+    r.facing = dir || r.facing;
+    const rMult = (typeof isAdminAbuse5xActive === 'function' && isAdminAbuse5xActive()) ? 1.85 : 1;
+    r.x = Math.max(125, Math.min(STEAL_CANVAS_W - 20, r.x + dir * r.speed * rMult));
+    const prevRY = r.y;
+    r.vy += 0.56; r.y += r.vy; r.onGround = false;
+    if(r.vy >= 0){
+      for(const pf of STEAL_PLATFORMS){
+        if(r.x >= pf.x - 8 && r.x <= pf.x + pf.w + 8 && prevRY <= pf.y + 4 && r.y >= pf.y){
+          r.y = pf.y; r.vy = 0; r.onGround = true;
+        }
+      }
+    }
+    if(r.y >= STEAL_GROUND_Y){ r.y = STEAL_GROUND_Y; r.vy = 0; r.onGround = true; }
+  });
+
+  // 스파크 감소
+  steal2d.sparks.forEach(s => { s.y -= 0.7; s.life--; });
+  steal2d.sparks = steal2d.sparks.filter(s => s.life > 0);
+}
+
+function drawSteal2d(){
+  const canvas = $('steal-2d-canvas');
+  if(!canvas || typeof canvas.getContext !== 'function') return;
+  const ctx = canvas.getContext('2d');
+  if(!ctx) return;
+
+  // 하늘 (낮 / 밤)
+  const skyGrad = ctx.createLinearGradient(0, 0, 0, STEAL_CANVAS_H);
+  if(steal2d.phase === 'day'){
+    skyGrad.addColorStop(0, '#38bdf8');
+    skyGrad.addColorStop(1, '#bae6fd');
+  } else {
+    skyGrad.addColorStop(0, '#020617');
+    skyGrad.addColorStop(1, '#1e1b4b');
+  }
+  ctx.fillStyle = skyGrad;
+  ctx.fillRect(0, 0, STEAL_CANVAS_W, STEAL_CANVAS_H);
+
+  // 해 / 달 & 별
+  if(steal2d.phase === 'day'){
+    ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(600, 52, 26, 0, Math.PI * 2); ctx.fill();
+  } else {
+    ctx.fillStyle = '#f8fafc';
+    for(let i = 0; i < 18; i++){ ctx.fillRect((i * 39 + 17) % 660, (i * 23 + 12) % 130, 2, 2); }
+    ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(600, 52, 22, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // 바닥 잔디 & 흙
+  ctx.fillStyle = '#15803d'; ctx.fillRect(0, STEAL_GROUND_Y, STEAL_CANVAS_W, 12);
+  ctx.fillStyle = '#573619'; ctx.fillRect(0, STEAL_GROUND_Y + 12, STEAL_CANVAS_W, STEAL_CANVAS_H - STEAL_GROUND_Y);
+
+  // 왼쪽 안전 기지 (🏠 내 인벤토리 구역)
+  ctx.fillStyle = 'rgba(34, 197, 94, 0.25)';
+  ctx.fillRect(STEAL_BASE_ZONE.x, STEAL_GROUND_Y - 96, STEAL_BASE_ZONE.w, 96);
+  ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 2;
+  ctx.strokeRect(STEAL_BASE_ZONE.x, STEAL_GROUND_Y - 96, STEAL_BASE_ZONE.w, 96);
+  ctx.fillStyle = '#dcfce7'; ctx.font = 'bold 11px sans-serif';
+  ctx.fillText('🏠 내 기지 (납품)', STEAL_BASE_ZONE.x + 8, STEAL_GROUND_Y - 78);
+
+  // 런닝머신 아이콘 (기지 내부)
+  ctx.fillStyle = '#334155'; ctx.fillRect(42, STEAL_GROUND_Y - 12, 46, 12);
+  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+  ctx.strokeRect(42, STEAL_GROUND_Y - 12, 46, 12);
+  ctx.fillStyle = '#38bdf8'; ctx.font = '10px sans-serif';
+  ctx.fillText(steal2d.treadmillAnim > 0 ? '🏃💨' : `Lv.${player?.treadmillLevel||0}`, 49, STEAL_GROUND_Y - 16);
+
+  // 점프 플랫폼
+  STEAL_PLATFORMS.forEach(pf => {
+    ctx.fillStyle = '#78350f'; ctx.fillRect(pf.x, pf.y, pf.w, pf.h);
+    ctx.fillStyle = '#22c55e'; ctx.fillRect(pf.x, pf.y, pf.w, 4);
+  });
+
+  // 제단 무기들
+  steal2d.altars.forEach(al => {
+    const sp = stealArenaState.spawns.find(s => s.id === al.spawnId);
+    if(!sp) return;
+    if(sp.carrier) return; // 누군가 들고 있으면 손에 표시!
+    const tColor = (ITEM_TIERS[sp.tier] && ITEM_TIERS[sp.tier].color) || '#e2e8f0';
+    ctx.fillStyle = 'rgba(0,0,0,0.4)';
+    ctx.fillRect(al.x - 14, al.y - 6, 28, 6);
+    ctx.fillStyle = tColor;
+    ctx.beginPath(); ctx.arc(al.x, al.y - 20, 12, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = '14px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('🗡️', al.x, al.y - 15);
+    ctx.font = 'bold 9.5px sans-serif'; ctx.fillStyle = tColor;
+    ctx.fillText(`[${sp.tier}]`, al.x, al.y - 36);
+    ctx.textAlign = 'left';
+  });
+
+  // AI 라이벌들
+  steal2d.rivals.forEach(r => {
+    ctx.fillStyle = r.stun > 0 ? '#94a3b8' : '#ef4444';
+    ctx.fillRect(r.x - 11, r.y - 30, 22, 30);
+    ctx.fillStyle = '#fecaca'; ctx.beginPath(); ctx.arc(r.x, r.y - 36, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(r.stun > 0 ? '😵 기절' : r.nickname, r.x, r.y - 49);
+    if(r.carryingId){ ctx.font = '13px sans-serif'; ctx.fillText('🗡️', r.x, r.y - 60); }
+    ctx.textAlign = 'left';
+  });
+
+  // 내 캐릭터
+  ctx.fillStyle = steal2d.stunTimer > 0 ? '#a1a1aa' : '#2563eb';
+  ctx.fillRect(steal2d.px - 12, steal2d.py - 32, 24, 32);
+  ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.arc(steal2d.px, steal2d.py - 38, 10, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(`👑 ${player ? player.nickname : '나'}`, steal2d.px, steal2d.py - 52);
+  if(steal2d.carryingSpawnId){ ctx.font = '15px sans-serif'; ctx.fillText('🗡️', steal2d.px, steal2d.py - 66); }
+  ctx.textAlign = 'left';
+
+  // 방망이 휘두르기 이펙트!
+  if(steal2d.batTimer > 0){
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 5;
+    ctx.beginPath();
+    if(steal2d.facing >= 0) ctx.arc(steal2d.px + 10, steal2d.py - 20, 38, -1.1, 0.7);
+    else ctx.arc(steal2d.px - 10, steal2d.py - 20, 38, Math.PI - 0.7, Math.PI + 1.1);
+    ctx.stroke();
+    ctx.font = '16px sans-serif';
+    ctx.fillText('🏏', steal2d.px + steal2d.facing * 32 - 8, steal2d.py - 14);
+  }
+
+  // 타격 스파크 텍스트
+  steal2d.sparks.forEach(s => {
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(s.text, s.x, s.y);
+    ctx.textAlign = 'left';
+  });
+}
+
+function updateStealHudInline(){
+  const pill = $('steal-daynight-pill');
+  if(pill){
+    pill.className = `steal-daynight-pill ${steal2d.phase === 'day' ? 'steal-day-pill' : 'steal-night-pill'}`;
+    pill.textContent = steal2d.phase === 'day' ? `☀️ 낮 진행 중 (${steal2d.phaseLeft}초)` : `🌙 밤 휴식 중 (${steal2d.phaseLeft}초)`;
+  }
+  const spdEl = $('steal-speed-val');
+  if(spdEl) spdEl.textContent = getStealMoveSpeed();
+  const logEl = $('steal-2d-log');
+  if(logEl) logEl.innerHTML = stealArenaState.logLines.map(l => `<div>${l}</div>`).join('');
+}
+
+function updateStealLastWonBanner(){
+  const el = $('steal-last-won');
+  if(!el) return;
+  const w = stealArenaState.lastStolenWeapon;
+  if(!w){ el.innerHTML = ''; return; }
+  el.innerHTML = `<div style="background:rgba(34,197,94,0.16);border:1px solid #22c55e;border-radius:8px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><span>🎉 획득 완료: ${getTierBadgeHtml(w.tier)} <b>${w.name}</b> (인벤토리 지급됨!)</span><button class="primary" onclick="equipItemFromBag('${w.uid}'); stealArenaState.lastStolenWeapon=null;">⚔️ 즉시 장착</button></div>`;
+}
+
+function updateStealAltarsGrid(){
+  const el = $('steal-altar-grid');
+  if(!el) return;
+  el.innerHTML = stealArenaState.spawns.map(sp => {
+    const atk = Math.round((sp.atk || 10) * (ITEM_TIERS[sp.tier]?.mult || 1));
+    return `<div class="steal-altar-card ${sp.tier==='디바인'?'divine-spawn':''} ${sp.isAdminSpawn?'admin-spawn':''}"><div><b>🗡️ ${sp.name}</b> ${getTierBadgeHtml(sp.tier)}<div style="font-size:11.5px;color:#4ade80;">공격 +${atk} · ${sp.carrier ? `운반: ${sp.carrier}` : '제단 배치 중'}</div></div></div>`;
+  }).join('');
+}
+
+function steal2dLoop(ts){
+  if(!$('steal-2d-canvas') || !player){ stopStealTimer(); return; }
+  const dt = Math.min(0.1, (ts - (steal2d.lastFrameAt || ts)) / 1000);
+  steal2d.lastFrameAt = ts;
+  stepSteal2d(dt);
+  drawSteal2d();
+  steal2d.rafId = requestAnimationFrame(steal2dLoop);
+}
+
+stopStealTimer = function(){
+  if(stealArenaState.timer){ clearInterval(stealArenaState.timer); stealArenaState.timer = null; }
+  if(steal2d.rafId){ cancelAnimationFrame(steal2d.rafId); steal2d.rafId = null; }
+  unbindStealKeys();
+};
+
+renderStealWeaponArena = function(){
+  if(!player) return;
+  ensurePlayerExtendedData();
+  ensureEquipmentTierData();
+  ensureTreadmillData();
+  if(!stealArenaState.spawns.length) loadStealSpawns();
+  if(!steal2d.rivals.length) initSteal2dRivals();
+  layoutStealAltars();
+  attachStealFirebaseListener();
+  bindStealKeys();
+
+  const area = $('content-area');
+  const tLv = player.treadmillLevel || 0;
+  const nextCost = getTreadmillUpgradeCost(tLv);
+  const adminBar = isAdminUser ? `
+    <div style="background:rgba(168,85,247,0.18);border:1px solid #a855f7;border-radius:8px;padding:8px 12px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+      <b style="color:#facc15;font-size:12px;">👑 관리자 전 서버 스폰:</b>
+      <button class="admin-trail-btn" onclick="adminPromptSummonTrail5x()" style="font-size:11.5px;padding:5px 10px;">🏃 어드민 트레일[런닝머신] 5X</button>
+      <button class="primary" onclick="adminSpawnStealWeapon('시크릿')" style="background:linear-gradient(135deg,#0891b2,#0e7490);border-color:#22d3ee;font-size:11.5px;padding:5px 10px;">🔮 [시크릿]</button>
+      <button class="primary" onclick="adminSpawnStealWeapon('디바인')" style="background:linear-gradient(135deg,#eab308,#ef4444);color:#000;font-size:11.5px;padding:5px 10px;">✨ [디바인]</button>
+      <button class="primary" onclick="adminSpawnStealWeapon('갓')" style="background:#dc2626;font-size:11.5px;padding:5px 10px;">🔥 [갓]</button>
+      <button class="primary" onclick="adminSpawnStealWeapon('영원한')" style="background:#ea580c;font-size:11.5px;padding:5px 10px;">🌟 [영원한]</button>
+    </div>
+  ` : '';
+
+  area.innerHTML = `
+    <div class="back-row top-town-return"><button type="button" onclick="stopStealTimer(); renderTown()">← 마을로</button></div>
+    <div id="steal-arena-root">
+      <div class="steal-arena-banner">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h3 style="margin:0;color:#fef08a;">🏃🗡️ 2D 무기를 훔치다! (이동·점프·방망이·낮/밤)</h3>
+          <span id="steal-daynight-pill" class="steal-daynight-pill ${steal2d.phase==='day'?'steal-day-pill':'steal-night-pill'}">${steal2d.phase==='day'?`☀️ 낮 (${steal2d.phaseLeft}초)`:`🌙 밤 휴식 (${steal2d.phaseLeft}초)`}</span>
+        </div>
+        <p style="margin:6px 0 0;font-size:12px;color:#fde68a;">키보드 <b>A/D(←/→)</b> 이동 · <b>W/↑/Space</b> 점프 · <b>J/F/Enter</b> 방망이 치기! 무기를 들고 <b>왼쪽 🏠 기지</b>로 들어오면 인벤토리로 지급됩니다. 밤에는 <b>6초 휴식</b> 후 낮이 되면 무기가 새로고침됩니다!</p>
+      </div>
+      ${adminBar}
+      <div id="steal-last-won"></div>
+
+      <div class="steal-2d-wrap">
+        <canvas id="steal-2d-canvas" width="${STEAL_CANVAS_W}" height="${STEAL_CANVAS_H}"></canvas>
+        <div id="steal-night-overlay" class="steal-night-overlay"></div>
+      </div>
+
+      <div class="steal-controls-bar">
+        <div class="steal-ctrl-group">
+          <button class="steal-ctrl-btn" onmousedown="setStealMoveKey('left',true)" onmouseup="setStealMoveKey('left',false)" onmouseleave="setStealMoveKey('left',false)" ontouchstart="setStealMoveKey('left',true)" ontouchend="setStealMoveKey('left',false)">◀ 왼쪽</button>
+          <button class="steal-ctrl-btn" onmousedown="setStealMoveKey('right',true)" onmouseup="setStealMoveKey('right',false)" onmouseleave="setStealMoveKey('right',false)" ontouchstart="setStealMoveKey('right',true)" ontouchend="setStealMoveKey('right',false)">오른쪽 ▶</button>
+        </div>
+        <div class="steal-ctrl-group">
+          <button class="steal-ctrl-btn primary" onclick="triggerStealJump()">⬆️ 점프</button>
+          <button class="steal-ctrl-btn danger" onclick="triggerStealBat()">🏏 방망이 치기</button>
+          <button class="steal-ctrl-btn" onclick="tryStealPickupNearby()" style="background:#7c3aed;color:#fff;">🗡️ 줍기</button>
+        </div>
+      </div>
+
+      <div class="steal-treadmill-box">
+        <div>
+          <b style="color:#67e8f9;font-size:14px;">🏃 런닝머신 (Lv.${tLv}/10) · 현재 스피드: <span id="steal-speed-val">${getStealMoveSpeed()}</span></b>
+          <div style="font-size:12px;color:#cbd5e1;">돈으로 런닝머신을 구매·강화하고 달려서 스피드를 올려 더 좋은 무기를 빠르게 훔치세요!</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="primary" onclick="buyOrUpgradeTreadmill()" ${(tLv>=10 || player.gold<nextCost)?'disabled':''}>${tLv>=10?'MAX 레벨':(tLv===0?`구매 (${nextCost.toLocaleString()}G)`:`업그레이드 (${nextCost.toLocaleString()}G)`)}</button>
+          <button onclick="runOnTreadmill()" ${(tLv<=0 && !isAdminAbuse5xActive())?'disabled':''} style="background:${isAdminAbuse5xActive()?'linear-gradient(135deg,#f59e0b,#ec4899)':'#0891b2'};color:#fff;font-weight:${isAdminAbuse5xActive()?'800':'normal'};">${isAdminAbuse5xActive()?'🏃🌈 5X 런닝머신 달리기 (모두 무료!)':'🏃 달리기 (+스피드)'}</button>
+        </div>
+      </div>
+
+      <h4 style="margin:10px 0 6px;color:var(--gold-bright);">⚔️ 현재 제단 무기 목록</h4>
+      <div id="steal-altar-grid" class="steal-altar-grid"></div>
+      <div id="steal-2d-log" style="margin-top:8px;background:rgba(0,0,0,0.35);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:11.5px;color:#cbd5e1;"></div>
+    </div>
+  `;
+
+  updateStealLastWonBanner();
+  updateStealAltarsGrid();
+  updateStealHudInline();
+  drawSteal2d();
+
+  if(steal2d.rafId) cancelAnimationFrame(steal2d.rafId);
+  steal2d.lastFrameAt = 0;
+  steal2d.rafId = requestAnimationFrame(steal2dLoop);
+};
+
+// =========================================================
+// 3. 무기 모두 판매 & 아이템 모두 판매 시스템
+// =========================================================
+function getBagItemSellPrice(itemName){
+  if(itemName.includes('로열 젤리')) return 1000;
+  if(itemName.includes('야생 꿀')) return 120;
+  if(itemName.includes('막대사탕')) return 60;
+  if(itemName.includes('호박파이')) return 150;
+  if(itemName.includes('감자')) return 12;
+  if(itemName.includes('당근')) return 35;
+  if(itemName.includes('설원 딸기')) return 90;
+  if(itemName.includes('황금 밀')) return 220;
+  if(itemName.includes('물약')) return 15;
+  if(itemName.includes('연막탄')) return 10;
+  if(itemName.includes('조각')) return 25;
+  return 20;
+}
+
+function sellAllBagEquipment(typeFilter = 'weapon', includeHighTier = false){
+  ensureEquipmentTierData();
+  const highTiers = new Set(['레전더리', '신화', '코스믹', '시크릿', '영원한', '갓', '디바인']);
+  let sold = 0, earned = 0;
+  const kept = [];
+  (player.equipmentBag || []).forEach(it => {
+    const matchesType = typeFilter === 'all' || (typeFilter === 'weapon' ? it.type === 'weapon' : it.type !== 'weapon');
+    const isHigh = highTiers.has(it.tier || '일반');
+    if(matchesType && (includeHighTier || !isHigh)){
+      const tMult = (ITEM_TIERS[it.tier || '일반'] || ITEM_TIERS['일반']).mult;
+      earned += Math.round(((it.price || 100) * tMult * 0.4) + 50);
+      sold++;
+    } else {
+      kept.push(it);
+    }
+  });
+  if(sold === 0){ toast('판매할 해당 장비가 없습니다! (고가 등급 제외 중인지 확인하세요)'); return; }
+  player.equipmentBag = kept;
+  player.gold += earned;
+  const label = typeFilter === 'weapon' ? '여분 무기' : (typeFilter === 'armor' ? '여분 방어구' : '여분 장비');
+  toast(`💰 ${label} ${sold}개 일괄 판매 완료! (+${earned.toLocaleString()}G)`);
+  log(`💰 <b>[${label} 모두 판매]</b> ${sold}개를 일괄 판매하여 <b>+${earned.toLocaleString()} Gold</b>를 획득했습니다!`);
+  refreshSidebar(); saveGame(); renderEquipment();
+}
+
+function sellSingleInventoryItem(itemName){
+  const cnt = player.inventory[itemName] || 0;
+  if(cnt <= 0) return;
+  const earned = cnt * getBagItemSellPrice(itemName);
+  delete player.inventory[itemName];
+  player.gold += earned;
+  toast(`💰 ${itemName} ${cnt}개 판매! (+${earned.toLocaleString()}G)`);
+  refreshSidebar(); saveGame(); renderInventoryBag();
+}
+
+function sellAllInventoryItems(skipProtected = true){
+  const protectedKeys = new Set(['장비 파괴 방지권']);
+  let soldQty = 0, soldKinds = 0, earned = 0;
+  Object.keys(player.inventory || {}).forEach(k => {
+    const cnt = player.inventory[k] || 0;
+    if(cnt <= 0) return;
+    if(skipProtected && (protectedKeys.has(k) || k.includes('물약') || k.includes('방지권'))) return;
+    earned += cnt * getBagItemSellPrice(k);
+    soldQty += cnt; soldKinds++;
+    delete player.inventory[k];
+  });
+  if(soldQty === 0){ toast('판매할 아이템이 없습니다.'); return; }
+  player.gold += earned;
+  toast(`💰 아이템 ${soldKinds}종(${soldQty}개) 일괄 판매! (+${earned.toLocaleString()}G)`);
+  log(`💰 <b>[아이템 모두 판매]</b> ${soldKinds}종(${soldQty}개)을 일괄 판매하여 <b>+${earned.toLocaleString()} Gold</b>를 획득했습니다!`);
+  refreshSidebar(); saveGame(); renderInventoryBag();
+}
+
+const _prevRenderEquipmentP3 = renderEquipment;
+renderEquipment = function(){
+  _prevRenderEquipmentP3();
+  const area = $('content-area');
+  if(!area) return;
+  const bag = player.equipmentBag || [];
+  const weapCount = bag.filter(e => e.type === 'weapon').length;
+  const armCount = bag.filter(e => e.type !== 'weapon').length;
+  const bar = `
+    <div class="bulk-sell-bar">
+      <div style="font-size:12.5px;color:#fde68a;"><b>💰 여분 장비 일괄 판매</b> (무기 ${weapCount}개 · 방어구 ${armCount}개)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button onclick="sellAllBagEquipment('weapon', false)" ${weapCount?'':'disabled'} style="font-size:11.5px;">🗡️ 무기 판매 (일반~희긔)</button>
+        <button class="danger" onclick="sellAllBagEquipment('weapon', true)" ${weapCount?'':'disabled'} style="font-size:11.5px;">🗡️ 무기 모두 판매 (전체)</button>
+        <button class="primary" onclick="sellAllBagEquipment('all', true)" ${bag.length?'':'disabled'} style="font-size:11.5px;">💰 장비 전부 판매</button>
+      </div>
+    </div>
+  `;
+  area.insertAdjacentHTML('beforeend', bar);
+};
+
+const _prevRenderInventoryBagP3 = renderInventoryBag;
+renderInventoryBag = function(){
+  _prevRenderInventoryBagP3();
+  const area = $('content-area');
+  if(!area) return;
+  const keys = Object.keys(player.inventory || {}).filter(k => player.inventory[k] > 0);
+  const totalVal = keys.reduce((s, k) => s + player.inventory[k] * getBagItemSellPrice(k), 0);
+  const bar = `
+    <div class="bulk-sell-bar">
+      <div style="font-size:12.5px;color:#fde68a;"><b>💰 가방 아이템 일괄 판매</b> (보유 ${keys.length}종 · 예상 총액 ${totalVal.toLocaleString()}G)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="primary" onclick="sellAllInventoryItems(true)" ${keys.length?'':'disabled'} style="font-size:11.5px;">💰 전리품·작물 모두 판매 (물약/방지권 제외)</button>
+        <button class="danger" onclick="sellAllInventoryItems(false)" ${keys.length?'':'disabled'} style="font-size:11.5px;">🔥 아이템 전부 판매</button>
+      </div>
+    </div>
+  `;
+  const firstChild = area.querySelector('h4');
+  if(firstChild) firstChild.insertAdjacentHTML('beforebegin', bar);
+  else area.insertAdjacentHTML('beforeend', bar);
+};
+
+// =========================================================
+// 4. AI 자동 모드(1일 1시간) 충전 시스템
+// =========================================================
+function openAiChargeModal(){
+  if(!player){ toast('캐릭터로 접속한 뒤 이용하세요.'); return; }
+  const usage = getAiDailyUsage();
+  const remaining = Math.max(0, AI_DAILY_LIMIT_MS - usage.used);
+  const today = new Date().toLocaleDateString('sv-SE');
+  const freeDone = (localStorage.getItem(`rpg_ai_free_charge_${player.nickname}`) === today);
+
+  let c = $('ai-charge-modal-container');
+  if(!c){ c = document.createElement('div'); c.id = 'ai-charge-modal-container'; document.body.appendChild(c); }
+  c.innerHTML = `
+    <div class="ai-chat-overlay">
+      <div class="ai-chat-modal" style="max-width:440px;border-color:#fbbf24;">
+        <div class="ai-chat-header">
+          <h4 style="margin:0;color:#fde68a;">🔋 AI 자동 플레이 시간 충전</h4>
+          <button onclick="$('ai-charge-modal-container').innerHTML=''" style="background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer;">✕</button>
+        </div>
+        <div style="padding:16px;">
+          <p class="flavor" style="margin-top:0;">오늘 남은 AI 시간: <b style="color:#4ade80;">${formatAiRemaining(remaining)}</b> / 60분 00초<br>보유 골드: <b style="color:#f59e0b;">${player.gold.toLocaleString()}G</b> · 다이아: <b style="color:#38bdf8;">${(player.diamond||0).toLocaleString()}💎</b></p>
+          <div class="shop-item">
+            <div class="info"><b>🎁 1일 1회 무료 보너스 충전</b><div class="desc">AI 자동 시간 +10분 즉시 충전</div></div>
+            <button class="primary" onclick="rechargeAiTime('free')" ${freeDone?'disabled':''}>${freeDone?'수령 완료':'무료 충전'}</button>
+          </div>
+          <div class="shop-item">
+            <div class="info"><b>💰 골드로 30분 충전</b><div class="desc">2,000 Gold → AI 시간 +30분</div></div>
+            <button class="primary" onclick="rechargeAiTime('gold')" ${player.gold<2000?'disabled':''}>충전 (2,000G)</button>
+          </div>
+          <div class="shop-item">
+            <div class="info"><b style="color:#38bdf8;">💎 다이아로 1시간 풀 충전</b><div class="desc">20 다이아 → AI 시간 +60분 완충</div></div>
+            <button class="primary" onclick="rechargeAiTime('diamond')" ${(player.diamond||0)<20?'disabled':''}>완충 (20💎)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function rechargeAiTime(method){
+  if(!player) return;
+  const usage = getAiDailyUsage();
+  const today = new Date().toLocaleDateString('sv-SE');
+  let addMs = 0;
+
+  if(method === 'free'){
+    const key = `rpg_ai_free_charge_${player.nickname}`;
+    if(localStorage.getItem(key) === today){ toast('오늘은 이미 무료 충전을 사용했습니다.'); return; }
+    localStorage.setItem(key, today);
+    addMs = 10 * 60 * 1000;
+  } else if(method === 'gold'){
+    if(player.gold < 2000){ toast('골드가 부족합니다! (2,000G 필요)'); return; }
+    player.gold -= 2000;
+    addMs = 30 * 60 * 1000;
+  } else if(method === 'diamond'){
+    if((player.diamond || 0) < 20){ toast('다이아가 부족합니다! (20💎 필요)'); return; }
+    player.diamond -= 20;
+    addMs = 60 * 60 * 1000;
+  } else return;
+
+  usage.used = Math.max(0, usage.used - addMs);
+  usage.last = Date.now();
+  try { localStorage.setItem(aiDailyKey(), JSON.stringify(usage)); } catch(e){}
+  player.aiDailyUsage = { day: usage.day, used: usage.used, last: usage.last };
+
+  const rem = Math.max(0, AI_DAILY_LIMIT_MS - usage.used);
+  toast(`🔋 AI 시간 충전 완료! 남은 시간: ${formatAiRemaining(rem)}`);
+  log(`🔋🤖 <b>[AI 시간 충전]</b> 오늘 남은 AI 자동 플레이 시간이 <b>${formatAiRemaining(rem)}</b>으로 충전되었습니다!`);
+  updateAiDailyUi();
+  refreshSidebar();
+  saveGame();
+  openAiChargeModal();
+}
+
+// =========================================================
+// 5. Gemini (제미나이) / ChatGPT (챗GPT) 대화 & 맞춤 꿀팁 도우미
+// =========================================================
+var aiAssistantHistories = { gemini: [], chatgpt: [] };
+var currentAssistantProvider = 'gemini';
+
+function buildSmartAssistantReply(provider, userMsg){
+  const q = String(userMsg || '').trim();
+  const isGemini = (provider === 'gemini');
+  const lvl = player ? player.level : 1;
+  const gold = player ? player.gold : 0;
+  const dia = player ? (player.diamond || 0) : 0;
+  const wName = player ? weaponOf(player).name : '낡은 나무검';
+  const wTier = player ? (player.weaponTier || '일반') : '일반';
+  const atk = player ? totalAtk() : 0;
+  const tLv = player ? (player.treadmillLevel || 0) : 0;
+
+  let topic = 'general';
+  if(/훔치|steal|방망이|런닝머신|스피드|낮|밤/i.test(q)) topic = 'steal';
+  else if(/경매|시세|그래프|수수료|비교/.test(q)) topic = 'auction';
+  else if(/디바인|등급|확률|갓|영원한/.test(q)) topic = 'tier';
+  else if(/강화|깨짐|파괴|대장간|승급/.test(q)) topic = 'enhance';
+  else if(/콜로세움|PK|결투|스킬|마나|MP|필살기/i.test(q)) topic = 'pvp';
+  else if(/크리스마스|이브|산타|루돌프|크람푸스|눈꽃/.test(q)) topic = 'eve';
+  else if(/농사|감자|당근|딸기|황금\s*밀|비료|두더지/.test(q)) topic = 'farm';
+  else if(/60|최종|아르카디아|엔딩|0\.11/.test(q)) topic = 'boss';
+  else if(/골드|돈|판매|부자|파밍/.test(q)) topic = 'gold';
+  else if(/AI|자동|충전|1시간/i.test(q)) topic = 'ai';
+
+  const tipsByTopic = {
+    steal: `🏃 [무기를 훔치다 2D 핵심 꿀팁]\n1) 현재 런닝머신은 Lv.${tLv}입니다. 먼저 500G로 구매해 달리기 훈련을 하면 라이벌보다 훨씬 빠르게 기지로 복귀할 수 있어요.\n2) 라이벌이 무기를 들고 있으면 [방망이 치기(J/F/Enter)]로 쳐서 기절시키고 빼앗으세요!\n3) 밤에는 6초간 휴식한 뒤 낮이 되면 제단 무기가 새로고침되니, 낮은 타임 끝날 때 중앙 플랫폼에 미리 올라가 있으면 유리합니다.`,
+    auction: `📈 [경매장·시세·수수료 꿀팁]\n1) 매물 탭의 [⬆️ 내 무기보다 좋은 무기] 필터로 현재 ${wName} [${wTier}]보다 강한 무기만 한눈에 추려보세요.\n2) 시세 그래프가 저점일 때 사두고 반등할 때 출품하면 차익을 크게 볼 수 있습니다.\n3) 판매 성사 시 5% 수수료가 차감되니, 출품 탭의 [실시간 수수료 계산기]로 실수령액을 미리 확인하세요!`,
+    tier: `✨ [디바인 0.01% 등급 꿀팁]\n• 몬스터 드랍과 무기를 훔치다 자연 스폰에서 [디바인] 확률은 단 0.01%입니다.\n• 현실적인 획득 루트: ① 대장간 승급(파괴 방지권 필수) ② 관리자 전 서버 스폰 경쟁 ③ Lv.60 진 최종 보스 클리어([디바인] 종말의 창조검 확정 지급!).`,
+    enhance: `🔨 [대장간 강화 & 깨짐 방지 꿀팁]\n• [드문→희긔]부터 실패 시 깨질 확률이 붙고 [갓→디바인]은 85%까지 치솟습니다.\n• 고등급 승급 전에는 다이아 상점에서 [장비 파괴 방지권]을 꼭 챙겨두세요. 깨짐을 100% 막아줍니다!`,
+    pvp: `⚔️ [콜로세움 PK & 마나 꿀팁]\n• 현재 Lv.${lvl} · 공격력 ${atk}. 실시간 결투 방에서는 상대 MP를 보며 물약/스킬 타이밍을 잡으세요.\n• 마나는 하루 1회만 완충되므로 [일격필살 한방컷(MP 15)]은 반드시 승부처나 보스전에서 아껴 쓰는 게 정석입니다!`,
+    eve: `🎄 [크리스마스 이브 이벤트 꿀팁]\n1) 매일 [산타의 이브 선물 양말] 무료 뽑기를 절대 놓치지 마세요.\n2) [루돌프 선물 찾기(30초 쿨타임)] + 농사의 [설원 딸기]를 병행하면 별이 가장 빨리 모입니다.\n3) 별 10개로 [레전더리] 이브의 성탄 지팡이검, 별 20개로 [신화] 산타의 별빛 망토 + 파괴 방지권 x2를 먼저 챙기세요!`,
+    farm: `🌾 [대풍년 농사 이벤트 꿀팁]\n1) 심자마자 [물주기(-40%)]와 [비료(수확량 2배)]를 같이 쓰면 수익이 폭증합니다.\n2) 1일 1회 [축복의 비(-60%)]는 비싼 [신성 황금 밀] 4칸에 동시에 쓰면 효율 최고!\n3) 두더지/까마귀가 뜨면 바로 쫓아내 공짜 비료와 보너스 골드를 받으세요.`,
+    boss: `🌌 [Lv.60 진 최종 보스 & 진엔딩 꿀팁]\n• [혼돈의 창조신 아르카디아]는 사냥/탐험 시 정확히 0.11% 확률로 등장합니다.\n• 현재 레벨은 Lv.${lvl}입니다. 만렙(Lv.60) + 디바인 무기 + 회복 물약을 준비해 클리어하면 [진엔딩]과 [종말의 창조검], 💎1,000, 100,000G를 받고 새 계정도 만들 수 있습니다!`,
+    gold: `💰 [골드 폭풍 파밍 꿀팁]\n• 장비실의 [무기 모두 판매]와 가방의 [전리품·작물 모두 판매]로 쌓인 잡템을 한 번에 정리하세요. (보유 골드: ${gold.toLocaleString()}G)\n• 꿀동산 로열젤리(개당 1,000G) + 농사 이벤트 황금 밀 판매가 안정적인 최고 수익 루트입니다!`,
+    ai: `🔋 [AI 자동 플레이 & 충전 꿀팁]\n• AI 모드는 하루 1시간 기본 제공되며, 다 닳면 상단 [🔋 AI 시간 충전] 버튼에서 무료(+10분), 골드 2,000G(+30분), 다이아 20💎(+60분)으로 바로 충전할 수 있습니다!`,
+    general: `🧭 [현재 상태 맞춤 요약 — Lv.${lvl} / ${gold.toLocaleString()}G / ${dia}💎]\n장착: ${wName} [${wTier}] (총 공격력 ${atk})\n추천 루트:\n• 빠르게 강해지기: [무기를 훔치다] 런닝머신 업그레이드 → 고등급 무기 탈취\n• 돈 벌기: [농사 이벤트] + [장비/아이템 모두 판매] + [경매장 시세 저점 매수]\n• 궁금한 주제(예: "디바인 꿀팁", "농사", "시세", "방망이")를 자유롭게 물어보세요!`
+  };
+
+  const head = isGemini
+    ? `✨ [Gemini 분석] "${q || '게임 꿀팁'}"에 대한 핵심 정리입니다:\n\n`
+    : `💬 [ChatGPT] 좋은 질문이에요! "${q || '게임 꿀팁'}" 꿀팁을 바로 정리해드릴게요:\n\n`;
+  const foot = isGemini
+    ? `\n\n📌 다음으로 추천: 원하시면 특정 시스템(경매장/무기 훔치기/보스/농사)의 단계별 체크리스트도 알려드릴게요!`
+    : `\n\n😊 더 궁금한 거 있으면 편하게 물어보세요!`;
+  return head + tipsByTopic[topic] + foot;
+}
+
+function openAiAssistantModal(provider = 'gemini'){
+  currentAssistantProvider = (provider === 'chatgpt') ? 'chatgpt' : 'gemini';
+  const hist = aiAssistantHistories[currentAssistantProvider];
+  if(hist.length === 0){
+    hist.push({
+      role: 'bot',
+      text: currentAssistantProvider === 'gemini'
+        ? `✨ 안녕하세요! 환상RPG 전용 Gemini 도우미입니다.\n무기를 훔치다, 경매장 시세 그래프, 디바인 확률, 농사, Lv.60 진 최종 보스까지 무엇이든 물어보세요!`
+        : `💬 반가워요! 환상RPG 가이드 ChatGPT예요.\n궁금한 기능을 말해주시면 지금 캐릭터 상태에 딱 맞는 꿀팁을 알려드릴게요!`
+    });
+  }
+  renderAiAssistantModal();
+}
+
+function renderAiAssistantModal(){
+  const p = currentAssistantProvider;
+  const isGemini = (p === 'gemini');
+  let c = $('ai-assistant-modal-container');
+  if(!c){ c = document.createElement('div'); c.id = 'ai-assistant-modal-container'; document.body.appendChild(c); }
+  const hist = aiAssistantHistories[p];
+  const msgsHtml = hist.map(m => `<div class="ai-msg ${m.role==='user'?'user':`bot ${p}`}">${escapeAiBoard(m.text)}</div>`).join('');
+  const chips = ['무기를 훔치다 공략', '시세 그래프 꿀팁', '디바인 얻는 법', '강화 깨짐 방지', '농사 이벤트 꿀팁', '크리스마스 이브', 'Lv.60 최종 보스', 'AI 시간 충전'];
+
+  c.innerHTML = `
+    <div class="ai-chat-overlay">
+      <div class="ai-chat-modal ${p}">
+        <div class="ai-chat-header">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-weight:800;color:${isGemini?'#93c5fd':'#5eead4'};font-size:15px;">${isGemini ? '✨ Gemini 게임 꿀팁 도우미' : '💬 ChatGPT 게임 꿀팁 도우미'}</span>
+            <button onclick="openAiAssistantModal('${isGemini?'chatgpt':'gemini'}')" style="font-size:10.5px;padding:2px 8px;">${isGemini?'ChatGPT로 전환':'Gemini로 전환'}</button>
+          </div>
+          <button onclick="$('ai-assistant-modal-container').innerHTML=''" style="background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer;">✕</button>
+        </div>
+        <div class="ai-chat-messages" id="ai-chat-messages">${msgsHtml}</div>
+        <div class="ai-chat-chips">
+          ${chips.map(ch => `<button onclick="sendAiAssistantMsg('${ch}')" style="font-size:11px;padding:3px 8px;">${ch}</button>`).join('')}
+        </div>
+        <div class="ai-chat-input-row">
+          <input type="text" id="ai-assistant-input" placeholder="${isGemini?'Gemini':'ChatGPT'}에게 게임 질문이나 꿀팁 물어보기..." onkeydown="if(event.key==='Enter') sendAiAssistantMsg()">
+          <button class="primary" onclick="sendAiAssistantMsg()">전송</button>
+        </div>
+      </div>
+    </div>
+  `;
+  const box = $('ai-chat-messages');
+  if(box) box.scrollTop = box.scrollHeight;
+}
+
+function sendAiAssistantMsg(presetText){
+  const input = $('ai-assistant-input');
+  const text = String(presetText !== undefined ? presetText : (input ? input.value : '')).trim();
+  if(!text) return;
+  const hist = aiAssistantHistories[currentAssistantProvider];
+  hist.push({ role: 'user', text });
+  hist.push({ role: 'bot', text: buildSmartAssistantReply(currentAssistantProvider, text) });
+  renderAiAssistantModal();
+}
+
+
+
+
+/* =========================================================
+   [환상RPG] 어드민 트레일 5X (어드민 어뷰즈) 소환 & [시크릿] 무기 전 서버 스폰
+   ========================================================= */
+var ADMIN_ABUSE_KEY = 'rpg_admin_abuse_5x';
+var adminAbuseState = { active: false, mult: 5, endsAt: 0, summonedBy: '' };
+var adminAbuseListenerAttached = false;
+var adminTrailTimer = null;
+
+function readAdminAbuseState(){
+  try {
+    const saved = JSON.parse(localStorage.getItem(ADMIN_ABUSE_KEY) || 'null');
+    if(saved && typeof saved === 'object') adminAbuseState = saved;
+  } catch(e){}
+  if(adminAbuseState.active && adminAbuseState.endsAt && Date.now() >= adminAbuseState.endsAt){
+    adminAbuseState.active = false;
+    try { localStorage.setItem(ADMIN_ABUSE_KEY, JSON.stringify(adminAbuseState)); } catch(e){}
+  }
+  return adminAbuseState;
+}
+
+function isAdminAbuse5xActive(){
+  const s = readAdminAbuseState();
+  return !!(s && s.active && (!s.endsAt || Date.now() < s.endsAt));
+}
+
+function getAdminAbuseMult(){
+  return isAdminAbuse5xActive() ? 5 : 1;
+}
+
+function formatAbuseLeft(ms){
+  const sec = Math.max(0, Math.ceil(ms / 1000));
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+function updateAdminAbuseBanner(){
+  const el = $('admin-abuse-banner');
+  if(!el) return;
+  if(isAdminAbuse5xActive()){
+    const leftMs = Math.max(0, (adminAbuseState.endsAt || Date.now()) - Date.now());
+    el.style.display = 'flex';
+    el.innerHTML = `
+      <span>👑🏃 [모두 적용!] 어드민 트레일 <b>[런닝머신] 5X</b> (전 유저·AI 스피드·런닝머신·EXP·골드·다이아 5배!) · 소환: ${adminAbuseState.summonedBy || '관리자'} · 남은 시간 ${formatAbuseLeft(leftMs)}</span>
+      ${isAdminUser ? `<button onclick="stopAdminAbuseTrail5x()" style="background:rgba(0,0,0,0.55);color:#fff;border:1px solid #fff;font-size:11px;padding:3px 9px;">종료</button>` : ''}
+    `;
+  } else {
+    el.style.display = 'none';
+  }
+}
+
+function summonAdminAbuseTrail5x(durationSec = 180){
+  if(!isAdminUser){ toast('관리자 비밀번호로 접속해야 어드민 트레일 5X를 소환할 수 있습니다.'); return; }
+  const sec = Math.max(10, Math.floor(Number(durationSec) || 180));
+  adminAbuseState = {
+    active: true,
+    mult: 5,
+    endsAt: Date.now() + sec * 1000,
+    summonedBy: player ? player.nickname : '서버 총괄 운영자',
+    updatedAt: Date.now()
+  };
+  try { localStorage.setItem(ADMIN_ABUSE_KEY, JSON.stringify(adminAbuseState)); } catch(e){}
+  if(typeof firebaseDb !== 'undefined' && firebaseDb){
+    try {
+      firebaseDb.ref('admin_events/abuse_5x').set(adminAbuseState);
+      firebaseDb.ref('world_chat').push({
+        sender: '👑 어드민 어뷰즈 공지',
+        text: `🚨👑🏃 [어드민 트레일 [런닝머신] 5X 전 서버 적용!!] ${adminAbuseState.summonedBy}님이 ${Math.round(sec/60*10)/10}분간 전 서버 5X 버프(EXP·골드·다이아·런닝머신 훈련 5배 + 무지개 트레일)를 발동했습니다!`,
+        time: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})
+      });
+    } catch(e){}
+  }
+  toast(`👑🏃 어드민 트레일 [런닝머신] 5X 소환 완료! (모두에게 적용) (${sec}초 동안 전 서버 5배!)`);
+  log(`👑🌈 <b>[어드민 어뷰즈 5X 트레일 발동!]</b> <b>${sec}초</b> 동안 전 서버 경험치·골드·다이아·런닝머신 스피드 훈련이 <b>5X (5배)</b>로 폭증합니다!`);
+  updateAdminAbuseBanner();
+  if(!adminTrailTimer) adminTrailTimer = setInterval(updateAdminAbuseBanner, 1000);
+}
+
+function adminPromptSummonTrail5x(){
+  if(!isAdminUser){ toast('관리자 권한이 없습니다.'); return; }
+  const pick = prompt('👑 어드민 트레일 [런닝머신] 5X 소환 시간을 선택하세요 (모두 적용):\n1: 60초 (1분)\n2: 180초 (3분)\n3: 600초 (10분)\n0: 즉시 종료', '2');
+  if(pick === null) return;
+  if(pick.trim() === '0'){ stopAdminAbuseTrail5x(); return; }
+  if(pick.trim() === '1') summonAdminAbuseTrail5x(60);
+  else if(pick.trim() === '3') summonAdminAbuseTrail5x(600);
+  else summonAdminAbuseTrail5x(180);
+}
+
+function stopAdminAbuseTrail5x(){
+  if(!isAdminUser){ toast('관리자 권한이 없습니다.'); return; }
+  adminAbuseState = { active: false, mult: 1, endsAt: 0, summonedBy: '' };
+  try { localStorage.setItem(ADMIN_ABUSE_KEY, JSON.stringify(adminAbuseState)); } catch(e){}
+  if(typeof firebaseDb !== 'undefined' && firebaseDb){
+    try { firebaseDb.ref('admin_events/abuse_5x').set(adminAbuseState); } catch(e){}
+  }
+  toast('어드민 트레일 [런닝머신] 5X 모드를 종료했습니다.');
+  updateAdminAbuseBanner();
+}
+
+function attachAdminAbuseListener(){
+  if(adminAbuseListenerAttached) return;
+  if(typeof firebaseDb !== 'undefined' && firebaseDb){
+    try {
+      firebaseDb.ref('admin_events/abuse_5x').on('value', (snap)=>{
+        const val = snap.val();
+        if(!val) return;
+        adminAbuseState = val;
+        try { localStorage.setItem(ADMIN_ABUSE_KEY, JSON.stringify(val)); } catch(e){}
+        updateAdminAbuseBanner();
+      });
+      adminAbuseListenerAttached = true;
+    } catch(e){}
+  }
+}
+
+// 2D 무기를 훔치다: 5X 트레일 무지개 잔상 + 런닝머신 5X 훈련 + 이동속도 부스트
+const _prevGetStealMoveSpeedP4 = getStealMoveSpeed;
+getStealMoveSpeed = function(){
+  const base = _prevGetStealMoveSpeedP4();
+  return isAdminAbuse5xActive() ? Number(Math.min(10.5, base + 2.4).toFixed(2)) : base;
+};
+
+const _prevRunOnTreadmillP4 = runOnTreadmill;
+runOnTreadmill = function(){
+  ensureTreadmillData();
+  if(!isAdminAbuse5xActive()) return _prevRunOnTreadmillP4();
+  // 어드민 트레일 [런닝머신] 5X 발동 중에는 런닝머신 미구매(Lv.0) 유저 포함 모두에게 적용!
+  const effectiveLv = Math.max(1, player.treadmillLevel || 0);
+  const gain = Number(((0.08 + effectiveLv * 0.03) * 5).toFixed(2));
+  player.stealSpeedBonus = Math.min(8.0, Number((player.stealSpeedBonus + gain).toFixed(2)));
+  steal2d.treadmillAnim = 24;
+  steal2d.sparks.push({ x: 85, y: 185, text: `5X +${gain} SPD!`, life: 45 });
+  toast(`🏃🌈 어드민 트레일 [런닝머신] 5X 훈련! 속도 +${gain} (현재: ${getStealMoveSpeed()})`);
+  saveGame();
+  updateStealHudInline();
+};
+
+// drawSteal2d에 5X 무지개 어드민 트레일 잔상 그리기
+const _prevDrawSteal2dP4 = drawSteal2d;
+drawSteal2d = function(){
+  if(isAdminAbuse5xActive() && typeof steal2d !== 'undefined'){
+    steal2d.trailPoints = steal2d.trailPoints || [];
+    steal2d.trailPoints.push({ x: steal2d.px, y: steal2d.py - 18, life: 20 });
+    steal2d.trailPoints.forEach(pt => pt.life--);
+    steal2d.trailPoints = steal2d.trailPoints.filter(pt => pt.life > 0).slice(-18);
+  } else if(typeof steal2d !== 'undefined' && steal2d.trailPoints){
+    steal2d.trailPoints = [];
+  }
+  _prevDrawSteal2dP4();
+  if(!isAdminAbuse5xActive() || !steal2d.trailPoints || !steal2d.trailPoints.length) return;
+  const canvas = $('steal-2d-canvas');
+  if(!canvas || typeof canvas.getContext !== 'function') return;
+  const ctx = canvas.getContext('2d');
+  if(!ctx) return;
+  const rainbow = ['#ef4444','#f59e0b','#facc15','#22c55e','#06b6d4','#8b5cf6','#ec4899'];
+  steal2d.trailPoints.forEach((pt, idx) => {
+    ctx.globalAlpha = Math.max(0.1, pt.life / 22);
+    ctx.fillStyle = rainbow[idx % rainbow.length];
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, 4 + (pt.life / 6), 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+  // 모든 라이벌(모두)에게도 5X 런닝머신 트레일 잔상 표시
+  if(Array.isArray(steal2d.rivals)){
+    steal2d.rivals.forEach((r, ri) => {
+      ctx.globalAlpha = 0.55;
+      ctx.fillStyle = rainbow[(ri + 2) % rainbow.length];
+      ctx.beginPath(); ctx.arc(r.x - r.facing * 12, r.y - 16, 6, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+  }
+  // 기지 런닝머신 5X 황금 오라
+  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3;
+  ctx.strokeRect(39, STEAL_GROUND_Y - 15, 52, 16);
+  ctx.fillStyle = '#fef08a'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('5X 런닝머신', steal2d.px, steal2d.py - 78);
+  ctx.textAlign = 'left';
+};
+
+// [시크릿] 무기 스폰 특화 (기존 adminSpawnStealWeapon 오버라이드)
+adminSpawnStealWeapon = function(tier = '디바인'){
+  if(!isAdminUser){ toast('관리자 비밀번호로 접속해야 전 서버 스폰을 할 수 있습니다.'); return; }
+  if(!stealArenaState.spawns.length) loadStealSpawns();
+  const pool = (typeof WEAPONS !== 'undefined' && WEAPONS.length) ? WEAPONS.filter(w => w.id !== 'wood') : [{ id:'steel', name:'강철검', atk:18, price:130 }];
+  let chosen;
+  if(tier === '시크릿'){
+    chosen = pool.find(w => w.id === 'abyss_katana' || w.id === 'fused_dragon_abyss' || w.id === 'moonlight_blade') || pool[Math.max(0, pool.length - 2)];
+  } else if(tier === '디바인'){
+    chosen = pool.find(w => w.id === 'apocalypse_creator_sword' || w.id === 'fused_chaos_moune' || w.id === 'moune') || pool[pool.length - 1];
+  } else {
+    chosen = pool[rand(0, pool.length - 1)];
+  }
+  const spawn = {
+    id: 'stw_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    weaponId: chosen.id,
+    name: chosen.name,
+    tier,
+    atk: chosen.atk,
+    price: chosen.price || 1500,
+    carrier: null,
+    carrierIsHuman: false,
+    carrierProgress: 0,
+    spawnedBy: player ? player.nickname : '서버 총괄 운영자',
+    isAdminSpawn: true,
+    createdAt: Date.now()
+  };
+  stealArenaState.spawns.unshift(spawn);
+  if(stealArenaState.spawns.length > 8) stealArenaState.spawns.pop();
+  saveStealSpawns();
+  if(typeof layoutStealAltars === 'function') layoutStealAltars();
+  syncStealSpawnToFirebase(spawn);
+
+  const emoji = tier === '시크릿' ? '🔮' : (tier === '디바인' ? '✨' : '👑');
+  pushStealLog(`${emoji} 운영자가 전 서버 제단에 [${tier}] ${spawn.name}을(를) 강제 스폰했습니다!`);
+  if(typeof firebaseDb !== 'undefined' && firebaseDb){
+    try {
+      firebaseDb.ref('world_chat').push({
+        sender: '👑 무기를 훔치다 운영자 공지',
+        text: `🚨 ${emoji} 전 서버에 [${tier}] ${spawn.name}이(가) 스폰되었습니다! 지금 [무기를 훔치다]로 달려가세요!`,
+        time: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})
+      });
+    } catch(e){}
+  }
+  toast(`${emoji} 전 서버 [${tier}] ${spawn.name} 스폰 완료!`);
+  log(`👑${emoji} <b>[전 서버 무기 스폰!]</b> 운영자가 <b>${getTierBadgeHtml(tier)} ${spawn.name}</b>을(를) [무기를 훔치다] 제단에 전 서버 스폰했습니다!`);
+  if($('steal-arena-root')) renderStealWeaponArena();
+};
+
+// updateStealAltarsGrid에 secret-spawn 글로우 클래스 반영
+const _prevUpdateStealAltarsGridP4 = updateStealAltarsGrid;
+updateStealAltarsGrid = function(){
+  const el = $('steal-altar-grid');
+  if(!el) return;
+  el.innerHTML = stealArenaState.spawns.map(sp => {
+    const atk = Math.round((sp.atk || 10) * (ITEM_TIERS[sp.tier]?.mult || 1));
+    const cls = `steal-altar-card ${sp.tier==='디바인'?'divine-spawn':''} ${sp.tier==='시크릿'?'secret-spawn':''} ${sp.isAdminSpawn?'admin-spawn':''}`;
+    return `<div class="${cls}"><div><b>🗡️ ${sp.name}</b> ${getTierBadgeHtml(sp.tier)} ${sp.isAdminSpawn?'<span class="tag" style="background:#ec4899;color:#fff;">운영자</span>':''}<div style="font-size:11.5px;color:#4ade80;">공격 +${atk} · ${sp.carrier ? `운반: ${sp.carrier}` : '제단 배치 중'}</div></div></div>`;
+  }).join('');
+};
+
+if(typeof setTimeout === 'function'){
+  setTimeout(() => {
+    try { attachAdminAbuseListener(); updateAdminAbuseBanner(); if(!adminTrailTimer) adminTrailTimer = setInterval(updateAdminAbuseBanner, 1000); } catch(e){}
+  }, 150);
+}
+
+
+
+
+/* =========================================================
+   [환상RPG] 유튜브 실제 유저 감성 AI 게시판 업그레이드 엔진
+   - 8가지 말투 페르소나 + 조합형 대사(수천 가지 조합) + 40+ 유저 닉네임 풀
+   - 짧은 한줄 댓글, 드립, 반박/팩트, 공략러, 뉴비 질문, 아재 응원, 과몰입 리액션
+   - AI끼리 대댓글 티키타카 + 최신 시스템(5X 어드민 트레일, 시크릿, 2D 방망이/런닝머신 등) 반영
+   ========================================================= */
+
+var YT_STYLE_AI_NAMES = [
+  '지나가던검사', '무과금의희망', '디바인좀주세요', '새벽3시사냥꾼', '런닝머신만10시간',
+  '방망이장인', '쌀먹대마왕', '시크릿놓친사람', '초보아님진짜임', '고인물형님',
+  '크리스마스솔로', '딸기농장사장', '어뷰즈찬양단', '한방컷중독자', '강화터져서접음',
+  '0점01퍼기적', '경매장스나이퍼', '콜로세움패왕', '물약값거지', '여관단골손님',
+  '감자캐는용사', '황금밀독점러', '달빛마도사77', '점프고인물', '밤6초꿀잠러',
+  '산타양말털이범', '루돌프추격자', '아르카디아목격자', '파괴방지권빌런', '수수료5퍼울음',
+  '768', '용사_철수', '마법소녀_영희', '산타의후예', '방랑검객_묵향',
+  '전설의대장장이', '달빛힐러', '약초명인_김씨', '빙결마도사_엘사', '도적왕_카르마'
+];
+
+var YT_PERSONA_POOL = ['meme', 'short', 'expert', 'hype', 'skeptic', 'newbie', 'ajae', 'warm'];
+var ytRecentHistory = [];
+
+function pickYtPersona(name){
+  const s = String(name || 'user');
+  let h = 0;
+  for(let i = 0; i < s.length; i++) h = ((h * 31) + s.charCodeAt(i)) >>> 0;
+  return YT_PERSONA_POOL[h % YT_PERSONA_POOL.length];
+}
+
+function pickYtNickname(exclude){
+  const pool = YT_STYLE_AI_NAMES.filter(n => n !== exclude);
+  return pool[rand(0, pool.length - 1)] || '지나가던모험가';
+}
+
+function pickUniqueYtLine(buildFn){
+  let out = '';
+  for(let i = 0; i < 16; i++){
+    out = buildFn();
+    if(!ytRecentHistory.includes(out)) break;
+  }
+  ytRecentHistory.push(out);
+  if(ytRecentHistory.length > 40) ytRecentHistory.shift();
+  return out;
+}
+
+// 14+ 주제별 실제 유튜브 댓글 스타일 문장 뱅크
+var YT_TOPIC_BODIES = {
+  steal_weapon: [
+    '방망이로 치고 기지까지 튀는 맛에 함ㅋㅋ',
+    '런닝머신 레벨 안 올리면 진짜 못 이김',
+    '점프 플랫폼 위에 올라가 있다가 내려찍기 개꿀임',
+    '밤 6초 휴식 끝날 때 제단 앞에 대기 타는 게 국룰',
+    '디바인 뜬 거 봤는데 손 떨려서 방망이 헛침 ㅠㅠ',
+    '누가 내 무기 들고 튀길래 끝까지 쫓아가서 뺏음 개짜릿',
+    '운영자님이 시크릿 스폰했을 때 서버 다 몰린 거 실화냐',
+    '스피드 올리니까 애들이 방망이 휘둘러도 못 맞춤 ㅋㅋ',
+    '그냥 줍자마자 왼쪽으로 무지성 질주가 답임',
+    '아까 기지 코앞에서 기절당해서 눈물 흘림'
+  ],
+  admin_abuse: [
+    '5X 트레일 무지개 잔상 간지 미쳤다 ㄹㅇ',
+    '어드민 어뷰즈 켜지면 그때부터 진짜 축제 시작임',
+    '경험치 5배에 런닝머신 훈련까지 5배라 떡상함',
+    '관리자님 10분짜리로 한 번만 더 소환해주세요 제발',
+    '5X 터진 동안 사냥터 안 도는 사람은 진짜 손해',
+    '무지개 트레일 달고 2D 뛰어다니는 거 개웃김ㅋㅋ',
+    '오늘 어뷰즈 덕분에 렙업 + 골드 + 다이아 다 챙김',
+    '운영자님 사랑합니다 5X 영원히 켜주세요'
+  ],
+  market_chart: [
+    '시세 그래프 보니까 완전 주식장 같네ㅋㅋ',
+    '저점에 사서 반등할 때 팔면 걍 부자됨',
+    '수수료 5% 떼여도 급매 잘 잡으면 무조건 이득',
+    '10단계 등급 막대 그래프 보니까 디바인 가격 살벌하네',
+    '내 무기보다 좋은 무기 필터 덕분에 눈 호강함',
+    '아까 바가지 매물 모르고 살 뻔했는데 비교 배지가 살림',
+    '오늘 무기 지수 떡상각 아니냐? 지금 사야 함',
+    '수수료 계산기 보고 가격 수정해서 올림 개편함'
+  ],
+  colosseum_pk: [
+    '실시간 결투 방 들어가서 스킬 싸움하니까 손에 땀남',
+    '마나 하루 1회 완충이라 필살기 심리전이 진짜 재밌음',
+    '상대 물약 빠질 때까지 버티다 한방컷 넣는 게 정석',
+    '방 코드 공유하고 친구랑 맞짱 뜨니까 개꿀잼ㅋㅋ',
+    '먼저 체력 0 되면 끝나는 룰이라 긴장감 미침',
+    '스킬 합성한 거 들고 콜로세움 가니까 연승 중',
+    '방금 아슬아슬하게 피 10 남기고 이김 소름'
+  ],
+  christmas_eve: [
+    '이브 선물 양말 매일 까는 재미로 접속함ㅋㅋ',
+    '루돌프 선물 찾기 30초마다 돌리니까 별 금방 모이네',
+    '크람푸스 보스 잡다가 이브 한정 지팡이검 각 나옴',
+    '별빛 망토랑 파괴 방지권 2장 교환이 진짜 혜자임',
+    '이브 본일 2배 보너스 놓치면 1년 기다려야 함',
+    '설원 딸기랑 병행하니까 별이 복사되는데요?'
+  ],
+  farming: [
+    '축복의 비 쓰고 황금 밀 4칸 싹 다 돌리면 대박임',
+    '두더지랑 까마귀 쫓아내면 공짜 비료 줘서 개꿀',
+    '설원 딸기 심어두면 농사+이브 이벤트 동시 해결됨',
+    '물주기 40% 단축에 비료 2배 수확 조합 미쳤다',
+    '풍년의 황금 괭이 뽑았는데 생각보다 세서 놀람',
+    '감자밭 추억 돋네ㅋㅋ 이제 4칸이라 바쁨'
+  ],
+  final_boss: [
+    '0.11%면 대체 몇 번 사냥해야 아르카디아 만나냐 ㄷㄷ',
+    'Lv.60 만렙 찍고 진엔딩 보고 싶어서 밤새는 중',
+    '진엔딩 보상 종말의 창조검 스펙 보니까 입이 떡 벌어짐',
+    '엔딩 보고 새 계정 파서 2회차 달리는 중입니다',
+    '아르카디아 만나면 필살기부터 꽂아야 하나요?',
+    '그거 진짜 뜬 사람 있음? 인증 좀 해주세요'
+  ],
+  enhance_break: [
+    '파괴 방지권 없이 고등급 승급 누르는 건 진짜 강심장임',
+    '어제 신화 가다가 터져서 강철 조각 5개 봄... 멘탈 나감',
+    '갓→디바인 0.01% 깨짐 85%는 진짜 하늘이 점지해줘야 함',
+    '터진 사람만 아는 문어 대장간의 그 정적... ㅠㅠ',
+    '난 오늘 +1강만 성공해도 만족하고 멈춤',
+    '무기 다 팔고 돈 모아서 방지권부터 사는 게 맞음'
+  ],
+  chat: [
+    '요즘 이 게임 업데이트 속도 미친 거 같음',
+    '그냥 멍 때리다가 이거 보고 피식함ㅋㅋ',
+    '여기 게시판 실제 사람 같아서 읽는 맛 남',
+    '나만 그런 거 아니구나 다행이다',
+    '오늘도 일일 숙제 다 끝내고 눕는 중',
+    '이 글 보고 갑자기 사냥터 가고 싶어짐',
+    '다들 지금 장비 뭐 끼고 계심?',
+    'AI 1시간 다 써서 충전하고 다시 돌리는 중ㅋㅋ'
+  ],
+  trade: [
+    '가격 괜찮으면 바로 삽니다',
+    '시세 그래프 보고 좀 더 내려오면 줍줍할게요',
+    '급매면 댓글로 등급이랑 강화 수치 알려줘요',
+    '수수료 5% 감안하면 적당한 가격인 듯'
+  ],
+  party: [
+    '파티 협공 버그 고쳐져서 이제 진짜 가입해야 나오더라',
+    '자리 있으면 저도 껴주세요 물약 잔뜩 챙김',
+    '4인 모이면 보스 순삭 가능할 듯',
+    '출발 시간 알려주시면 바로 합류할게요'
+  ],
+  raid: [
+    '레이드 보상 다이아 달달해서 매일 돔',
+    '보스 패턴 알고 가니까 훨씬 쉽더라',
+    '한방컷 아껴뒀다가 막판에 터뜨림'
+  ],
+  help: [
+    '모르면 상단 Gemini나 ChatGPT 버튼 눌러보셈 꿀팁 다 알려줌',
+    '저도 거기서 막혔었는데 장비실 무기 비교해서 바꾸니까 바로 뚫림',
+    '여관 회복하고 물약 챙긴 다음 다시 가보셈',
+    '무기 모두 판매랑 아이템 모두 판매로 골드부터 정리해봐요'
+  ],
+  question: [
+    '그거 질문 잘 올리셨네 나도 궁금했음',
+    '위에 댓글 말대로 하면 깔끔하게 해결됨',
+    '케바케긴 한데 런닝머신이랑 농사 먼저 키우는 게 효율 좋음',
+    '상단 AI 도우미한테 물어보면 바로 스탯 맞춰서 답 나옴'
+  ],
+  trade_system: [
+    '교환/경매 수수료 5%라 깔끔하고 사기 걱정도 덜함',
+    '비교 배지랑 시세 그래프까지 있어서 거래하기 편해짐'
+  ]
+};
+
+var YT_OPENERS = {
+  meme:    ['ㅋㅋㅋ', '아 진짜', '실화냐', '잠깐만', '님들아', '아니 근데', '오ㅋㅋ'],
+  short:   ['', '', '', '오..', '와'],
+  expert:  ['정리하자면', '직접 해본 기준', '팁 하나 풀자면', '객관적으로 보면', '체감상'],
+  hype:    ['헐 대박', '미쳤다 진짜', '소름 돋았음', '가슴이 웅장해진다', '와 이건 레전드'],
+  skeptic: ['근데 솔직히', '아 이건 좀', '글쎄요..', '음 냉정하게 말하면', '반대 의견인데'],
+  newbie:  ['어제 시작했는데', '저만 몰랐어요?', '뉴비 질문요!', '형님들'],
+  ajae:    ['허허', '크~', '나 때는 말이야', '오호', '참'],
+  warm:    ['오!', '와 축하해요', '진짜 좋아요', '수고하셨어요']
+};
+
+var YT_CLOSERS = {
+  meme:    ['ㅋㅋ', 'ㅋㅋㅋ', 'ㄹㅇ', 'ㄷㄷ', '이건 못 참지', ''],
+  short:   ['ㅇㅈ', '개꿀', '부럽', '레전드', ''],
+  expert:  ['참고하세요.', '확실히 차이 큽니다.', '이 루트가 제일 빠름.', ''],
+  hype:    ['!!', '오늘부터 여기 누움', '구독 눌렀습니다', '고정 부탁드려요!!', ''],
+  skeptic: ['운빨 너무 심함', '조심하긴 해야 함', '그래도 뭐..', ''],
+  newbie:  ['감사합니다!!', '혹시 또 꿀팁 있나요?', '부럽네요 ㅠㅠ', ''],
+  ajae:    ['추천 박고 갑니다.', '다들 득템하세요~', '화이팅입니다.', ''],
+  warm:    ['응원할게요!!', '좋은 하루 보내세요 ✨', '다음 글도 기대할게요!', '']
+};
+
+// 어드민 5X / 시크릿 / 일반 글 주제 자동 확장
+const _prevInferIntentP5 = inferAiBoardIntent;
+inferAiBoardIntent = function(post){
+  const text = `${post.title || ''} ${post.body || ''}`;
+  if(/어뷰즈|어드민|트레일|5X|5배/i.test(text)) return 'admin_abuse';
+  if(/시크릿/.test(text) && /스폰|훔치|디바인/.test(text)) return 'steal_weapon';
+  return _prevInferIntentP5(post);
+};
+
+// 기존 composeAiBoardReply를 유튜브 실제 유저 스타일 조합 엔진으로 업그레이드!
+composeAiBoardReply = function(post, ai, comment){
+  const context = comment ? { ...post, body: `${post.body||''}\n${comment.text||''}` } : post;
+  const intent = inferAiBoardIntent(context);
+  const kw = extractBoardTopicKeyword(context);
+  const authorName = (ai && ai.nickname) || pickYtNickname();
+  const persona = pickYtPersona(authorName);
+  const bodies = YT_TOPIC_BODIES[intent] || YT_TOPIC_BODIES.chat;
+
+  return pickUniqueYtLine(() => {
+    // 15% 확률로 초간단 한 줄 반응 (실제 유튜브 댓글 느낌!)
+    if(persona === 'short' && Math.random() < 0.55){
+      const quick = ['ㅇㅈㅋㅋ', '개꿀', '오 대박', '와 부럽', '이거 맞다', 'ㄹㅇㅋㅋ', '레전드네', '미쳤다 ㄷㄷ', '추천 박음', '나도 해봄', '헐 실화냐'];
+      return quick[rand(0, quick.length - 1)];
+    }
+    const op = (YT_OPENERS[persona] || [''])[rand(0, (YT_OPENERS[persona] || ['']).length - 1)];
+    const body = bodies[rand(0, bodies.length - 1)];
+    const cl = (YT_CLOSERS[persona] || [''])[rand(0, (YT_CLOSERS[persona] || ['']).length - 1)];
+    const mention = (comment && comment.author && Math.random() < 0.75) ? `@${comment.author} ` : (post.authorType === 'ai' && Math.random() < 0.35 ? `@${post.author} ` : '');
+    const kwEcho = (kw && kw !== '그 이야기' && !body.includes(kw) && Math.random() < 0.42) ? `${kw} 얘기 ` : '';
+    const raw = `${mention}${op ? op + ' ' : ''}${kwEcho}${body}${cl ? ' ' + cl : ''}`.replace(/\s+/g, ' ').trim();
+    return sanitizeAiText(raw);
+  });
+};
+
+// 게시글 자체도 훨씬 다양하고 유튜브 커뮤니티/댓글처럼 자연스럽게 생성!
+makeAiBoardEntry = function(ai, posts){
+  const nick = pickYtNickname(player ? player.nickname : '');
+  const persona = pickYtPersona(nick);
+  const topics = ['steal_weapon', 'admin_abuse', 'market_chart', 'colosseum_pk', 'christmas_eve', 'farming', 'final_boss', 'enhance_break', 'chat', 'help', 'party'];
+  const intent = topics[rand(0, topics.length - 1)];
+  const titleMap = {
+    steal_weapon: ['방금 방망이로 디바인 가로챈 썰', '런닝머신 몇 렙까지 올리셨어요?', '밤 6초 휴식 끝날 때 국룰 위치', '무기를 훔치다 시크릿 스폰 실화?'],
+    admin_abuse:  ['5X 어드민 트레일 켜졌다!! 다들 달려', '무지개 트레일 간지 실화냐ㅋㅋ', '어뷰즈 때 런닝머신 5배 개꿀팁'],
+    market_chart: ['오늘 시세 그래프 완전 떡상각', '수수료 5% 계산해본 후기', '무기 비교 필터 이거 진짜 편함'],
+    colosseum_pk: ['실시간 결투 방 1:1 하실 분?', '마나 15 아껴서 한방컷 넣는 법', '콜로세움 연승 끊겼다 아깝..'],
+    christmas_eve:['이브 선물 양말 오늘 뭐 나왔어요?', '별 20개 다 모았는데 뭐 바꿀까요', '크람푸스 보스 생각보다 빡세네'],
+    farming:      ['황금 밀 4칸 축복의 비 후기', '두더지 쫓아내다가 비료 5개 모음', '설원 딸기로 이브 별 복사하는 중'],
+    final_boss:   ['0.11% 아르카디아 진짜 있긴 함?', 'Lv.60 찍고 진엔딩 본 사람 손!', '새 계정으로 2회차 시작했습니다'],
+    enhance_break:['강화 터진 사람 모여라 ㅠㅠ', '파괴 방지권 없이 누른 후기', '드디어 희긔→레전더리 뚫었다'],
+    chat:         ['님들 지금 무기 등급 뭐임?', '오늘 숙제 끝내고 쉬는 중ㅋㅋ', 'AI 1시간 충전 어디로 하세요?'],
+    help:         ['뉴비 질문) 골드 제일 빨리 버는 법', '이 무기 경매장에 얼마에 올릴까요?'],
+    party:        ['파티 제대로 만들어서 보스 가실 분!', '협공 버그 고쳐졌으니까 파티 모으자']
+  };
+  const tList = titleMap[intent] || titleMap.chat;
+  const title = tList[rand(0, tList.length - 1)];
+  const body = pickUniqueYtLine(() => {
+    const lines = YT_TOPIC_BODIES[intent] || YT_TOPIC_BODIES.chat;
+    const extra = Math.random() < 0.5 ? ` ${(YT_CLOSERS[persona] || [''])[rand(0, (YT_CLOSERS[persona] || ['']).length - 1)]}` : '';
+    return sanitizeAiText((lines[rand(0, lines.length - 1)] + extra).trim());
+  });
+  const seedLikes = Math.random() < 0.15 ? rand(18, 128) : rand(0, 14);
+  const replies = [];
+  const replyCount = rand(1, 3);
+  let lastReply = null;
+  for(let i = 0; i < replyCount; i++){
+    const rNick = pickYtNickname(nick);
+    const rep = {
+      id: 'yt_r_' + Date.now() + '_' + i + '_' + rand(10, 99),
+      author: rNick,
+      authorType: 'ai',
+      text: composeAiBoardReply({ title, body, author: nick, authorType: 'ai' }, { nickname: rNick }, i > 0 && Math.random() < 0.5 ? lastReply : null),
+      time: Date.now() + (i + 1) * 900,
+      likes: Math.random() < 0.2 ? rand(12, 95) : rand(0, 11),
+      replyTo: (i > 0 && lastReply && Math.random() < 0.5) ? lastReply.id : null
+    };
+    replies.push(rep);
+    lastReply = rep;
+  }
+  return {
+    id: 'ai_' + Date.now() + '_' + rand(10, 999),
+    author: nick,
+    authorType: 'ai',
+    title,
+    body,
+    time: Date.now(),
+    likes: seedLikes,
+    replies,
+    action: intent,
+    persona
+  };
+};
+
+// 유저가 글 쓰거나 댓글 달면 서로 다른 페르소나 AI 2~4명이 빠르게 반응!
+scheduleAiBoardResponse = async function(post){
+  if(!post || post.authorType !== 'player') return;
+  const count = rand(2, 4);
+  const used = new Set([post.author]);
+  for(let i = 0; i < count; i++){
+    let nick = pickYtNickname(post.author);
+    let guard = 0;
+    while(used.has(nick) && guard < 10){ nick = pickYtNickname(post.author); guard++; }
+    used.add(nick);
+    const delay = 1100 + i * rand(1200, 2100);
+    const chosenNick = nick;
+    setTimeout(async () => {
+      const posts = await getAiBoard();
+      const fresh = posts.find(p => p.id === post.id);
+      if(!fresh) return;
+      const reply = {
+        id: 'yt_ai_' + Date.now() + '_' + rand(10, 999),
+        author: chosenNick,
+        authorType: 'ai',
+        text: composeAiBoardReply(fresh, { nickname: chosenNick }),
+        time: Date.now(),
+        likes: Math.random() < 0.25 ? rand(3, 35) : rand(0, 4),
+        directMessage: i === 0
+      };
+      await addAiBoardReply(post.id, reply);
+      if(aiBoardIsOpen) renderAiWorldBoard();
+    }, delay);
+  }
+};
+
+// AI 월드 틱마다 가끔 AI끼리 대댓글 티키타카도 발생시켜 진짜 유튜브 댓글창 느낌 강화!
+const _prevRunAiSimP5 = runAiWorldSimulationTick;
+runAiWorldSimulationTick = function(){
+  _prevRunAiSimP5();
+  if(Math.random() < 0.4){
+    getAiBoard().then(posts => {
+      if(!posts.length) return;
+      const target = posts[rand(0, Math.min(posts.length - 1, 8))];
+      if(!target) return;
+      const rNick = pickYtNickname(target.author);
+      const existing = normalizeAiBoardReplies(target.replies);
+      const parent = (existing.length && Math.random() < 0.55) ? existing[rand(0, existing.length - 1)] : null;
+      addAiBoardReply(target.id, {
+        id: 'yt_live_' + Date.now() + '_' + rand(10, 999),
+        author: rNick,
+        authorType: 'ai',
+        text: composeAiBoardReply(target, { nickname: rNick }, parent),
+        time: Date.now(),
+        likes: rand(0, 12),
+        replyTo: parent ? parent.id : null
+      }).then(() => { if(aiBoardIsOpen) renderAiWorldBoard(); });
+    });
+  }
+};
+
+
+
+
+/* =========================================================
+   [환상RPG] Phase 7:
+   - AI가 치면 들고 있던 무기 즉시 떨어뜨리기 (Drop on Hit!)
+   - 로블록스 계훔(Steal an Egg) 스타일 스크롤 바이옴 월드 (x: 0 ~ 2400)
+   - 각 바이옴마다 고유 보스 순찰·추격 + 필요 스피드(런닝머신/트레일) 미달 시 탈취 제한
+   - 항상 보이는 Gemini / ChatGPT 버튼 플로팅 도크 & 상단 바 보강
+   ========================================================= */
+
+var STEAL_WORLD_W = 2400;
+var STEAL_BIOMES = [
+  { id:'meadow',   name:'초원 지대',     emoji:'🌿', x0:0,    x1:560,  reqSpeed:3.0,  skyTop:'#38bdf8', skyBot:'#bae6fd', ground:'#15803d', dirt:'#573619', tiers:['일반','드문','희긔'],                     boss:{ name:'킹 슬라임',       emoji:'👑', color:'#22c55e', speed:1.65 } },
+  { id:'cave',     name:'어둠 동굴',     emoji:'🪨', x0:560,  x1:1040, reqSpeed:4.8,  skyTop:'#1e293b', skyBot:'#475569', ground:'#475569', dirt:'#1e293b', tiers:['드문','희긔','레전더리'],                 boss:{ name:'해골 군주',       emoji:'💀', color:'#cbd5e1', speed:2.55 } },
+  { id:'volcano',  name:'용암 화산',     emoji:'🌋', x0:1040, x1:1520, reqSpeed:6.5,  skyTop:'#450a0a', skyBot:'#b91c1c', ground:'#7c2d12', dirt:'#270909', tiers:['레전더리','신화','코스믹'],               boss:{ name:'화염 드래곤',     emoji:'🐉', color:'#f97316', speed:3.45 } },
+  { id:'frost',    name:'설원 왕국',     emoji:'❄️', x0:1520, x1:2000, reqSpeed:8.2,  skyTop:'#0c4a6e', skyBot:'#7dd3fc', ground:'#e0f2fe', dirt:'#38bdf8', tiers:['코스믹','시크릿','영원한'],               boss:{ name:'설원 크람푸스',   emoji:'😈', color:'#a855f7', speed:4.35 } },
+  { id:'celestial',name:'신성 천상계',   emoji:'🌌', x0:2000, x1:2400, reqSpeed:9.8,  skyTop:'#1e1b4b', skyBot:'#6d28d9', ground:'#facc15', dirt:'#4c1d95', tiers:['영원한','시크릿','갓','디바인'],          boss:{ name:'창조신 아르카디아',emoji:'🌌', color:'#fde047', speed:5.2  } }
+];
+
+function getBiomeAtX(x){
+  return STEAL_BIOMES.find(b => x >= b.x0 && x < b.x1) || STEAL_BIOMES[STEAL_BIOMES.length - 1];
+}
+
+// 트레일 5X 시 최고 속도 상한 확장 (천상계 9.8+ 도달 가능!)
+const _prevGetStealSpdP7 = getStealMoveSpeed;
+getStealMoveSpeed = function(){
+  ensureTreadmillData();
+  const base = 3.4 + (player.treadmillLevel || 0) * 0.65 + (player.stealSpeedBonus || 0);
+  const boosted = isAdminAbuse5xActive() ? base + 3.2 : base;
+  return Number(Math.min(13.5, boosted).toFixed(2));
+};
+
+// 플레이어가 들고 있던 무기를 떨어뜨리는 공통 함수 (AI 타격 or 보스 타격 시 호출!)
+function dropPlayerCarriedWeapon(reasonText, knockDirX = -1){
+  if(!steal2d.carryingSpawnId) return false;
+  const sid = steal2d.carryingSpawnId;
+  const sp = stealArenaState.spawns.find(s => s.id === sid);
+  steal2d.carryingSpawnId = null;
+  if(sp){
+    sp.carrier = null;
+    sp.carrierIsHuman = false;
+    const al = steal2d.altars.find(a => a.spawnId === sid);
+    const dropX = Math.max(150, Math.min(STEAL_WORLD_W - 45, steal2d.px + knockDirX * 26));
+    if(al){ al.x = dropX; al.y = STEAL_GROUND_Y; }
+    pushStealLog(`💥 ${reasonText} [${sp.tier}] ${sp.name}을(를) 떨어뜨렸습니다!`);
+    toast(`💥 피격! [${sp.tier}] ${sp.name}을(를) 떨어뜨렸습니다!`);
+  }
+  steal2d.sparks.push({ x: steal2d.px, y: steal2d.py - 46, text: '💥 무기 드랍!!', life: 45 });
+  updateStealAltarsGrid();
+  return true;
+}
+
+// 바이옴별 보스 & 무기 스폰 생성
+function makeBiomeWeaponSpawn(biome, forcedTier = null, adminBy = null){
+  const pool = (typeof WEAPONS !== 'undefined' && WEAPONS.length) ? WEAPONS.filter(w => w.id !== 'wood') : [{ id:'steel', name:'강철검', atk:18, price:130 }];
+  let tier = forcedTier;
+  if(!tier){
+    const r = Math.random() * 100;
+    if(biome.id === 'celestial' && r < 0.05) tier = '디바인';
+    else tier = biome.tiers[rand(0, biome.tiers.length - 1)];
+  }
+  const w = (tier === '디바인')
+    ? (pool.find(x => x.id === 'apocalypse_creator_sword' || x.id === 'fused_chaos_moune' || x.id === 'moune') || pool[pool.length - 1])
+    : (tier === '시크릿'
+      ? (pool.find(x => x.id === 'abyss_katana' || x.id === 'fused_dragon_abyss' || x.id === 'moonlight_blade') || pool[Math.max(0, pool.length - 2)])
+      : pool[rand(0, pool.length - 1)]);
+  return {
+    id: 'stw_' + biome.id + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    weaponId: w.id, name: w.name, tier, atk: w.atk, price: w.price || 600,
+    biomeId: biome.id, reqSpeed: biome.reqSpeed,
+    carrier: null, carrierIsHuman: false, carrierProgress: 0,
+    spawnedBy: adminBy || null, isAdminSpawn: !!adminBy, createdAt: Date.now()
+  };
+}
+
+function initBiomeBosses(){
+  steal2d.bosses = STEAL_BIOMES.map(b => ({
+    biomeId: b.id,
+    name: b.boss.name,
+    emoji: b.boss.emoji,
+    color: b.boss.color,
+    speed: b.boss.speed,
+    homeX: Math.round((b.x0 + b.x1) / 2) + 55,
+    x: Math.round((b.x0 + b.x1) / 2) + 55,
+    y: STEAL_GROUND_Y,
+    vx: 0, vy: 0,
+    minX: Math.max(150, b.x0 + 25),
+    maxX: Math.min(STEAL_WORLD_W - 25, b.x1 - 25),
+    patrolDir: 1,
+    stun: 0,
+    atkCd: 0,
+    chasing: false
+  }));
+}
+
+layoutStealAltars = function(){
+  steal2d.altars = stealArenaState.spawns.map((sp, i) => {
+    const biome = STEAL_BIOMES.find(b => b.id === sp.biomeId) || STEAL_BIOMES[i % STEAL_BIOMES.length];
+    const center = Math.round((biome.x0 + biome.x1) / 2) - 25;
+    const offset = (i >= STEAL_BIOMES.length) ? ((i % 2 === 0 ? -70 : 80)) : 0;
+    return {
+      spawnId: sp.id,
+      biomeId: biome.id,
+      x: Math.max(165, Math.min(STEAL_WORLD_W - 55, center + offset)),
+      y: STEAL_GROUND_Y
+    };
+  });
+};
+
+refreshStealSpawns = function(keepAdmin = false){
+  const kept = keepAdmin ? stealArenaState.spawns.filter(s => s.isAdminSpawn) : [];
+  const next = [...kept];
+  STEAL_BIOMES.forEach(b => {
+    if(!next.some(s => s.biomeId === b.id && s.isAdminSpawn)){
+      next.push(makeBiomeWeaponSpawn(b));
+    }
+  });
+  stealArenaState.spawns = next.slice(0, 8);
+  if(steal2d.carryingSpawnId && !stealArenaState.spawns.some(s => s.id === steal2d.carryingSpawnId)){
+    steal2d.carryingSpawnId = null;
+  }
+  steal2d.rivals.forEach(r => { r.carryingId = null; });
+  initBiomeBosses();
+  saveStealSpawns();
+  layoutStealAltars();
+  pushStealLog('☀️ 낮이 밝아 5개 바이옴 제단의 무기와 보스가 새로고침되었습니다!');
+  updateStealAltarsGrid();
+};
+
+// 관리자 스폰 시 해당 등급에 맞는 바이옴(시크릿/디바인=천상계 등)으로 자동 배치!
+const _prevAdminSpawnP7 = adminSpawnStealWeapon;
+adminSpawnStealWeapon = function(tier = '디바인'){
+  if(!isAdminUser){ toast('관리자 비밀번호로 접속해야 전 서버 스폰을 할 수 있습니다.'); return; }
+  const targetBiome = (tier === '디바인' || tier === '갓' || tier === '시크릿') ? STEAL_BIOMES[4]
+                    : (tier === '영원한' ? STEAL_BIOMES[3] : STEAL_BIOMES[2]);
+  const spawn = makeBiomeWeaponSpawn(targetBiome, tier, player ? player.nickname : '서버 총괄 운영자');
+  stealArenaState.spawns.unshift(spawn);
+  if(stealArenaState.spawns.length > 8) stealArenaState.spawns.pop();
+  saveStealSpawns();
+  layoutStealAltars();
+  syncStealSpawnToFirebase(spawn);
+  const emoji = tier === '시크릿' ? '🔮' : (tier === '디바인' ? '✨' : '👑');
+  pushStealLog(`${emoji} 운영자가 [${targetBiome.name}] 제단에 [${tier}] ${spawn.name}을(를) 강제 스폰했습니다!`);
+  if(typeof firebaseDb !== 'undefined' && firebaseDb){
+    try {
+      firebaseDb.ref('world_chat').push({
+        sender: '👑 무기를 훔치다 운영자 공지',
+        text: `🚨 ${emoji} [${targetBiome.name}]에 [${tier}] ${spawn.name} 스폰!! (필요 스피드 ${targetBiome.reqSpeed}+)`,
+        time: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})
+      });
+    } catch(e){}
+  }
+  toast(`${emoji} [${targetBiome.name}] [${tier}] ${spawn.name} 스폰!`);
+  if($('steal-arena-root')) renderStealWeaponArena();
+};
+
+// 줍기: 바이옴 필요 스피드 미달 시 차단 & 안내!
+tryStealPickupNearby = function(){
+  if(steal2d.phase === 'night'){ toast('🌙 밤에는 6초 동안 휴식 중입니다!'); return; }
+  if(steal2d.carryingSpawnId) return;
+  const mySpd = getStealMoveSpeed();
+  for(const al of steal2d.altars){
+    const sp = stealArenaState.spawns.find(s => s.id === al.spawnId);
+    if(!sp) continue;
+    if(Math.abs(steal2d.px - al.x) <= 44 && Math.abs(steal2d.py - al.y) <= 48){
+      const biome = STEAL_BIOMES.find(b => b.id === (sp.biomeId || al.biomeId)) || getBiomeAtX(al.x);
+      const req = sp.reqSpeed || biome.reqSpeed || 3.0;
+      if(mySpd < req){
+        steal2d.sparks.push({ x: al.x, y: al.y - 45, text: `속도 ${req}+ 필요!`, life: 45 });
+        toast(`⚠️ [${biome.name}] 스피드 부족! (현재 ${mySpd} / 필요 ${req}) — 런닝머신 업그레이드 또는 5X 트레일 필요!`);
+        pushStealLog(`⚠️ [${biome.name}] 무기 탈취 실패: 스피드 ${req}+ 필요 (현재 ${mySpd})`);
+        return;
+      }
+      if(sp.carrier && sp.carrier !== player.nickname){
+        const rival = steal2d.rivals.find(r => r.nickname === sp.carrier);
+        if(rival && rival.stun <= 0) continue;
+        if(rival) rival.carryingId = null;
+      }
+      sp.carrier = player.nickname;
+      sp.carrierIsHuman = true;
+      steal2d.carryingSpawnId = sp.id;
+      pushStealLog(`🏃 [${biome.name}]에서 [${sp.tier}] ${sp.name} 탈취! 보스 추격을 피해 왼쪽 🏠 기지로 뛰어가세요!`);
+      toast(`🗡️ [${sp.tier}] ${sp.name} 획득! 보스를 피해 기지로 도망치세요!`);
+      updateStealAltarsGrid();
+      return;
+    }
+  }
+};
+
+// 방망이: AI 라이벌 + 바이옴 보스까지 기절/넉백 가능!
+const _prevTriggerBatP7 = triggerStealBat;
+triggerStealBat = function(){
+  _prevTriggerBatP7();
+  if(!Array.isArray(steal2d.bosses)) return;
+  steal2d.bosses.forEach(b => {
+    const dx = b.x - steal2d.px;
+    const dy = Math.abs(b.y - steal2d.py);
+    if(Math.abs(dx) <= 78 && dy <= 58){
+      b.stun = 95;
+      b.x = Math.max(b.minX, Math.min(b.maxX, b.x + (dx >= 0 ? 1 : -1) * 42));
+      steal2d.sparks.push({ x: b.x, y: b.y - 48, text: '💫 보스 기절!', life: 40 });
+      toast(`🏏 ${b.name}을(를) 방망이로 쳐서 기절시켰습니다! 지금 도망치세요!`);
+    }
+  });
+};
+
+// 2D 월드 시뮬레이션 오버라이드 (스크롤 카메라 + 보스 추격 + AI 타격 시 무기 드랍!)
+stepSteal2d = function(dtSec){
+  steal2d.cycleTickAccum += dtSec;
+  if(steal2d.cycleTickAccum >= 1){
+    steal2d.cycleTickAccum -= 1;
+    steal2d.phaseLeft = Math.max(0, steal2d.phaseLeft - 1);
+    if(steal2d.phaseLeft <= 0){
+      if(steal2d.phase === 'day'){
+        steal2d.phase = 'night'; steal2d.phaseLeft = STEAL_NIGHT_SEC;
+        pushStealLog('🌙 밤이 되었습니다! 6초 동안 휴식 시간입니다...');
+      } else {
+        steal2d.phase = 'day'; steal2d.phaseLeft = STEAL_DAY_SEC;
+        refreshStealSpawns(true);
+        toast('☀️ 낮이 되었습니다! 모든 바이옴 무기가 새로고침되었습니다!');
+      }
+    }
+    updateStealHudInline();
+  }
+
+  if(steal2d.phase === 'night'){
+    const ov = $('steal-night-overlay');
+    if(ov){ ov.style.display = 'flex'; ov.innerHTML = `<div style="font-size:32px;">🌙💤</div><div style="font-size:18px;font-weight:900;margin:6px 0;">밤이 되었습니다! 휴식 시간</div><div style="font-size:14px;">${steal2d.phaseLeft}초 후 낮이 되면 모든 바이옴 무기가 새로고침됩니다!</div>`; }
+    return;
+  } else {
+    const ov = $('steal-night-overlay');
+    if(ov) ov.style.display = 'none';
+  }
+
+  if(!Array.isArray(steal2d.bosses) || !steal2d.bosses.length) initBiomeBosses();
+
+  const speed = getStealMoveSpeed();
+  if(steal2d.batTimer > 0) steal2d.batTimer--;
+  if(steal2d.batCooldown > 0) steal2d.batCooldown--;
+  if(steal2d.stunTimer > 0) steal2d.stunTimer--;
+  if(steal2d.treadmillAnim > 0) steal2d.treadmillAnim--;
+
+  if(steal2d.stunTimer <= 0){
+    if(steal2d.keys.left){ steal2d.vx = -speed; steal2d.facing = -1; }
+    else if(steal2d.keys.right){ steal2d.vx = speed; steal2d.facing = 1; }
+    else { steal2d.vx *= 0.72; if(Math.abs(steal2d.vx) < 0.1) steal2d.vx = 0; }
+  } else {
+    steal2d.vx *= 0.9;
+  }
+
+  const prevY = steal2d.py;
+  steal2d.px = Math.max(18, Math.min(STEAL_WORLD_W - 22, steal2d.px + steal2d.vx));
+  steal2d.vy += 0.56;
+  steal2d.py += steal2d.vy;
+  steal2d.onGround = false;
+
+  // 플랫폼 (초원 & 동굴 등에 분산 배치)
+  if(steal2d.vy >= 0){
+    for(const pf of STEAL_PLATFORMS){
+      if(steal2d.px >= pf.x - 10 && steal2d.px <= pf.x + pf.w + 10 && prevY <= pf.y + 4 && steal2d.py >= pf.y){
+        steal2d.py = pf.y; steal2d.vy = 0; steal2d.onGround = true;
+      }
+    }
+  }
+  if(steal2d.py >= STEAL_GROUND_Y){ steal2d.py = STEAL_GROUND_Y; steal2d.vy = 0; steal2d.onGround = true; }
+
+  // 카메라 스크롤 추적
+  steal2d.camX = Math.max(0, Math.min(STEAL_WORLD_W - STEAL_CANVAS_W, steal2d.px - STEAL_CANVAS_W * 0.38));
+
+  // 무기 줍기 & 기지 납품
+  if(!steal2d.carryingSpawnId) tryStealPickupNearby();
+  if(steal2d.carryingSpawnId && steal2d.px <= STEAL_BASE_ZONE.x + STEAL_BASE_ZONE.w){
+    completeSteal2dDelivery();
+  }
+
+  // AI 라이벌 (타격 시 무기 반드시 드랍!)
+  steal2d.rivals.forEach(r => {
+    if(r.batTimer > 0) r.batTimer--;
+    if(r.batCd > 0) r.batCd--;
+    if(r.stun > 0){
+      r.stun--;
+      r.x = Math.max(130, Math.min(STEAL_WORLD_W - 25, r.x + r.vx));
+      r.vx *= 0.88;
+      return;
+    }
+    if(steal2d.carryingSpawnId && Math.abs(r.x - steal2d.px) < 260){
+      const dir = steal2d.px > r.x + 6 ? 1 : -1;
+      r.facing = dir;
+      const rMult = isAdminAbuse5xActive() ? 1.85 : 1;
+      r.x = Math.max(125, Math.min(STEAL_WORLD_W - 25, r.x + dir * r.speed * rMult));
+      if(Math.abs(r.x - steal2d.px) < 38 && Math.abs(r.y - steal2d.py) < 42 && r.batCd <= 0){
+        r.batTimer = 14; r.batCd = 110;
+        steal2d.stunTimer = 30;
+        steal2d.vx = (steal2d.px < r.x ? -1 : 1) * 5.2;
+        steal2d.vy = -4.5;
+        dropPlayerCarriedWeapon(`${r.nickname}의 방망이 공격에 맞아`, steal2d.px < r.x ? 1 : -1);
+      }
+    } else {
+      const targetX = r.homeX || 520;
+      const dir = targetX > r.x + 12 ? 1 : (targetX < r.x - 12 ? -1 : 0);
+      if(dir === 0) r.homeX = rand(180, Math.min(STEAL_WORLD_W - 120, 1400));
+      r.facing = dir || r.facing;
+      const rMult = isAdminAbuse5xActive() ? 1.85 : 1;
+      r.x = Math.max(125, Math.min(STEAL_WORLD_W - 25, r.x + dir * r.speed * rMult));
+    }
+  });
+
+  // 바이옴 보스 순찰 & 추격 (닿으면 무기 반드시 드랍!)
+  const carriedSp = steal2d.carryingSpawnId ? stealArenaState.spawns.find(s => s.id === steal2d.carryingSpawnId) : null;
+  steal2d.bosses.forEach(b => {
+    if(b.atkCd > 0) b.atkCd--;
+    if(b.stun > 0){ b.stun--; b.chasing = false; return; }
+    const shouldChase = !!(carriedSp && (carriedSp.biomeId === b.biomeId || Math.abs(b.x - steal2d.px) < 280));
+    b.chasing = shouldChase && steal2d.px > STEAL_BASE_ZONE.x + STEAL_BASE_ZONE.w + 10;
+    if(b.chasing){
+      const dir = steal2d.px > b.x + 4 ? 1 : -1;
+      b.x = Math.max(STEAL_BASE_ZONE.x + STEAL_BASE_ZONE.w + 12, Math.min(STEAL_WORLD_W - 25, b.x + dir * b.speed));
+      if(Math.abs(b.x - steal2d.px) < 42 && Math.abs(b.y - steal2d.py) < 46 && b.atkCd <= 0){
+        b.atkCd = 115;
+        steal2d.stunTimer = 36;
+        steal2d.vx = -6.2; steal2d.vy = -5.0;
+        dropPlayerCarriedWeapon(`보스 [${b.name}]에게 맞아서`, 1);
+      }
+    } else {
+      b.x += b.patrolDir * 1.1;
+      if(b.x <= b.minX){ b.x = b.minX; b.patrolDir = 1; }
+      if(b.x >= b.maxX){ b.x = b.maxX; b.patrolDir = -1; }
+    }
+  });
+
+  steal2d.sparks.forEach(s => { s.y -= 0.7; s.life--; });
+  steal2d.sparks = steal2d.sparks.filter(s => s.life > 0);
+  updateBiomeMiniMap();
+};
+
+function updateBiomeMiniMap(){
+  const mm = $('steal-biome-minimap');
+  if(!mm) return;
+  const cur = getBiomeAtX(steal2d.px);
+  const spd = getStealMoveSpeed();
+  mm.innerHTML = STEAL_BIOMES.map(b => {
+    const unlocked = spd >= b.reqSpeed;
+    const isCur = b.id === cur.id;
+    return `<div class="biome-chip ${unlocked?'unlocked':'locked'} ${isCur?'current':''}">${b.emoji} ${b.name}<br>${unlocked?'✅':'🔒'} ${b.reqSpeed}+</div>`;
+  }).join('');
+}
+
+drawSteal2d = function(){
+  const canvas = $('steal-2d-canvas');
+  if(!canvas || typeof canvas.getContext !== 'function') return;
+  const ctx = canvas.getContext('2d');
+  if(!ctx) return;
+
+  const camX = steal2d.camX || 0;
+  ctx.save();
+  ctx.clearRect(0, 0, STEAL_CANVAS_W, STEAL_CANVAS_H);
+
+  // 바이옴별 스크롤 배경 & 바닥
+  STEAL_BIOMES.forEach(b => {
+    const sx = b.x0 - camX;
+    const sw = b.x1 - b.x0;
+    if(sx + sw < 0 || sx > STEAL_CANVAS_W) return;
+    const g = ctx.createLinearGradient(0, 0, 0, STEAL_CANVAS_H);
+    if(steal2d.phase === 'night'){ g.addColorStop(0, '#020617'); g.addColorStop(1, '#1e1b4b'); }
+    else { g.addColorStop(0, b.skyTop); g.addColorStop(1, b.skyBot); }
+    ctx.fillStyle = g;
+    ctx.fillRect(sx, 0, sw, STEAL_CANVAS_H);
+    ctx.fillStyle = b.ground;
+    ctx.fillRect(sx, STEAL_GROUND_Y, sw, 12);
+    ctx.fillStyle = b.dirt;
+    ctx.fillRect(sx, STEAL_GROUND_Y + 12, sw, STEAL_CANVAS_H - STEAL_GROUND_Y);
+    // 바이옴 표지판
+    ctx.fillStyle = 'rgba(0,0,0,0.5)';
+    ctx.fillRect(sx + 8, 12, 146, 34);
+    ctx.fillStyle = '#fde68a'; ctx.font = 'bold 11px sans-serif';
+    ctx.fillText(`${b.emoji} ${b.name}`, sx + 14, 27);
+    ctx.fillStyle = getStealMoveSpeed() >= b.reqSpeed ? '#4ade80' : '#fca5a5';
+    ctx.font = '10px sans-serif';
+    ctx.fillText(`필요 스피드: ${b.reqSpeed}+`, sx + 14, 41);
+  });
+
+  ctx.translate(-camX, 0);
+
+  // 왼쪽 안전 기지
+  ctx.fillStyle = 'rgba(34,197,94,0.28)';
+  ctx.fillRect(STEAL_BASE_ZONE.x, STEAL_GROUND_Y - 96, STEAL_BASE_ZONE.w, 96);
+  ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 2;
+  ctx.strokeRect(STEAL_BASE_ZONE.x, STEAL_GROUND_Y - 96, STEAL_BASE_ZONE.w, 96);
+  ctx.fillStyle = '#dcfce7'; ctx.font = 'bold 11px sans-serif';
+  ctx.fillText('🏠 내 기지 (납품)', STEAL_BASE_ZONE.x + 8, STEAL_GROUND_Y - 78);
+  ctx.fillStyle = '#334155'; ctx.fillRect(42, STEAL_GROUND_Y - 12, 46, 12);
+  ctx.strokeStyle = isAdminAbuse5xActive() ? '#facc15' : '#38bdf8';
+  ctx.strokeRect(42, STEAL_GROUND_Y - 12, 46, 12);
+
+  // 점프 플랫폼
+  STEAL_PLATFORMS.forEach(pf => {
+    ctx.fillStyle = '#78350f'; ctx.fillRect(pf.x, pf.y, pf.w, pf.h);
+    ctx.fillStyle = '#22c55e'; ctx.fillRect(pf.x, pf.y, pf.w, 4);
+  });
+
+  // 제단 무기
+  steal2d.altars.forEach(al => {
+    const sp = stealArenaState.spawns.find(s => s.id === al.spawnId);
+    if(!sp || sp.carrier) return;
+    const tColor = (ITEM_TIERS[sp.tier] && ITEM_TIERS[sp.tier].color) || '#e2e8f0';
+    ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(al.x - 16, al.y - 6, 32, 6);
+    ctx.fillStyle = tColor;
+    ctx.beginPath(); ctx.arc(al.x, al.y - 21, 13, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = '14px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('🗡️', al.x, al.y - 16);
+    ctx.font = 'bold 10px sans-serif'; ctx.fillStyle = tColor;
+    ctx.fillText(`[${sp.tier}]`, al.x, al.y - 38);
+    ctx.textAlign = 'left';
+  });
+
+  // 바이옴 보스
+  (steal2d.bosses || []).forEach(b => {
+    ctx.fillStyle = b.stun > 0 ? '#64748b' : b.color;
+    ctx.fillRect(b.x - 18, b.y - 48, 36, 48);
+    ctx.font = '24px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(b.stun > 0 ? '💫' : b.emoji, b.x, b.y - 52);
+    ctx.font = 'bold 10px sans-serif';
+    ctx.fillStyle = b.chasing ? '#ff5555' : '#fef08a';
+    ctx.fillText(b.chasing ? `🚨 ${b.name} 추격!` : b.name, b.x, b.y - 76);
+    ctx.textAlign = 'left';
+  });
+
+  // AI 라이벌
+  const rainbow = ['#ef4444','#f59e0b','#facc15','#22c55e','#06b6d4','#8b5cf6','#ec4899'];
+  steal2d.rivals.forEach((r, ri) => {
+    if(isAdminAbuse5xActive()){
+      ctx.globalAlpha = 0.55; ctx.fillStyle = rainbow[(ri + 2) % rainbow.length];
+      ctx.beginPath(); ctx.arc(r.x - r.facing * 12, r.y - 16, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    ctx.fillStyle = r.stun > 0 ? '#94a3b8' : '#ef4444';
+    ctx.fillRect(r.x - 11, r.y - 30, 22, 30);
+    ctx.fillStyle = '#fecaca'; ctx.beginPath(); ctx.arc(r.x, r.y - 36, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(r.stun > 0 ? '😵 기절' : r.nickname, r.x, r.y - 49);
+    ctx.textAlign = 'left';
+  });
+
+  // 5X 트레일 잔상 (플레이어)
+  if(isAdminAbuse5xActive()){
+    steal2d.trailPoints = steal2d.trailPoints || [];
+    steal2d.trailPoints.push({ x: steal2d.px, y: steal2d.py - 18, life: 18 });
+    steal2d.trailPoints.forEach(pt => pt.life--);
+    steal2d.trailPoints = steal2d.trailPoints.filter(pt => pt.life > 0).slice(-16);
+    steal2d.trailPoints.forEach((pt, idx) => {
+      ctx.globalAlpha = Math.max(0.1, pt.life / 20);
+      ctx.fillStyle = rainbow[idx % rainbow.length];
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, 4 + pt.life / 6, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  // 플레이어
+  ctx.fillStyle = steal2d.stunTimer > 0 ? '#a1a1aa' : '#2563eb';
+  ctx.fillRect(steal2d.px - 12, steal2d.py - 32, 24, 32);
+  ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.arc(steal2d.px, steal2d.py - 38, 10, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(`👑 ${player ? player.nickname : '나'}`, steal2d.px, steal2d.py - 52);
+  if(steal2d.carryingSpawnId){ ctx.font = '15px sans-serif'; ctx.fillText('🗡️', steal2d.px, steal2d.py - 66); }
+  if(isAdminAbuse5xActive()){ ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9.5px sans-serif'; ctx.fillText('5X 런닝머신', steal2d.px, steal2d.py - 80); }
+  ctx.textAlign = 'left';
+
+  if(steal2d.batTimer > 0){
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 5;
+    ctx.beginPath();
+    if(steal2d.facing >= 0) ctx.arc(steal2d.px + 10, steal2d.py - 20, 38, -1.1, 0.7);
+    else ctx.arc(steal2d.px - 10, steal2d.py - 20, 38, Math.PI - 0.7, Math.PI + 1.1);
+    ctx.stroke();
+    ctx.font = '16px sans-serif';
+    ctx.fillText('🏏', steal2d.px + steal2d.facing * 32 - 8, steal2d.py - 14);
+  }
+
+  steal2d.sparks.forEach(s => {
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(s.text, s.x, s.y);
+    ctx.textAlign = 'left';
+  });
+
+  ctx.restore();
+};
+
+// renderStealWeaponArena 확장: 바이옴 미니맵 표시 + 초기 보스 생성
+const _prevRenderStealP7 = renderStealWeaponArena;
+renderStealWeaponArena = function(){
+  if(!Array.isArray(steal2d.bosses) || !steal2d.bosses.length) initBiomeBosses();
+  // 기존 스폰에 바이옴 매핑이 없으면 새로 생성
+  if(!stealArenaState.spawns.length || !stealArenaState.spawns.some(s => s.biomeId)){
+    refreshStealSpawns(true);
+  }
+  _prevRenderStealP7();
+  const canvasWrap = $('steal-arena-root')?.querySelector('.steal-2d-wrap');
+  if(canvasWrap && !$('steal-biome-minimap')){
+    canvasWrap.insertAdjacentHTML('beforebegin', `<div id="steal-biome-minimap" class="biome-minimap"></div>`);
+    updateBiomeMiniMap();
+  }
+};
+
+
 </script>
 <script>
 // 페이지 로딩 시 최근 플레이했던 닉네임 자동 입력
@@ -14096,5 +16518,10 @@ setTimeout(function() {
   } catch(e) {}
 }, 50);
 </script>
+
+<div id="floating-ai-dock" class="floating-ai-dock">
+  <button type="button" class="assistant-btn-gemini" onclick="openAiAssistantModal('gemini')" title="제미나이에게 게임 꿀팁 질문하기">✨ Gemini</button>
+  <button type="button" class="assistant-btn-chatgpt" onclick="openAiAssistantModal('chatgpt')" title="챗GPT에게 게임 꿀팁 질문하기">💬 ChatGPT</button>
+</div>
 </body>
 </html>
