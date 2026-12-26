@@ -2929,6 +2929,10 @@ const ARMORS = {
   aegis_shield: { id:'aegis_shield', type:'shield', name:'이지스의 성스러운 방패', def:28, guardChance:0.40, price:4800, reqLevel:32, desc:'모든 공격을 튕겨내는 신화의 방패 (가드확률 40%)' },
 };
 
+function getArmorShopPrice(armor){
+  return Math.max(25, Math.round((armor && armor.price || 100) * 0.65));
+}
+
 // --- 2. 신규 룬 데이터 정의 ---
 const RUNES = {
   atk_1: { id:'atk_1', type:'attack',  name:'하급 공격의 룬', atk:12,  grade:'일반', desc:'공격력 +12 증가' },
@@ -3464,7 +3468,7 @@ function openArmorShop(slotKey){
       <div class="shop-item">
         <div class="info">
           <b>${a.name}</b> <span class="tag">방어 +${a.def}</span> ${a.hp?`<span class="tag">HP +${a.hp}</span>`:''} ${locked?`<span class="tag">Lv.${a.reqLevel} 필요</span>`:''}
-          <div class="desc">${a.desc} · ${a.price} 골드</div>
+          <div class="desc">${a.desc} · ${getArmorShopPrice(a).toLocaleString()} 골드</div>
         </div>
         <div>
           ${isEquipped ? '<button disabled>장착중</button>' : `
@@ -3485,8 +3489,9 @@ function openArmorShop(slotKey){
 function buyAndEquipArmor(armorId, slotKey){
   const armor = ARMORS[armorId];
   if(!armor) return;
-  if(player.gold < armor.price){ toast('골드가 부족합니다.'); return; }
-  player.gold -= armor.price;
+  const price = getArmorShopPrice(armor);
+  if(player.gold < price){ toast('골드가 부족합니다.'); return; }
+  player.gold -= price;
   player.armors[slotKey] = armorId;
   player.armorEnhances[slotKey] = 0; // 새 방어구 장착 시 강화 0
   player.armorDurs[slotKey] = 100;
@@ -8647,7 +8652,7 @@ function sellBagEquipment(uid){
   if(idx === -1) return;
   const item = player.equipmentBag[idx];
   const t = ITEM_TIERS[item.tier || '일반'] || ITEM_TIERS['일반'];
-  const sellGold = Math.round(((item.price || 100) * t.mult * 0.4) + 50);
+  const sellGold = Math.max(10, Math.round(((item.price || 100) * t.mult * 0.2) + 20));
 
   player.equipmentBag.splice(idx, 1);
   player.gold += sellGold;
@@ -8970,11 +8975,12 @@ function handleMonsterDefeatDrops(e){
     toast(`소모품 [${droppedPot}] 획득!`);
   }
 
-  // 3. 장비 10단계 등급 드랍 (일반 몬스터 22%, 엘리트/보스 65% 확률!)
-  const equipChance = isBossOrElite ? 0.65 : 0.22;
+  // 3. 장비 드랍 (일반 몬스터 12%, 엘리트/보스 35% 확률)
+  const equipChance = isBossOrElite ? 0.35 : 0.12;
   if(Math.random() < equipChance){
     const dropTier = rollRandomTier(isBossOrElite);
-    const isWeaponDrop = Math.random() < 0.5;
+    // 방어구는 장비 드랍 중 35%만 선택한다.
+    const isWeaponDrop = Math.random() < 0.65;
 
     if(isWeaponDrop && typeof WEAPONS !== 'undefined' && WEAPONS.length > 0){
       // 레벨에 맞는 무기 후보군
@@ -9137,8 +9143,13 @@ function renderMailbox(){
   fetchPlayerMails(player.nickname, (mails)=>{
     let html = `
       <h3 style="margin-top:0;color:var(--gold-bright);">📬 모험가 우편함 (받은 편지: ${mails.length}통)</h3>
-      <p class="flavor">상대방이 오프라인일 때 결투 신청을 하면 이곳으로 도전장이 옵니다. [결투 수락]을 누르면 즉시 1:1 진검승부가 시작되고, [거절]을 누르면 싸우지 않습니다.</p>
+      <p class="flavor">결투 요청과 경매 정산을 확인하세요. 온라인 FPS 초대는 상대가 접속 중일 때만 도착하며, 수락하면 실제 플레이어와 FPS 대전이 시작됩니다.</p>
     `;
+
+    const liveFpsInvites = window.getLiveFPSInvites ? window.getLiveFPSInvites() : [];
+    liveFpsInvites.forEach(invite => {
+      html += `<div class="mailbox-card duel-challenge"><b style="color:#38bdf8">🎯 실시간 FPS 대전 초대</b><p>${String(invite.senderNick).replace(/[<>&"']/g,'')}님이 실제 플레이어 대전을 신청했습니다.</p><button class="primary" onclick="acceptLiveFPSInvite('${invite.id}')">수락하고 FPS 대전</button> <button onclick="declineLiveFPSInvite('${invite.id}')">거절</button></div>`;
+    });
 
     if(mails.length === 0){
       html += `
@@ -9916,6 +9927,9 @@ function processMockPayment(itemId, priceWon, diaAmount, isPackage){
           atk: 380,
           price: 30000
         });
+      } else if(itemId === 'monthly_vip'){
+        player.isVip = true;
+        player.vipUntil = Math.max(Date.now(), Number(player.vipUntil) || 0) + 30 * 24 * 60 * 60 * 1000;
       }
     }
 
@@ -10404,7 +10418,7 @@ function renderEquipment(){
       <div class="shop-item" style="border-left:3px solid ${(ITEM_TIERS[bg.tier||'일반']||ITEM_TIERS['일반']).color};">
         <div class="info">
           <b>${bg.name}</b> ${getTierBadgeHtml(bg.tier||'일반')}
-          <div class="desc">${bg.type === 'weapon' ? `공격력 +${bg.atk}` : `방어력 +${bg.def||0} ${bg.hp?`HP +${bg.hp}`:''}`} · 백디몬 매입가: 약 ${Math.round((bg.price||100)*0.4)}G</div>
+          <div class="desc">${bg.type === 'weapon' ? `공격력 +${bg.atk}` : `방어력 +${bg.def||0} ${bg.hp?`HP +${bg.hp}`:''}`} · 백디몬 매입가: 약 ${Math.max(10, Math.round((bg.price||100) * (ITEM_TIERS[bg.tier||'일반']||ITEM_TIERS['일반']).mult * 0.2 + 20)).toLocaleString()}G</div>
         </div>
         <div style="display:flex;gap:4px;">
           <button class="primary" onclick="equipItemFromBag('${bg.uid}')">장착하기</button>
@@ -14259,6 +14273,10 @@ function saveTrueEndingRecord(){
 }
 
 function triggerTrueEnding(){
+  // The final boss can be reported as defeated more than once by delayed battle callbacks.
+  // Close the battle first and make the reward path idempotent for this character.
+  if(!player || player.trueEndingCleared) return;
+  battle = null;
   ensureEquipmentTierData();
   player.trueEndingCleared = true;
   player.diamond = (player.diamond || 0) + 1000;
@@ -14327,6 +14345,7 @@ function renderTrueEndingModal(){
 function closeTrueEndingModal(){
   const c = $('true-ending-container');
   if(c) c.innerHTML = '';
+  battle = null;
   renderTown();
 }
 
@@ -15095,7 +15114,7 @@ function sellAllBagEquipment(typeFilter = 'weapon', includeHighTier = false){
     const isHigh = highTiers.has(it.tier || '일반');
     if(matchesType && (includeHighTier || !isHigh)){
       const tMult = (ITEM_TIERS[it.tier || '일반'] || ITEM_TIERS['일반']).mult;
-      earned += Math.round(((it.price || 100) * tMult * 0.4) + 50);
+      earned += Math.max(10, Math.round(((it.price || 100) * tMult * 0.2) + 20));
       sold++;
     } else {
       kept.push(it);
@@ -15152,6 +15171,8 @@ renderEquipment = function(){
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <button onclick="sellAllBagEquipment('weapon', false)" ${weapCount?'':'disabled'} style="font-size:11.5px;">🗡️ 무기 판매 (일반~희긔)</button>
         <button class="danger" onclick="sellAllBagEquipment('weapon', true)" ${weapCount?'':'disabled'} style="font-size:11.5px;">🗡️ 무기 모두 판매 (전체)</button>
+        <button onclick="sellAllBagEquipment('armor', false)" ${armCount?'':'disabled'} style="font-size:11.5px;">🛡️ 방어구 판매 (일반~희귀)</button>
+        <button class="danger" onclick="sellAllBagEquipment('armor', true)" ${armCount?'':'disabled'} style="font-size:11.5px;">🛡️ 방어구 모두 판매</button>
         <button class="primary" onclick="sellAllBagEquipment('all', true)" ${bag.length?'':'disabled'} style="font-size:11.5px;">💰 장비 전부 판매</button>
       </div>
     </div>
@@ -16523,5 +16544,102 @@ setTimeout(function() {
   <button type="button" class="assistant-btn-gemini" onclick="openAiAssistantModal('gemini')" title="제미나이에게 게임 꿀팁 질문하기">✨ Gemini</button>
   <button type="button" class="assistant-btn-chatgpt" onclick="openAiAssistantModal('chatgpt')" title="챗GPT에게 게임 꿀팁 질문하기">💬 ChatGPT</button>
 </div>
+<script>
+// 플레이 규칙 보정: VIP 초고속, E 키 홀드 줍기, 바이옴 보스 고정
+(function(){
+  const previousSetAiSpeed = window.setAiSpeed;
+  window.setAiSpeed = function(speed){
+    if(speed === 'turbo'){
+      const vipUntil = Number(window.player && player.vipUntil) || 0;
+      const vipActive = !!(window.player && (vipUntil > Date.now() || ((player.isVip === true || player.vip === true) && !vipUntil)));
+      if(!vipActive){ toast('AI 초고속은 VIP 전용입니다.'); return; }
+    }
+    return previousSetAiSpeed(speed);
+  };
+
+  const pickup = window.tryStealPickupNearby;
+  window.stealPickupHoldAt = 0;
+  window.stealPickupHoldTimer = 0;
+  function beginPickupHold(){
+    window.stealPickupHoldAt = Date.now();
+    clearTimeout(window.stealPickupHoldTimer);
+    window.stealPickupHoldTimer = setTimeout(function(){
+      if(window.stealPickupHoldAt && Date.now() - window.stealPickupHoldAt >= 700) pickup();
+    }, 710);
+  }
+  function endPickupHold(){
+    window.stealPickupHoldAt = 0;
+    clearTimeout(window.stealPickupHoldTimer);
+  }
+  window.tryStealPickupNearby = function(){
+    if(!window.stealPickupHoldAt || Date.now() - window.stealPickupHoldAt < 700) return;
+    return pickup();
+  };
+  document.addEventListener('keydown', function(e){
+    if((e.key || '').toLowerCase() === 'e' && !e.repeat) beginPickupHold();
+  });
+  document.addEventListener('keyup', function(e){
+    if((e.key || '').toLowerCase() === 'e') endPickupHold();
+  });
+  document.addEventListener('pointerdown', function(e){
+    if(e.target.closest && e.target.closest('#steal-arena-root button[onclick="tryStealPickupNearby()"]')) beginPickupHold();
+  });
+  ['pointerup','pointercancel'].forEach(function(type){
+    document.addEventListener(type, endPickupHold);
+  });
+  const oldRender = window.renderStealWeaponArena;
+  window.renderStealWeaponArena = function(){
+    const result = oldRender.apply(this, arguments);
+    const button = document.querySelector('#steal-arena-root button[onclick="tryStealPickupNearby()"]');
+    if(button) button.textContent = 'E 꾹 누르기 · 줍기';
+    return result;
+  };
+
+  const oldStep = window.stepSteal2d;
+  if(oldStep){
+    let source = oldStep.toString()
+      .replace('carriedSp.biomeId === b.biomeId || Math.abs(b.x - steal2d.px) < 280', 'carriedSp.biomeId === b.biomeId')
+      .replace('Math.max(STEAL_BASE_ZONE.x + STEAL_BASE_ZONE.w + 12, Math.min(STEAL_WORLD_W - 25, b.x + dir * b.speed))', 'Math.max(b.minX, Math.min(b.maxX, b.x + dir * b.speed))');
+    const biomeStep = (new Function('return (' + source + ')'))();
+    window.stepSteal2d = function(){
+      if(Array.isArray(window.steal2d && steal2d.bosses)) steal2d.bosses.forEach(function(b){
+        const biome = STEAL_BIOMES.find(function(item){ return item.id === b.biomeId; });
+        if(!biome) return;
+        b.speed = biome.boss.speed;
+        const carried = steal2d.carryingSpawnId && stealArenaState.spawns.find(function(sp){ return sp.id === steal2d.carryingSpawnId; });
+        if(carried && carried.biomeId === b.biomeId){
+          b.minX = biome.x0 + 20; b.maxX = biome.x1 - 20;
+        } else {
+          b.x = b.homeX; b.minX = b.homeX; b.maxX = b.homeX;
+        }
+      });
+      return biomeStep.apply(this, arguments);
+    };
+  }
+})();
+</script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="fps-mode.js?v=fps-loadout-weapons-1"></script>
+<script>
+(function(){
+  const originalOpenPayment=window.openMockPaymentModal;
+  const originalRenderChargeStore=window.renderDiamondChargeStore;
+  window.openMockPaymentModal=function(itemId,itemName,priceWon,priceStr,diaAmount,isPackage){
+    if(!isAdminUser)return originalOpenPayment.apply(this,arguments);
+    const container=$('mock-payment-container');
+    if(!container)return;
+    container.innerHTML=`<div class="mock-payment-overlay"><div class="mock-payment-modal"><h3 style="color:#facc15;margin-top:0;">👑 관리자 무료 지급</h3><p><b>${itemName}</b></p><p>💎 ${Number(diaAmount||0).toLocaleString()} 다이아 및 패키지 보너스를 무료로 지급합니다.</p><div style="display:flex;gap:8px;"><button class="primary" onclick="processMockPayment('${itemId}',0,${Number(diaAmount)||0},${!!isPackage})" style="flex:1;background:#15803d;border-color:#4ade80;">무료 획득</button><button onclick="closeMockPaymentModal()" style="flex:1;">취소</button></div></div></div>`;
+  };
+  window.renderDiamondChargeStore=function(){
+    const result=originalRenderChargeStore.apply(this,arguments);
+    if(isAdminUser){
+      document.querySelectorAll('#content-area button[onclick*="openMockPaymentModal"]').forEach(function(button){button.textContent='👑 무료 획득';button.style.background='linear-gradient(135deg,#15803d,#166534)';button.style.borderColor='#4ade80';});
+      const heading=document.querySelector('#content-area h3');
+      if(heading)heading.insertAdjacentHTML('afterend','<div style="margin:8px 0;padding:10px 12px;border:1px solid #4ade80;border-radius:8px;background:rgba(21,128,61,.18);color:#bbf7d0;">관리자 계정: 모든 다이아 충전과 패키지를 무료로 획득할 수 있습니다.</div>');
+    }
+    return result;
+  };
+})();
+</script>
 </body>
 </html>
