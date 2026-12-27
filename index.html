@@ -6791,6 +6791,13 @@ function renderTown(){
       </div>
     `;
   }
+  html += `
+    <section class="town-hub-card-grid" style="margin-top:18px;">
+      <article class="town-hub-item"><div><div class="town-hub-header" style="color:#bae6fd">FPS · 환상 전장</div><div class="town-hub-desc">돌격·점사·저격·근접 무기를 골라 전투해. 장비실에서 무기마다 스킨을 따로 입힐 수 있어.</div></div><button class="primary wide" onclick="openFantasyFPS()">FPS 들어가기</button></article>
+      <article class="town-hub-item"><div><div class="town-hub-header" style="color:#f0abfc">FNF · 리듬 대결</div><div class="town-hub-desc">곡을 고르고 내려오는 노트를 판정선에 맞춰 눌러. 혼자 연습하거나 골드 대결을 할 수 있어.</div></div><button class="primary wide" onclick="renderFNFMenu()">FNF 들어가기</button></article>
+      <article class="town-hub-item"><div><div class="town-hub-header" style="color:#facc15">운영자 게시판 · 명령 블록</div><div class="town-hub-desc">운영자 인증 후 전 서버 공지와 관리자 명령을 사용할 수 있어.</div></div><button class="wide" onclick="openFPSAdminBoard()">운영자 게시판 열기</button></article>
+    </section>
+  `;
   area.innerHTML = html;
 }
 
@@ -9356,6 +9363,7 @@ function renderTown(selectedCat){
 
   // Always show the farm shortcut above the category tabs so players can reach it
   // from the default battle view as well as the town menu.
+  html += `<div class="town-hub-item" style="margin:10px 0;border-color:#38bdf8;background:linear-gradient(135deg,rgba(8,47,73,.82),rgba(30,27,75,.8));"><div><div class="town-hub-header" style="color:#bae6fd">어몽어스 마피아 게임</div><div class="town-hub-desc">출시 예정이야. 아직 입장할 수 없어.</div></div><button class="wide" disabled aria-disabled="true" title="출시 예정">어몽어스 마피아 게임 · 출시 예정</button></div>`;
   html += `
     <div class="town-event-duo">
       <div class="town-event-card eve">
@@ -9700,6 +9708,7 @@ function renderTown(selectedCat){
     `;
   }
 
+  html += `<section class="town-hub-card-grid" style="margin-top:18px;"><article class="town-hub-item"><div><div class="town-hub-header" style="color:#bae6fd">FPS · 환상 전장</div><div class="town-hub-desc">무기와 맵을 골라 전투하고, 장비실에서 무기별 스킨을 꾸며.</div></div><button class="primary wide" onclick="openFantasyFPS()">FPS 들어가기</button></article><article class="town-hub-item"><div><div class="town-hub-header" style="color:#f0abfc">FNF · 리듬 대결</div><div class="town-hub-desc">곡을 고르고 내려오는 노트를 박자에 맞춰 눌러.</div></div><button class="primary wide" onclick="renderFNFMenu()">FNF 들어가기</button></article><article class="town-hub-item"><div><div class="town-hub-header" style="color:#facc15">운영자 게시판 · 명령 블록</div><div class="town-hub-desc">운영자 인증 후 전 서버 공지와 명령을 사용할 수 있어.</div></div><button class="wide" onclick="openFPSAdminBoard()">운영자 게시판 열기</button></article></section>`;
   area.innerHTML = html;
 }
 
@@ -16619,7 +16628,8 @@ setTimeout(function() {
 })();
 </script>
 <script src="/socket.io/socket.io.js"></script>
-<script src="fps-mode.js?v=fps-loadout-weapons-1"></script>
+<script src="fps-mode.js?v=all-weapons-fnf-admin-2"></script>
+<script src="game-extras.js?v=fnf-admin-1"></script>
 <script>
 (function(){
   const originalOpenPayment=window.openMockPaymentModal;
