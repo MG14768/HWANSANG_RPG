@@ -2333,7 +2333,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 </head>
-<body class="theme-christmas">
+<body class="theme-newyear">
   <!-- 크리스마스 배경 장식 (기본 배경 전환 시 자동으로 숨겨집니다) -->
   <div class="christmas-decor decor-tree" title="크리스마스 트리">🎄</div>
   <div class="christmas-decor decor-snow-tl">❄️</div>
@@ -2349,7 +2349,7 @@
     <button id="top-gemini-btn" class="assistant-btn-gemini" onclick="openAiAssistantModal('gemini')" style="margin-right:6px;">✨ Gemini 꿀팁</button>
     <button id="top-chatgpt-btn" class="assistant-btn-chatgpt" onclick="openAiAssistantModal('chatgpt')" style="margin-right:6px;">💬 ChatGPT 꿀팁</button>
     <button class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="기본 배경 / 크리스마스 배경 전환">
-      <span id="theme-icon">🎄</span> <span id="theme-text">크리스마스 테마 (클릭 시 기본배경)</span>
+      <span id="theme-icon">🎆</span> <span id="theme-text">2027 새해 테마 (클릭 시 기본배경)</span>
     </button>
   </div>
     <!-- 크리스마스 2개월 한정 이벤트 실시간 카운트다운 배너 -->
@@ -2592,7 +2592,7 @@ function toggleTheme() {
 
 // 초기 로드시 크리스마스 테마 적용 (기본 활성화)
 (function initTheme() {
-  const savedTheme = localStorage.getItem('fantasy_rpg_theme') || 'christmas';
+  const savedTheme = localStorage.getItem('fantasy_rpg_theme') === 'default' ? 'default' : 'newyear';
   setTheme(savedTheme);
 })();
 
@@ -4637,7 +4637,7 @@ function proceedToMonsterBattle(areaId){
   let monsterId = area ? area.monsters[rand(0,area.monsters.length-1)] : 'slime';
 
   // [크리스마스 2개월 한정 몬스터 스폰 로직]
-  if (isChristmasEventActive()) {
+  if (false && isChristmasEventActive()) {
     if (areaId === 'christmas_snow_village') {
       const xmasPool = ['snow_goblin', 'evil_snowman', 'rudolph_thief', 'gift_mimic'];
       monsterId = xmasPool[rand(0, xmasPool.length - 1)];
@@ -6993,7 +6993,7 @@ function renderAreaSelect(){
   let html = `<h3 style="margin-top:0;color:var(--gold-bright);">사냥터 선택</h3>`;
 
   // [크리스마스 2개월 한정 사냥터]
-  if (isChristmasEventActive()) {
+  if (false && isChristmasEventActive()) {
     const sec = getChristmasRemainingSeconds();
     html += `
       <div style="background:linear-gradient(90deg, #133a25, #3b141d); border:1px solid #22c55e; border-radius:6px; padding:12px; margin-bottom:14px; box-shadow:0 0 14px rgba(34,197,94,0.35);">
@@ -7441,6 +7441,7 @@ function battleAttack(){
     }
 
     if(player.guild) baseDmg = Math.round(baseDmg * 1.10);
+    if(player.activeBuffs && player.activeBuffs.choco_churros > 0) baseDmg = Math.round(baseDmg * 1.20);
     if(player.activeBuffs && player.activeBuffs.transparent_dragon > 0){
       baseDmg = Math.round(baseDmg * 1.20);
     }
@@ -7478,6 +7479,7 @@ function battleAttack(){
     if(e.hp <= 0) break;
   }
 
+  if(player.activeBuffs && player.activeBuffs.choco_churros > 0){player.activeBuffs.choco_churros--; if(player.activeBuffs.choco_churros<=0)delete player.activeBuffs.choco_churros; saveGame();}
   partyAssistAttack();
   tickDurability();
   postPlayerAction();
@@ -9366,12 +9368,12 @@ function renderTown(selectedCat){
   html += `<div class="town-hub-item" style="margin:10px 0;border-color:#38bdf8;background:linear-gradient(135deg,rgba(8,47,73,.82),rgba(30,27,75,.8));"><div><div class="town-hub-header" style="color:#bae6fd">어몽어스 마피아 게임</div><div class="town-hub-desc">출시 예정이야. 아직 입장할 수 없어.</div></div><button class="wide" disabled aria-disabled="true" title="출시 예정">어몽어스 마피아 게임 · 출시 예정</button></div>`;
   html += `
     <div class="town-event-duo">
-      <div class="town-event-card eve">
+      <div class="town-event-card newyear">
         <div>
-          <div class="town-hub-header" style="color:#fef08a;">🎄 크리스마스 이브 이벤트 ${isChristmasEveDay()?'<span class="tag" style="background:#dc2626;color:#fff;">본일 2배!</span>':'<span class="tag" style="background:#15803d;color:#fff;">오픈</span>'}</div>
-          <div class="town-hub-desc" style="margin-bottom:0;">선물 양말 무료 뽑기 · 루돌프 선물 찾기 · 크람푸스 보스 · 별빛 교환소</div>
+          <div class="town-hub-header" style="color:#fef08a;">🎆 2027 새해 카운트다운 & 출석 <span class="tag" style="background:#facc15;color:#111;">NEW</span></div>
+          <div class="town-hub-desc" style="margin-bottom:0;">실시간 카운트다운 · 7일 출석 보상 · 새해 전용 무기 4종 · 오픈월드 스킨 8종</div>
         </div>
-        <button type="button" class="primary wide" onclick="renderChristmasEveEvent()" style="background:linear-gradient(135deg,#dc2626,#991b1b);border-color:#f87171;">🎄 이브 이벤트 입장</button>
+        <button type="button" class="primary wide" onclick="renderNewYearEvent()" style="background:linear-gradient(135deg,#9333ea,#b45309);border-color:#facc15;">🎆 새해 광장 입장</button>
       </div>
       <div class="town-event-card farm">
         <div>
@@ -9651,7 +9653,8 @@ function renderTown(selectedCat){
          <button class="wide" onclick="renderColosseumPK()">⚔️ 영웅의 콜로세움 (1:1 실시간 PK)</button>
          <button class="wide" onclick="renderFriends()">👥 친선 모험가 명부 (친구 관리)</button>
          <button class="wide" onclick="renderHoneyGarden()">🍯 비밀의 꿀동산 (꿀 채집)</button>
-         <button class="wide primary" onclick="renderChristmasEveEvent()" style="background:linear-gradient(135deg,#dc2626,#991b1b);border-color:#f87171;">🎄 크리스마스 이브 이벤트</button>
+         <button class="wide primary" onclick="renderNewYearEvent()" style="background:linear-gradient(135deg,#9333ea,#b45309);border-color:#facc15;">🎆 2027 새해 카운트다운 & 출석 보상</button>
+         <button class="wide primary" onclick="renderOpenWorldSkinWardrobe()" style="background:linear-gradient(135deg,#0369a1,#6d28d9);border-color:#38bdf8;">🎨 오픈월드 스킨 옷장 (8종)</button>
          <button class="wide primary" onclick="renderFarmingEvent()" style="background:linear-gradient(135deg,#d97706,#92400e);border-color:#fbbf24;">🌾 대풍년 농사 이벤트 (4칸 농장)</button>
          <button class="wide" onclick="renderPotatoFarm()">🥔 감자밭 · 추수감사절 축제</button>
          <button class="wide" onclick="renderWorldMap()">🗺️ 세계 지도 (월드 맵)</button>
@@ -14187,7 +14190,7 @@ renderAiWorldBoard = async function(){
   if(aiBoardSortMode === 'replies') visible.sort((a,b) => normalizeAiBoardReplies(b.replies).length - normalizeAiBoardReplies(a.replies).length);
   else visible.sort((a,b) => (b.time||0) - (a.time||0));
 
-  const topicLabels = { steal_weapon:'무기 훔치기', market_chart:'시세·경매', colosseum_pk:'콜로세움 PK', christmas_eve:'성탄 이브', farming:'농사', final_boss:'최종 보스', enhance_break:'강화·제련', raid:'레이드', trade:'거래', trade_system:'거래', party:'파티', help:'도움', question:'질문', chat:'자유' };
+  const topicLabels = { steal_weapon:'무기 훔치기', market_chart:'시세·경매', colosseum_pk:'콜로세움 PK', christmas_eve:'2027 새해', farming:'농사', final_boss:'최종 보스', enhance_break:'강화·제련', raid:'레이드', trade:'거래', trade_system:'거래', party:'파티', help:'도움', question:'질문', chat:'자유' };
   const cards = visible.slice(0, 40).map(post => {
     const replies = normalizeAiBoard(post.replies);
     const pid = String(post.id || '').replace(/[^a-zA-Z0-9_-]/g, '');
@@ -16628,7 +16631,7 @@ setTimeout(function() {
 })();
 </script>
 <script src="/socket.io/socket.io.js"></script>
-<script src="fps-mode.js?v=all-weapons-fnf-admin-2"></script>
+<script src="fps-mode.js?v=phase9-newyear-1"></script>
 <script src="game-extras.js?v=fnf-admin-1"></script>
 <script>
 (function(){
@@ -16651,5 +16654,1072 @@ setTimeout(function() {
   };
 })();
 </script>
+<script>
+(function(){
+  const originalPickup=window.tryStealPickupNearby;
+  if(typeof originalPickup==='function'){
+    window.tryStealPickupNearby=function(){
+      if(steal2d.phase==='night'||steal2d.carryingSpawnId){steal2d.pickupPending=null;return;}
+      const altar=(steal2d.altars||[]).find(a=>Math.abs(steal2d.px-a.x)<=40&&Math.abs(steal2d.py-a.y)<=44&&stealArenaState.spawns.some(sp=>sp.id===a.spawnId));
+      if(!altar){steal2d.pickupPending=null;return;}
+      const now=performance.now();
+      if(!steal2d.pickupPending||steal2d.pickupPending.id!==altar.spawnId)steal2d.pickupPending={id:altar.spawnId,since:now};
+      if(now-steal2d.pickupPending.since<900)return;
+      steal2d.pickupPending=null;originalPickup();
+    };
+    const baseDraw=window.drawSteal2d;
+    if(typeof baseDraw==='function')window.drawSteal2d=function(){
+      baseDraw.apply(this,arguments);
+      const pending=steal2d.pickupPending,canvas=document.getElementById('steal-2d-canvas');
+      if(!pending||!canvas)return;
+      const altar=(steal2d.altars||[]).find(a=>a.spawnId===pending.id);if(!altar)return;
+      const c=canvas.getContext('2d'),progress=Math.min(1,(performance.now()-pending.since)/900),x=altar.x-(steal2d.camX||0),y=altar.y-28;
+      c.save();c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=5;c.beginPath();c.arc(x,y,17,0,Math.PI*2);c.stroke();c.strokeStyle='#facc15';c.beginPath();c.arc(x,y,17,-Math.PI/2,-Math.PI/2+Math.PI*2*progress);c.stroke();c.fillStyle='#fff';c.font='bold 11px sans-serif';c.textAlign='center';c.fillText('훔치는 중',x,y-24);c.restore();
+    };
+  }
+  window.openChocoChipMine=function(){
+    const area=document.getElementById('content-area');if(!area)return;
+    const count=Math.max(0,Number(player.chocoChurros)||0),buff=Math.max(0,Number(player.activeBuffs?.choco_churros)||0);
+    area.innerHTML=`<section style="max-width:780px;margin:16px auto;padding:18px;background:linear-gradient(145deg,#3b1b20,#172033);border:1px solid #d97706;border-radius:14px;color:#fff"><button onclick="renderTown()">← 마을</button><h2 style="color:#fbbf24">🍫 꼬X칩 초코 츄러스 광산</h2><p>광산에서 간식을 캐고 먹으면 전투 버프를 얻어. 츄러스 버프는 다음 5번의 전투 동안 공격력을 20% 올려.</p><div style="padding:16px;background:#111827;border-radius:10px;margin:12px 0">보유 츄러스 <b>${count}</b>개 · 활성 버프 <b>${buff}</b>전</div><button class="primary" onclick="mineChocoChurros()">⛏️ 광산에서 츄러스 캐기</button> <button onclick="eatChocoChurros()" ${count?'':'disabled'}>🍫 츄러스 먹기</button><p id="choco-mine-status" style="color:#fde68a"></p></section>`;
+  };
+  window.mineChocoChurros=function(){player.chocoChurros=(Number(player.chocoChurros)||0)+1;if(typeof saveGame==='function')saveGame();if(typeof toast==='function')toast('꼬X칩 초코 츄러스 1개를 캤어!');openChocoChipMine();};
+  window.eatChocoChurros=function(){if((Number(player.chocoChurros)||0)<1)return;player.chocoChurros--;player.activeBuffs=player.activeBuffs||{};player.activeBuffs.choco_churros=Math.max(Number(player.activeBuffs.choco_churros)||0,5);if(typeof saveGame==='function')saveGame();if(typeof toast==='function')toast('초코 츄러스 버프! 다음 5번 전투 공격력 +20%');openChocoChipMine();};
+  const oldTown=window.renderTown;
+  if(oldTown)window.renderTown=function(){const result=oldTown.apply(this,arguments);const host=document.querySelector('#content-area .town-hub-card-grid');if(host&&!document.getElementById('choco-chip-mine-entry')){const card=document.createElement('article');card.className='town-hub-item';card.innerHTML='<div><div class="town-hub-header" style="color:#fbbf24">🍫 꼬X칩 초코 츄러스 광산</div><div class="town-hub-desc">츄러스를 캐고 먹어 전투 공격력 버프를 받아.</div></div><button id="choco-chip-mine-entry" class="primary wide" onclick="openChocoChipMine()">광산 입장</button>';host.appendChild(card);}return result;};
+})();
+</script>
+
+<!-- PHASE8_GIF_WEATHER_UPDATE -->
+<style>
+  /* === 게시판 인기/밈 애니메이션 GIF 카드 === */
+  .board-gif-card {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin: 7px 0 5px; padding: 9px 13px; border-radius: 12px;
+    border: 2px solid rgba(255,255,255,.22); max-width: 100%;
+    position: relative; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,.35);
+    user-select: none;
+  }
+  .board-gif-card::before {
+    content: 'GIF'; position: absolute; top: 4px; right: 6px;
+    font-size: 9px; font-weight: 900; padding: 1px 5px; border-radius: 4px;
+    background: rgba(0,0,0,.62); color: #fff; letter-spacing: .08em;
+  }
+  .board-gif-card .bg-emoji { font-size: 32px; line-height: 1; display: inline-block; flex-shrink: 0; }
+  .board-gif-card .bg-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-right: 26px; }
+  .board-gif-card .bg-title { font-weight: 900; font-size: 13px; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.65); }
+  .board-gif-card .bg-sub { font-size: 11px; color: rgba(255,255,255,.92); font-weight: 600; }
+  .board-gif-card.anim-bounce .bg-emoji { animation: bgBounce .7s ease-in-out infinite alternate; }
+  .board-gif-card.anim-shake .bg-emoji { animation: bgShake .32s linear infinite; }
+  .board-gif-card.anim-spin .bg-emoji { animation: bgSpin 1.8s linear infinite; }
+  .board-gif-card.anim-pulse { animation: bgPulse 1.1s ease-in-out infinite alternate; }
+  .board-gif-card.anim-rainbow { background-size: 200% 200% !important; animation: bgRainbow 2.4s linear infinite; }
+  .board-gif-card.anim-bonk .bg-emoji { animation: bgBonk .65s ease-in-out infinite; transform-origin: bottom right; }
+  .board-gif-card.anim-float .bg-emoji { animation: bgFloat 1.5s ease-in-out infinite; }
+  @keyframes bgBounce { from { transform: translateY(0) scale(1); } to { transform: translateY(-7px) scale(1.12); } }
+  @keyframes bgShake { 0%,100%{transform:translateX(0) rotate(0)} 25%{transform:translateX(-4px) rotate(-8deg)} 75%{transform:translateX(4px) rotate(8deg)} }
+  @keyframes bgSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes bgPulse { from { transform: scale(1); filter: brightness(1); } to { transform: scale(1.03); filter: brightness(1.18); } }
+  @keyframes bgRainbow { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+  @keyframes bgBonk { 0%,100%{transform:rotate(-25deg)} 45%{transform:rotate(28deg) scale(1.15)} }
+  @keyframes bgFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px) rotate(4deg)} }
+
+  .board-gif-img { max-width: 240px; max-height: 180px; border-radius: 10px; border: 1px solid rgba(255,255,255,.25); display: block; margin: 6px 0; }
+
+  /* === 게시글/댓글 GIF 작성 모달 === */
+  .gif-composer-overlay {
+    position: fixed; inset: 0; background: rgba(2,6,23,.78); z-index: 99990;
+    display: flex; align-items: center; justify-content: center; padding: 12px;
+  }
+  .gif-composer-modal {
+    width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+    background: #0f172a; border: 2px solid #38bdf8; border-radius: 14px;
+    padding: 16px; color: #f1f5f9; box-shadow: 0 20px 60px rgba(0,0,0,.6);
+  }
+  .gif-composer-modal h4 { margin: 0 0 10px; color: #7dd3fc; font-size: 16px; }
+  .gif-composer-modal input[type=text], .gif-composer-modal textarea {
+    width: 100%; box-sizing: border-box; padding: 9px 10px; margin-bottom: 8px;
+    background: #1e293b; color: #fff; border: 1px solid #475569; border-radius: 8px; font-size: 13px;
+  }
+  .gif-cat-tabs { display: flex; gap: 5px; flex-wrap: wrap; margin: 6px 0 8px; }
+  .gif-cat-tabs button { font-size: 11px; padding: 4px 9px; border-radius: 999px; background: #1e293b; color: #cbd5e1; border: 1px solid #475569; cursor: pointer; }
+  .gif-cat-tabs button.active { background: #0284c7; color: #fff; border-color: #7dd3fc; }
+  .gif-picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 7px; max-height: 220px; overflow-y: auto; padding: 4px; background: #020617; border-radius: 10px; border: 1px solid #334155; }
+  .gif-pick-item {
+    border: 2px solid transparent; border-radius: 9px; padding: 7px 6px; text-align: center;
+    cursor: pointer; color: #fff; font-size: 11px; font-weight: 800; line-height: 1.25;
+  }
+  .gif-pick-item.selected { border-color: #facc15; box-shadow: 0 0 10px rgba(250,204,21,.55); transform: scale(1.03); }
+  .gif-pick-item .gp-em { font-size: 24px; display: block; margin-bottom: 2px; }
+
+  /* === 실시간 세계 기상 & 버프 위젯 === */
+  #rpg-live-weather-pill {
+    position: fixed; left: 12px; bottom: 12px; z-index: 880;
+    display: flex; align-items: center; gap: 7px; padding: 7px 12px;
+    border-radius: 999px; background: rgba(15,23,42,.92); color: #f8fafc;
+    border: 1.5px solid #38bdf8; box-shadow: 0 6px 20px rgba(0,0,0,.45);
+    cursor: pointer; font-size: 12px; font-weight: 800; backdrop-filter: blur(4px);
+  }
+  #rpg-live-weather-panel {
+    position: fixed; left: 12px; bottom: 54px; z-index: 881; width: 255px;
+    padding: 12px; border-radius: 12px; background: #0f172a; color: #f1f5f9;
+    border: 1.5px solid #38bdf8; box-shadow: 0 14px 34px rgba(0,0,0,.6);
+    font-size: 12px; display: none;
+  }
+  #rpg-live-weather-panel.open { display: block; }
+</style>
+<script>
+(function(){
+  /* PHASE8_GIF_WEATHER_UPDATE */
+  // 1. 게시판 인기 / 밈 GIF 라이브러리 (100% 오프라인 안전 애니메이션 GIF 카드 16종)
+  const BOARD_MEME_GIFS = [
+    { id:'legend_clap', cat:'react', label:'레전드 박수', sub:'와 이건 진짜 레전드다!!', emoji:'👏', anim:'bounce', bg:'linear-gradient(135deg,#0f766e,#14b8a6)' },
+    { id:'enhance_boom', cat:'gacha', label:'강화 터짐 멘붕', sub:'+9 → 파괴... 내 무기 돌려줘', emoji:'💥', anim:'shake', bg:'linear-gradient(135deg,#7f1d1d,#dc2626)' },
+    { id:'divine_pull', cat:'gacha', label:'디바인 떴다!!', sub:'0.01% 실화냐?! 소리 질러!!', emoji:'🌈', anim:'rainbow', bg:'linear-gradient(120deg,#ec4899,#f59e0b,#10b981,#3b82f6,#8b5cf6)' },
+    { id:'bat_bonk', cat:'fps', label:'방망이 퍽! BONK', sub:'무기 내놔 이 녀석아!', emoji:'🏏', anim:'bonk', bg:'linear-gradient(135deg,#92400e,#f59e0b)' },
+    { id:'this_is_fine', cat:'react', label:'괜찮아 (This is Fine)', sub:'지갑 터졌지만 괜찮아...', emoji:'🔥', anim:'pulse', bg:'linear-gradient(135deg,#9a3412,#ea580c)' },
+    { id:'stonks_up', cat:'money', label:'시세 떡상!!', sub:'풀매수 가즈아 🚀', emoji:'📈', anim:'bounce', bg:'linear-gradient(135deg,#14532d,#22c55e)' },
+    { id:'stonks_down', cat:'money', label:'시세 떡락...', sub:'고점에 물렸습니다 ㅠㅠ', emoji:'📉', anim:'shake', bg:'linear-gradient(135deg,#1e3a8a,#3b82f6)' },
+    { id:'gg_wp', cat:'fps', label:'GG WP', sub:'깔끔한 한 판이었다!', emoji:'🏆', anim:'float', bg:'linear-gradient(135deg,#713f12,#eab308)' },
+    { id:'confused_q', cat:'react', label:'어이없음 물음표', sub:'방금 무슨 일이 일어난 거지?', emoji:'❓', anim:'float', bg:'linear-gradient(135deg,#334155,#64748b)' },
+    { id:'crying_river', cat:'gacha', label:'눈물 주르륵', sub:'0.11% 보스 언제 나오냐...', emoji:'😭', anim:'shake', bg:'linear-gradient(135deg,#1d4ed8,#06b6d4)' },
+    { id:'popcorn', cat:'react', label:'팝콘 각', sub:'콜로세움 구경 꿀잼ㅋㅋ', emoji:'🍿', anim:'bounce', bg:'linear-gradient(135deg,#831843,#db2777)' },
+    { id:'admin_abuse_5x', cat:'fps', label:'5X 어뷰즈 폭주', sub:'런닝머신 불타는 중!!', emoji:'⚡', anim:'pulse', bg:'linear-gradient(135deg,#4c1d95,#a855f7)' },
+    { id:'respect_salute', cat:'react', label:'경례 (RESPECT)', sub:'고수의 품격 인정합니다', emoji:'🫡', anim:'float', bg:'linear-gradient(135deg,#1e293b,#0ea5e9)' },
+    { id:'no_money', cat:'money', label:'텅장 엔딩', sub:'수수료 5% 떼고 남은 것: 0G', emoji:'💸', anim:'spin', bg:'linear-gradient(135deg,#3f3f46,#71717a)' },
+    { id:'victory_dance', cat:'fps', label:'승리 댄스', sub:'오늘의 MVP는 나야 나!', emoji:'🕺', anim:'bounce', bg:'linear-gradient(135deg,#5b21b6,#ec4899)' },
+    { id:'headshot_snipe', cat:'fps', label:'저격 원샷원킬', sub:'크리스탈 스코프 깔끔!', emoji:'🎯', anim:'pulse', bg:'linear-gradient(135deg,#0c4a6e,#06b6d4)' }
+  ];
+  window.BOARD_MEME_GIFS = BOARD_MEME_GIFS;
+
+  const GIF_BY_INTENT = {
+    enhance_break: ['enhance_boom','this_is_fine','crying_river'],
+    steal_weapon: ['bat_bonk','victory_dance','admin_abuse_5x'],
+    admin_abuse: ['admin_abuse_5x','divine_pull','stonks_up'],
+    market_chart: ['stonks_up','stonks_down','no_money'],
+    trade: ['stonks_up','no_money','respect_salute'],
+    colosseum_pk: ['gg_wp','popcorn','headshot_snipe'],
+    final_boss: ['crying_river','divine_pull','legend_clap'],
+    christmas_eve: ['victory_dance','legend_clap','divine_pull'],
+    farming: ['stonks_up','legend_clap','this_is_fine'],
+    raid: ['respect_salute','gg_wp','popcorn'],
+    party: ['legend_clap','respect_salute','victory_dance'],
+    help: ['confused_q','respect_salute','this_is_fine'],
+    chat: ['legend_clap','popcorn','confused_q','respect_salute','gg_wp']
+  };
+
+  function safeGifUrl(url){
+    const s = String(url||'').trim();
+    if(!/^https:\/\/[^\s"'<>]+\.(gif|webp|png|jpg|jpeg)(\?[^\s"'<>]*)?$/i.test(s) && !/^https:\/\/(media\d*\.giphy\.com|media\.tenor\.com)\/[^\s"'<>]+$/i.test(s)) return '';
+    return s;
+  }
+
+  function renderBoardGifHtml(gif){
+    if(!gif) return '';
+    if(typeof gif === 'string'){
+      const found = BOARD_MEME_GIFS.find(g => g.id === gif);
+      if(found) gif = { id: found.id };
+      else if(safeGifUrl(gif)) gif = { url: safeGifUrl(gif) };
+      else return '';
+    }
+    if(gif.url){
+      const safe = safeGifUrl(gif.url);
+      if(!safe) return '';
+      return `<div><img class="board-gif-img" src="${escapeAiBoard(safe)}" alt="밈 GIF" loading="lazy" onerror="this.outerHTML='<span class=board-gif-card style=background:#334155><span class=bg-emoji>🖼️</span><span class=bg-text><span class=bg-title>이미지를 불러올 수 없어요</span><span class=bg-sub>외부 GIF 주소 만료</span></span></span>'"></div>`;
+    }
+    const item = BOARD_MEME_GIFS.find(g => g.id === gif.id);
+    if(!item) return '';
+    return `<div class="board-gif-card anim-${item.anim}" style="background:${item.bg}" data-gif-id="${item.id}">
+      <span class="bg-emoji">${item.emoji}</span>
+      <span class="bg-text"><span class="bg-title">${escapeAiBoard(item.label)}</span><span class="bg-sub">${escapeAiBoard(item.sub)}</span></span>
+    </div>`;
+  }
+  window.renderBoardGifHtml = renderBoardGifHtml;
+
+  function pickMemeGifForIntent(intent){
+    const pool = GIF_BY_INTENT[intent] || GIF_BY_INTENT.chat;
+    return { id: pool[Math.floor(Math.random() * pool.length)] };
+  }
+  window.pickMemeGifForIntent = pickMemeGifForIntent;
+
+  // 댓글 렌더링에 GIF 지원 추가
+  window.renderAiBoardReplies = function(post, replies, postId){
+    const blocked = (typeof getBlockedAiBoardAuthors === 'function') ? getBlockedAiBoardAuthors() : [];
+    const valid = (Array.isArray(replies) ? replies : []).slice(-60);
+    const childrenOf = id => valid.filter(r => String(r.replyTo||'') === String(id||''));
+    const render = (reply, index, depth=0) => {
+      const replyId = String(reply.id || `${postId}_${index}`).replace(/[^a-zA-Z0-9_-]/g,'');
+      const isAi = reply.authorType === 'ai' || (typeof isAiBoardAuthor === 'function' && isAiBoardAuthor(reply.author));
+      if((isAi && blocked.includes(reply.author)) || (isAi && typeof ignoredAiBoardReply === 'function' && ignoredAiBoardReply(postId, replyId))) return '';
+      const liked = (()=>{try{return localStorage.getItem(`ai_board_like_${postId}_${replyId}`)==='1';}catch(e){return false;}})();
+      const children = childrenOf(reply.id).map((child,i) => render(child, i, depth+1)).join('');
+      const gifHtml = reply.gif ? renderBoardGifHtml(reply.gif) : '';
+      return `<div class="ai-board-comment" style="margin-left:${Math.min(depth,4)*10}px"><b>${escapeAiBoard(reply.author||'모험가')}</b> <span class="ai-board-meta">${new Date(reply.time||Date.now()).toLocaleString()}</span><div>${escapeAiBoard(reply.text||'')}</div>${gifHtml}<div class="ai-board-meta" style="margin-top:4px">${reply.isModerator?'AI 모험가 중재':(isAi?(reply.directMessage?'AI가 먼저 말을 걸었어요':'AI 댓글'):'댓글')} <button onclick="toggleAiBoardLike('${postId}','${replyId}')">${liked?'♥':'♡'} ${Number(reply.likes||0)+(liked?1:0)}</button> <button onclick="replyAiBoard('${postId}','${replyId}')">답글</button>${isAi?` <button onclick="ignoreAiBoardReply('${postId}','${replyId}')">숨기기</button> <button onclick="blockAiBoardAuthor('${escapeAiBoard(reply.author)}')">차단</button>`:''}</div>${children?`<div class="ai-board-comment-children">${children}</div>`:''}</div>`;
+    };
+    return valid.filter(r => !r.replyTo || !valid.some(parent => String(parent.id) === String(r.replyTo))).map((reply,index) => render(reply,index)).join('');
+  };
+
+  // renderAiWorldBoard에 게시글 GIF 출력 + GIF 배지 통합
+  window.renderAiWorldBoard = async function(){
+    const area = $('content-area'); if(!area) return;
+    const renderToken = ++aiBoardRenderToken;
+    area.innerHTML = `<div class="back-row top-town-return"><button type="button" onclick="renderTown('social')">← 마을로</button></div><h3 style="color:var(--gold-bright)">🗞️ 모험가 게시판</h3><p class="flavor">게시판을 불러오는 중...</p>`;
+    if(typeof firebaseDb !== 'undefined' && firebaseDb && !aiBoardListenerAttached){
+      try {
+        firebaseDb.ref(AI_BOARD_KEY).orderByKey().limitToLast(AI_BOARD_MAX_POSTS + 1).on('value', snap => {
+          let latest = normalizeAiBoard(snap.val());
+          latest.sort((a,b) => (b.time||0) - (a.time||0));
+          try { localStorage.setItem(AI_BOARD_KEY, JSON.stringify(latest.slice(0, AI_BOARD_MAX_POSTS))); } catch(e){}
+          if(aiBoardIsOpen) renderAiWorldBoard();
+        });
+        aiBoardListenerAttached = true;
+      } catch(e){ aiBoardListenerAttached = false; }
+    }
+    const posts = await Promise.race([getAiBoard(), new Promise(resolve => setTimeout(() => resolve(getAiBoardCache()), 600))]);
+    if(!posts.length) posts.push(...seedAiBoardFeedIfEmpty(posts));
+    if(renderToken !== aiBoardRenderToken) return;
+
+    const blockedAuthors = getBlockedAiBoardAuthors();
+    const q = (aiBoardSearchQuery || '').toLowerCase();
+    let visible = posts.filter(p =>
+      !blockedAuthors.includes(p.author) &&
+      (aiBoardView === 'all' || (aiBoardView === 'players' ? p.authorType === 'player' : p.authorType === 'ai')) &&
+      (aiBoardInterest === 'all' || getAiBoardInterest(p) === aiBoardInterest) &&
+      (!q || `${p.title||''} ${p.body||''} ${p.author||''}`.toLowerCase().includes(q))
+    );
+    if(aiBoardSortMode === 'replies') visible.sort((a,b) => normalizeAiBoardReplies(b.replies).length - normalizeAiBoardReplies(a.replies).length);
+    else visible.sort((a,b) => (b.time||0) - (a.time||0));
+
+    const topicLabels = { steal_weapon:'무기 훔치기', admin_abuse:'5X 어뷰즈', market_chart:'시세·경매', colosseum_pk:'콜로세움 PK', christmas_eve:'2027 새해', farming:'농사', final_boss:'최종 보스', enhance_break:'강화·제련', raid:'레이드', trade:'거래', trade_system:'거래', party:'파티', help:'도움', question:'질문', chat:'자유' };
+    const cards = visible.slice(0, 40).map(post => {
+      const replies = normalizeAiBoard(post.replies);
+      const pid = String(post.id || '').replace(/[^a-zA-Z0-9_-]/g, '');
+      const topic = topicLabels[inferAiBoardIntent(post)] || '자유';
+      const canDel = (isAdminUser || (player && post.author === player.nickname));
+      const gifHtml = post.gif ? renderBoardGifHtml(post.gif) : '';
+      return `<article class="ai-board-post">
+        <div class="ai-board-meta" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;">
+          <span><b>${escapeAiBoard(post.author||'모험가')}</b> <span class="tag">${topic}</span> · ${new Date(post.time||Date.now()).toLocaleString()}</span>
+          <span>${canDel ? `<button onclick="deleteAiBoardPost('${pid}')" style="font-size:10.5px;padding:2px 6px;">삭제</button>` : ''}${post.authorType==='ai' ? ` <button onclick="blockAiBoardAuthor('${escapeAiBoard(post.author)}')" style="font-size:10.5px;padding:2px 6px;">차단</button>` : ''}</span>
+        </div>
+        <b>${escapeAiBoard(post.title||'모험담')}</b>
+        ${post.moderated ? '<p class="ai-board-meta">중재 처리된 글입니다.</p>' : `<p>${escapeAiBoard(post.body||'')}</p>${gifHtml}`}
+        ${replies.length ? `<div class="ai-board-replies">${renderAiBoardReplies(post, replies, pid)}</div>` : ''}
+        <button onclick="replyAiBoard('${pid}')" style="margin-top:6px;font-size:12px;">💬 댓글 / 🎬 GIF (${replies.length})</button>
+      </article>`;
+    }).join('');
+
+    area.innerHTML = `
+      <div class="back-row top-town-return"><button type="button" onclick="renderTown('social')">← 마을로</button></div>
+      <h3 style="margin-top:0;color:var(--gold-bright);">🗞️ 스마트 모험가 게시판 · 🎬 밈 GIF 탑재!</h3>
+      <p class="flavor">인기/밈 GIF 16종을 글과 댓글에 붙여보세요! AI들도 주제에 맞는 밈 GIF로 반응합니다.</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+        <button class="${aiBoardView==='all'?'primary':''}" onclick="aiBoardView='all';renderAiWorldBoard()">전체</button>
+        <button class="${aiBoardView==='players'?'primary':''}" onclick="aiBoardView='players';renderAiWorldBoard()">유저 글</button>
+        <button class="${aiBoardView==='ai'?'primary':''}" onclick="aiBoardView='ai';renderAiWorldBoard()">AI 기록</button>
+        <button class="primary" onclick="writeAiBoardPost()">✍️ 글쓰기 + GIF</button>
+        <button onclick="cleanupAiBoard()" style="background:#334155;">🧹 게시판 정리</button>
+        ${isAdminUser ? `<button class="danger" onclick="adminResetAiBoard()">🗑️ 전체 초기화</button>` : ''}
+        ${blockedAuthors.length ? `<button onclick="unblockAllAiBoardAuthors()">차단 해제 (${blockedAuthors.length})</button>` : ''}
+      </div>
+      <div class="ai-board-toolbar">
+        <input class="ai-board-search" type="text" value="${escapeAiBoard(aiBoardSearchQuery)}" placeholder="🔍 제목·내용·작성자 검색..." onchange="setAiBoardSearch(this.value)">
+        <select onchange="setAiBoardSort(this.value)" style="padding:5px 8px;background:#0f172a;color:#fff;border:1px solid var(--line);border-radius:4px;font-size:12px;">
+          <option value="latest" ${aiBoardSortMode==='latest'?'selected':''}>최신순</option>
+          <option value="replies" ${aiBoardSortMode==='replies'?'selected':''}>댓글 많은순</option>
+        </select>
+        <select onchange="setAiBoardInterest(this.value)" style="padding:5px 8px;background:#0f172a;color:#fff;border:1px solid var(--line);border-radius:4px;font-size:12px;">
+          <option value="all" ${aiBoardInterest==='all'?'selected':''}>주제: 전체</option>
+          <option value="raid" ${aiBoardInterest==='raid'?'selected':''}>레이드/보스</option>
+          <option value="trade" ${aiBoardInterest==='trade'?'selected':''}>거래/경매</option>
+          <option value="party" ${aiBoardInterest==='party'?'selected':''}>파티</option>
+          <option value="help" ${aiBoardInterest==='help'?'selected':''}>질문/도움</option>
+          <option value="chat" ${aiBoardInterest==='chat'?'selected':''}>자유</option>
+        </select>
+      </div>
+      ${renderAiBoardConductControls(visible)}
+      ${cards || '<p class="flavor">조건에 맞는 게시글이 없습니다.</p>'}
+    `;
+  };
+
+  // AI가 새 글·댓글을 남길 때 주제에 맞는 밈 GIF 자동 첨부!
+  const origSaveAiBoardPost = window.saveAiBoardPost;
+  if(typeof origSaveAiBoardPost === 'function'){
+    window.saveAiBoardPost = async function(post){
+      if(post && post.authorType === 'ai' && !post.gif && Math.random() < 0.45){
+        const intent = (typeof inferAiBoardIntent === 'function') ? inferAiBoardIntent(post) : (post.action || 'chat');
+        post.gif = pickMemeGifForIntent(intent);
+      }
+      return origSaveAiBoardPost.apply(this, arguments);
+    };
+  }
+  const origAddAiBoardReply = window.addAiBoardReply;
+  if(typeof origAddAiBoardReply === 'function'){
+    window.addAiBoardReply = async function(postId, reply){
+      if(reply && reply.authorType === 'ai' && !reply.gif && Math.random() < 0.35){
+        reply.gif = pickMemeGifForIntent('chat');
+        const txt = String(reply.text || '');
+        if(/디바인|0\.01/.test(txt)) reply.gif = { id:'divine_pull' };
+        else if(/터졌|파괴|깨졌/.test(txt)) reply.gif = { id:'enhance_boom' };
+        else if(/방망이|훔/.test(txt)) reply.gif = { id:'bat_bonk' };
+        else if(/떡상|시세|경매/.test(txt)) reply.gif = { id:'stonks_up' };
+        else if(/수수료|0G|텅장/.test(txt)) reply.gif = { id:'no_money' };
+        else if(/5X|어뷰즈|런닝/.test(txt)) reply.gif = { id:'admin_abuse_5x' };
+        else if(/저격|스코프|FPS/i.test(txt)) reply.gif = { id:'headshot_snipe' };
+        else if(/콜로세움|결투|GG/i.test(txt)) reply.gif = { id:'gg_wp' };
+      }
+      return origAddAiBoardReply.apply(this, arguments);
+    };
+  }
+
+  // 글쓰기 / 댓글 GIF 첨부 모달
+  function openBoardGifComposer(opts){
+    const old = document.getElementById('board-gif-composer'); if(old) old.remove();
+    let selectedGifId = '';
+    let activeCat = 'all';
+    const overlay = document.createElement('div');
+    overlay.id = 'board-gif-composer';
+    overlay.className = 'gif-composer-overlay';
+    overlay.innerHTML = `<div class="gif-composer-modal">
+      <h4>${opts.mode === 'post' ? '✍️ 새 게시글 작성 · 🎬 밈 GIF' : '💬 댓글 달기 · 🎬 밈 GIF'}</h4>
+      ${opts.mode === 'post' ? '<input id="bgc-title" type="text" maxlength="80" placeholder="게시글 제목을 입력하세요">' : ''}
+      <textarea id="bgc-body" rows="3" maxlength="${opts.mode==='post'?1000:500}" placeholder="${opts.mode==='post'?'모험가들과 나눌 이야기를 적어주세요':'댓글 내용을 입력하세요 (GIF만 올려도 좋아요!)'}"></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+        <b style="font-size:12.5px;color:#fde68a">🎬 인기 / 밈 GIF 선택 (16종)</b>
+        <button type="button" id="bgc-clear-gif" style="font-size:11px;padding:3px 8px;">선택 해제</button>
+      </div>
+      <div class="gif-cat-tabs">
+        <button type="button" data-cat="all" class="active">전체</button>
+        <button type="button" data-cat="react">리액션</button>
+        <button type="button" data-cat="gacha">강화/가챠</button>
+        <button type="button" data-cat="fps">전투/FPS</button>
+        <button type="button" data-cat="money">시세/돈</button>
+      </div>
+      <div class="gif-picker-grid" id="bgc-grid"></div>
+      <div id="bgc-preview" style="margin:8px 0;min-height:24px;"></div>
+      <input id="bgc-url" type="text" placeholder="또는 외부 GIF URL (https://... .gif / .webp, 선택 사항)">
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;">
+        <button type="button" id="bgc-cancel">취소</button>
+        <button type="button" class="primary" id="bgc-submit">${opts.mode==='post'?'등록하기':'댓글 달기'}</button>
+      </div>
+    </div>`;
+    document.body.appendChild(overlay);
+
+    const grid = overlay.querySelector('#bgc-grid');
+    const preview = overlay.querySelector('#bgc-preview');
+    const urlInput = overlay.querySelector('#bgc-url');
+
+    function drawPreview(){
+      if(selectedGifId) preview.innerHTML = `<div style="font-size:11px;color:#94a3b8">선택한 GIF 미리보기:</div>${renderBoardGifHtml({id:selectedGifId})}`;
+      else if(safeGifUrl(urlInput.value)) preview.innerHTML = `<div style="font-size:11px;color:#94a3b8">외부 GIF 미리보기:</div>${renderBoardGifHtml({url:urlInput.value})}`;
+      else preview.innerHTML = '<span style="font-size:11px;color:#64748b">선택한 GIF 없음 (글만 올려도 됩니다)</span>';
+    }
+    function drawGrid(){
+      const list = activeCat === 'all' ? BOARD_MEME_GIFS : BOARD_MEME_GIFS.filter(g => g.cat === activeCat);
+      grid.innerHTML = list.map(g => `<button type="button" class="gif-pick-item ${selectedGifId===g.id?'selected':''}" data-id="${g.id}" style="background:${g.bg}"><span class="gp-em">${g.emoji}</span>${escapeAiBoard(g.label)}</button>`).join('');
+      grid.querySelectorAll('.gif-pick-item').forEach(btn => {
+        btn.onclick = () => {
+          selectedGifId = selectedGifId === btn.dataset.id ? '' : btn.dataset.id;
+          if(selectedGifId) urlInput.value = '';
+          drawGrid(); drawPreview();
+        };
+      });
+    }
+    overlay.querySelectorAll('.gif-cat-tabs button').forEach(tab => {
+      tab.onclick = () => {
+        activeCat = tab.dataset.cat;
+        overlay.querySelectorAll('.gif-cat-tabs button').forEach(t => t.classList.toggle('active', t === tab));
+        drawGrid();
+      };
+    });
+    urlInput.oninput = () => { if(urlInput.value.trim()) selectedGifId = ''; drawGrid(); drawPreview(); };
+    overlay.querySelector('#bgc-clear-gif').onclick = () => { selectedGifId = ''; urlInput.value = ''; drawGrid(); drawPreview(); };
+    overlay.querySelector('#bgc-cancel').onclick = () => overlay.remove();
+    overlay.querySelector('#bgc-submit').onclick = async () => {
+      const titleEl = overlay.querySelector('#bgc-title');
+      const bodyEl = overlay.querySelector('#bgc-body');
+      const title = titleEl ? titleEl.value.trim() : '';
+      const body = bodyEl ? bodyEl.value.trim() : '';
+      const customUrl = safeGifUrl(urlInput.value);
+      const gif = selectedGifId ? { id: selectedGifId } : (customUrl ? { url: customUrl } : null);
+      if(opts.mode === 'post' && !title){ toast('게시글 제목을 입력해주세요.'); return; }
+      if(!body && !gif){ toast('내용을 적거나 밈 GIF를 하나 선택해주세요!'); return; }
+      overlay.remove();
+      await opts.onSubmit({ title, body: body || (gif ? '[밈 GIF]' : ''), gif });
+    };
+    drawGrid(); drawPreview();
+  }
+
+  window.writeAiBoardPost = async function(){
+    openBoardGifComposer({
+      mode: 'post',
+      onSubmit: async ({ title, body, gif }) => {
+        const post = {
+          id: 'player_' + Date.now(),
+          author: player.nickname,
+          authorType: 'player',
+          title: title.slice(0,80),
+          body: body.slice(0,1000),
+          gif: gif || null,
+          time: Date.now(),
+          replies: [],
+          action: 'player'
+        };
+        await saveAiBoardPost(post);
+        aiBoardView = 'all';
+        renderAiWorldBoard();
+        if(typeof scheduleAiBoardResponse === 'function') scheduleAiBoardResponse(post);
+      }
+    });
+  };
+  window.replyAiBoard = async function(postId, replyToId){
+    openBoardGifComposer({
+      mode: 'reply',
+      onSubmit: async ({ body, gif }) => {
+        const posts = await getAiBoard();
+        const post = posts.find(p => p.id === postId);
+        if(!post) return;
+        const parentReply = normalizeAiBoard(post.replies).find(r => String(r.id||'').replace(/[^a-zA-Z0-9_-]/g,'') === replyToId);
+        const comment = {
+          id: 'reply_' + Date.now() + '_' + Math.floor(Math.random()*90+10),
+          author: player.nickname,
+          authorType: 'player',
+          text: body.slice(0,500),
+          gif: gif || null,
+          time: Date.now(),
+          replyTo: replyToId || null,
+          replyToAuthor: (parentReply && parentReply.author) || null
+        };
+        await addAiBoardReply(postId, comment);
+        renderAiWorldBoard();
+        if(typeof scheduleAiBoardCommentResponse === 'function') scheduleAiBoardCommentResponse(post, comment);
+      }
+    });
+  };
+
+  // 2. 보너스 업데이트: 실시간 세계 기상 & 버프 시스템 (Live Weather & Blessings)
+  const WORLD_WEATHERS = [
+    { id:'sunny', icon:'☀️', name:'맑은 성광', desc:'화창한 모험의 날! 기상 축복으로 기본 골드와 경험치를 얻습니다.', buff:'기본 EXP/골드 보너스', border:'#fbbf24', gold:300, exp:60, mana:20 },
+    { id:'crystal_snow', icon:'❄️', name:'크리스탈 눈보라', desc:'크리스탈 아레나의 서리 기운이 마을에 퍼집니다! (경험치 +15%)', buff:'경험치 +15% · 아레나 감성', border:'#38bdf8', gold:450, exp:130, mana:25 },
+    { id:'blessing_rain', icon:'🌧️', name:'축복의 단비', desc:'농작물이 쑥쑥 자라는 신비한 비가 내립니다! (골드 +20%)', buff:'골드 +20% · 농사 풍작', border:'#60a5fa', gold:650, exp:80, mana:30 },
+    { id:'cosmic_aurora', icon:'🌌', name:'코스믹 오로라', desc:'밤하늘에 우주 오로라가 일렁입니다! (마나 회복 강화)', buff:'마나 +40 · 희귀 기운', border:'#c084fc', gold:500, exp:110, mana:50 },
+    { id:'golden_meteor', icon:'✨', name:'황금 별똥별', desc:'초희귀 황금 유성우가 쏟아집니다! (골드 +35% & 보너스!)', buff:'골드 +35% · 황금 축복', border:'#facc15', gold:1200, exp:160, mana:40 }
+  ];
+  let weatherIndex = 0;
+  let lastWeatherClaimAt = 0;
+
+  function getCurrentWorldWeather(){ return WORLD_WEATHERS[weatherIndex % WORLD_WEATHERS.length]; }
+  function renderWeatherWidget(){
+    let pill = document.getElementById('rpg-live-weather-pill');
+    let panel = document.getElementById('rpg-live-weather-panel');
+    if(!document.body) return;
+    if(!pill){
+      pill = document.createElement('div'); pill.id = 'rpg-live-weather-pill';
+      pill.onclick = () => { const p = document.getElementById('rpg-live-weather-panel'); if(p) p.classList.toggle('open'); };
+      document.body.appendChild(pill);
+    }
+    if(!panel){
+      panel = document.createElement('div'); panel.id = 'rpg-live-weather-panel';
+      document.body.appendChild(panel);
+    }
+    const w = getCurrentWorldWeather();
+    pill.style.borderColor = w.border;
+    pill.innerHTML = `${w.icon} <span>${w.name}</span>`;
+    const cdSec = Math.max(0, Math.ceil((180000 - (Date.now() - lastWeatherClaimAt)) / 1000));
+    panel.style.borderColor = w.border;
+    panel.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <b style="color:${w.border}">${w.icon} ${w.name}</b>
+        <button onclick="document.getElementById('rpg-live-weather-panel').classList.remove('open')" style="padding:1px 6px;font-size:11px;">✕</button>
+      </div>
+      <p style="margin:0 0 6px;color:#cbd5e1;line-height:1.4">${w.desc}</p>
+      <div style="padding:5px 8px;border-radius:7px;background:rgba(255,255,255,.06);color:#fde68a;margin-bottom:8px;font-weight:700;">✨ 효과: ${w.buff}</div>
+      <div style="display:flex;gap:6px;">
+        <button class="primary" onclick="claimWorldWeatherBuff()" ${cdSec>0?'disabled':''} style="flex:1;font-size:11.5px;padding:6px 8px;">${cdSec>0?`대기 ${cdSec}초`:'🎁 기상 축복 받기'}</button>
+        <button onclick="cycleWorldWeather()" title="다음 날씨 미리보기" style="font-size:11px;padding:6px 8px;">↻</button>
+      </div>`;
+  }
+  function cycleWorldWeather(){ weatherIndex = (weatherIndex + 1) % WORLD_WEATHERS.length; renderWeatherWidget(); return getCurrentWorldWeather(); }
+  function claimWorldWeatherBuff(){
+    if(Date.now() - lastWeatherClaimAt < 180000){ if(typeof toast==='function') toast('조금 뒤에 다시 기상 축복을 받을 수 있어요.'); return false; }
+    if(typeof player === 'undefined' || !player){ if(typeof toast==='function') toast('캐릭터로 로그인 후 받을 수 있어요.'); return false; }
+    const w = getCurrentWorldWeather();
+    lastWeatherClaimAt = Date.now();
+    player.gold = (player.gold || 0) + w.gold;
+    player.exp = (player.exp || 0) + w.exp;
+    if(typeof player.maxMp === 'number') player.mp = Math.min(player.maxMp, (player.mp || 0) + w.mana);
+    if(typeof checkLevelUp === 'function') checkLevelUp();
+    if(typeof saveGame === 'function') saveGame();
+    if(typeof toast === 'function') toast(`${w.icon} ${w.name} 축복! +${w.gold}G · +${w.exp} EXP · +${w.mana} MP`);
+    renderWeatherWidget();
+    return true;
+  }
+  window.getCurrentWorldWeather = getCurrentWorldWeather;
+  window.cycleWorldWeather = cycleWorldWeather;
+  window.claimWorldWeatherBuff = claimWorldWeatherBuff;
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderWeatherWidget);
+  else renderWeatherWidget();
+  setInterval(cycleWorldWeather, 240000);
+})();
+</script>
+
+
+<!-- PHASE9_NEWYEAR_OPENWORLD_SKINS -->
+<style>
+  /* === 크리스마스 장식·배너 완전 숨김 (기존 획득 무기는 유지!) === */
+  .christmas-decor, #christmas-timer-banner { display: none !important; }
+
+  /* === 2027 새해 카운트다운 테마 === */
+  body.theme-newyear {
+    background:
+      radial-gradient(circle at 18% 12%, rgba(250,204,21,0.18), transparent 36%),
+      radial-gradient(circle at 82% 18%, rgba(236,72,153,0.18), transparent 34%),
+      radial-gradient(circle at 50% 88%, rgba(56,189,248,0.14), transparent 40%),
+      linear-gradient(160deg, #090d1f 0%, #171233 50%, #1e132c 100%) !important;
+    background-attachment: fixed !important;
+  }
+  .newyear-decor {
+    position: fixed; pointer-events: none; z-index: 1; opacity: 0.72;
+    filter: drop-shadow(0 0 12px rgba(250,204,21,.55));
+    animation: nyFloat 3.6s ease-in-out infinite alternate;
+  }
+  body.theme-default:not(.theme-newyear) .newyear-decor { display: none; }
+  .ny-d1 { top: 14px; left: 18px; font-size: 34px; }
+  .ny-d2 { top: 20px; right: 24px; font-size: 32px; animation-delay: .8s; }
+  .ny-d3 { bottom: 64px; right: 24px; font-size: 28px; animation-delay: 1.4s; }
+  @keyframes nyFloat { from { transform: translateY(0) scale(1); } to { transform: translateY(-10px) scale(1.08); } }
+
+  #newyear-timer-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin: 8px 0 10px; padding: 12px 16px; border-radius: 12px; cursor: pointer;
+    background: linear-gradient(135deg, #1e1b4b, #701a75 55%, #9a3412);
+    border: 2px solid #facc15; box-shadow: 0 0 22px rgba(250,204,21,.28); color: #fef9c3;
+  }
+  #newyear-timer-banner:hover { transform: translateY(-1px); box-shadow: 0 0 28px rgba(250,204,21,.45); }
+  #newyear-timer-banner .ny-clock { font-family: monospace; font-size: 19px; font-weight: 900; color: #fde047; letter-spacing: .04em; text-shadow: 0 0 10px rgba(250,204,21,.6); }
+  #newyear-timer-banner .ny-tag { font-size: 10.5px; padding: 2px 7px; border-radius: 999px; background: #facc15; color: #111827; font-weight: 900; margin-left: 6px; }
+
+  /* === 새해 출석 / 무기 / 오픈월드 스킨 패널 === */
+  .ny-shell { max-width: 960px; margin: 0 auto; color: #f8fafc; }
+  .ny-hero {
+    padding: 18px; border-radius: 14px; margin-bottom: 12px;
+    background: linear-gradient(135deg, #1e1b4b, #6b21a8 52%, #b45309);
+    border: 2px solid #facc15; box-shadow: 0 0 26px rgba(250,204,21,.25);
+  }
+  .ny-hero h2 { margin: 4px 0; color: #fef08a; }
+  .ny-big-clock { font-family: monospace; font-size: 28px; font-weight: 900; color: #fff; text-shadow: 0 0 16px rgba(250,204,21,.8); margin: 8px 0; }
+  .ny-grid-7 { display: grid; grid-template-columns: repeat(auto-fit, minmax(122px, 1fr)); gap: 8px; margin: 10px 0; }
+  .ny-day-card {
+    padding: 10px 8px; border-radius: 10px; text-align: center;
+    background: #0f172a; border: 1.5px solid #475569; font-size: 11.5px;
+    display: flex; flex-direction: column; gap: 4px; justify-content: space-between;
+  }
+  .ny-day-card.claimed { border-color: #22c55e; background: rgba(20,83,45,.32); }
+  .ny-day-card.ready { border-color: #facc15; box-shadow: 0 0 14px rgba(250,204,21,.45); background: rgba(113,63,18,.35); }
+  .ny-weapon-grid, .ow-skin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; margin-top: 10px; }
+  .ny-card, .ow-skin-card {
+    padding: 12px; border-radius: 12px; background: #0f172a; border: 1.5px solid #475569;
+    display: flex; flex-direction: column; gap: 6px; text-align: center; position: relative;
+  }
+  .ow-skin-card.equipped { border-color: #4ade80; box-shadow: 0 0 18px rgba(74,222,128,.35); }
+  .ow-skin-avatar {
+    width: 68px; height: 68px; border-radius: 50%; margin: 0 auto;
+    display: grid; place-items: center; font-size: 34px; border: 3px solid #facc15;
+    box-shadow: 0 0 18px var(--ow-glow, rgba(250,204,21,.4));
+  }
+  #ow-sidebar-avatar-box {
+    display: flex; align-items: center; gap: 9px; margin-bottom: 10px;
+    padding: 9px 10px; border-radius: 11px; border: 2px solid var(--ow-border, #64748b);
+    background: var(--ow-bg, rgba(15,23,42,.75)); box-shadow: 0 0 14px var(--ow-glow, transparent);
+    cursor: pointer;
+  }
+  #ow-sidebar-avatar-box .ow-av-icon { font-size: 28px; line-height: 1; }
+  #ow-sidebar-avatar-box .ow-av-title { font-size: 10.5px; font-weight: 800; color: #fde68a; }
+  #ow-firework-layer { position: fixed; inset: 0; pointer-events: none; z-index: 99995; overflow: hidden; }
+  .ny-fw-spark {
+    position: absolute; width: 7px; height: 7px; border-radius: 50%;
+    animation: nyBurst 1.15s cubic-bezier(.15,.85,.35,1) forwards;
+  }
+  @keyframes nyBurst {
+    0% { transform: translate(0,0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(0.15); opacity: 0; }
+  }
+  .town-event-card.newyear {
+    background: linear-gradient(135deg, rgba(88,28,135,0.75), rgba(180,83,9,0.68)) !important;
+    border-color: #facc15 !important;
+    box-shadow: 0 0 18px rgba(250,204,21,0.32) !important;
+  }
+</style>
+
+<div class="newyear-decor ny-d1">🎆</div>
+<div class="newyear-decor ny-d2">✨</div>
+<div class="newyear-decor ny-d3">🌅</div>
+<div id="ow-firework-layer"></div>
+
+<script>
+(function(){
+  /* PHASE9_NEWYEAR_OPENWORLD_SKINS */
+  const TARGET_YEAR = new Date().getFullYear() >= 2027 ? new Date().getFullYear() + 1 : 2027;
+  const TARGET_DATE_MS = new Date(`${TARGET_YEAR}-01-01T00:00:00+09:00`).getTime();
+
+  // 1. 새해 전용 무기 4종 (WEAPONS 배열에 추가 — 기존 크리스마스 무기는 절대 삭제하지 않음!)
+  const NEW_YEAR_WEAPONS = [
+    { id:'ny_dawn_greatsword', name:`${TARGET_YEAR} 여명의 대검`,    atk:135, price:18000, tier:'레전더리', reqLevel:1, emoji:'🌅', desc:'새해 첫 여명의 빛을 머금은 대검. 출석 3일차 무료 지급 또는 구매 가능!' },
+    { id:'ny_firework_duals',  name:'천년 불꽃 쌍권총',              atk:190, price:32000, tier:'신화',     reqLevel:1, emoji:'🎆', desc:'연발 불꽃을 쏘아 올리는 신년 한정 쌍권총. 출석 5일차 무료 지급!' },
+    { id:'ny_sunrise_spear',   name:'새해 황금 해돋이 창',           atk:240, price:55000, tier:'코스믹',   reqLevel:1, emoji:'🔱', desc:'뜨거운 새해 태양의 기운이 깃든 황금 장창. 새해 광장 한정!' },
+    { id:'ny_chronos_2027',    name:`디바인 크로노스 ${TARGET_YEAR}`, atk:320, price:0, diaPrice:299, tier:'디바인', reqLevel:1, emoji:'👑', desc:'시간을 다스리는 2027 새해 최강 디바인 병기! 출석 7일차 보상!' }
+  ];
+  window.NEW_YEAR_WEAPONS = NEW_YEAR_WEAPONS;
+
+  function registerNewYearWeapons(){
+    if(typeof WEAPONS === 'undefined' || !Array.isArray(WEAPONS)) return;
+    for(const w of NEW_YEAR_WEAPONS){
+      if(!WEAPONS.some(x => x.id === w.id)){
+        WEAPONS.push({ id:w.id, name:w.name, atk:w.atk, price:w.price || 99999, reqLevel:1, desc:w.desc, newYearOnly:true });
+      }
+    }
+  }
+  registerNewYearWeapons();
+
+  // 2. 오픈월드 환상 RPG 캐릭터 스킨 8종
+  const OPEN_WORLD_RPG_SKINS = [
+    { id:'ow_adventurer',       name:'기본 모험가',        icon:'🧙', title:'초보 모험가',     tier:'일반',     priceGold:0,     priceDia:0,   border:'#64748b', bg:'linear-gradient(135deg,#0f172a,#1e293b)', glow:'rgba(148,163,184,.25)', textColor:'#f1f5f9', desc:'환상의 세계에 막 발을 들인 모험가의 기본 복장.' },
+    { id:'ow_sunrise_guardian', name:'황금 해돋이 수호자', icon:'🌅', title:'2027 새벽의 수호자', tier:'레전더리', priceGold:0,     priceDia:150, border:'#f59e0b', bg:'linear-gradient(135deg,#451a03,#b45309)', glow:'rgba(251,191,36,.55)',  textColor:'#fef08a', desc:'새해 출석 4일차 보상! 첫 태양빛 황금 오라와 칭호 배지가 적용됩니다.' },
+    { id:'ow_firework_mage',    name:'불꽃놀이 마도사',    icon:'🎆', title:'자정의 불꽃술사',   tier:'신화',     priceGold:0,     priceDia:220, border:'#ec4899', bg:'linear-gradient(135deg,#2e1065,#9d174d)', glow:'rgba(244,114,182,.58)', textColor:'#fbcfe8', desc:'새해 출석 6일차 보상! 보라·핑크 불꽃 마법진 오라가 감쌉니다.' },
+    { id:'ow_chronos_emperor',  name:'크로노스 신년 황제', icon:'👑', title:`${TARGET_YEAR} 시공간 황제`, tier:'디바인', priceGold:0, priceDia:450, border:'#facc15', bg:'linear-gradient(135deg,#1e1b4b,#854d0e)', glow:'rgba(250,204,21,.75)',  textColor:'#fef9c3', desc:'새해 출석 7일차 최상위 스킨! 디바인 황금 후광과 찬란한 칭호 부여.' },
+    { id:'ow_white_tiger',      name:'백호의 신년 무사',   icon:'🐯', title:'백호의 검객',       tier:'희귀',     priceGold:25000, priceDia:0,   border:'#e2e8f0', bg:'linear-gradient(135deg,#1e293b,#475569)', glow:'rgba(226,232,240,.5)',  textColor:'#f8fafc', desc:'신년 기운을 받은 백호 무사의 청백 갑주 스킨.' },
+    { id:'ow_starlight_blade',  name:'별빛 은하 검사',     icon:'🌌', title:'은하의 순례자',     tier:'코스믹',   priceGold:0,     priceDia:200, border:'#818cf8', bg:'linear-gradient(135deg,#0f172a,#312e81)', glow:'rgba(129,140,248,.6)',  textColor:'#e0e7ff', desc:'밤하늘 은하수를 두른 신비로운 오픈월드 검사 스킨.' },
+    { id:'ow_emerald_ranger',   name:'비취 숲의 정령사',   icon:'🌿', title:'생명의 정령사',     tier:'드문',     priceGold:12000, priceDia:0,   border:'#34d399', bg:'linear-gradient(135deg,#064e3b,#047857)', glow:'rgba(52,211,153,.48)',  textColor:'#d1fae5', desc:'에메랄드 잎사귀가 감싸는 청량한 숲의 모험가 스킨.' },
+    { id:'ow_neon_rider_2027',  name:'2027 네온 라이더',   icon:'🏍️', title:'네온 러너 2027',    tier:'시크릿',   priceGold:0,     priceDia:180, border:'#22d3ee', bg:'linear-gradient(135deg,#083344,#581c87)', glow:'rgba(34,211,238,.62)',  textColor:'#a5f3fc', desc:'스테이션 밤거리를 질주하는 사이버 네온 트레일 스킨.' }
+  ];
+  window.OPEN_WORLD_RPG_SKINS = OPEN_WORLD_RPG_SKINS;
+
+  // 3. 새해 7일 출석 보상 테이블
+  const NEW_YEAR_ATTENDANCE_REWARDS = [
+    { day:1, icon:'💰', title:'1일차', desc:'5,000G · 30💎 · 회복물약 5개', gold:5000, dia:30, item:'소형 체력 물약', itemCnt:5 },
+    { day:2, icon:'✨', title:'2일차', desc:'10,000G · 50💎 · EXP +300', gold:10000, dia:50, exp:300 },
+    { day:3, icon:'🌅', title:'3일차', desc:`[레전더리] ${TARGET_YEAR} 여명의 대검 + 80💎`, dia:80, weaponId:'ny_dawn_greatsword' },
+    { day:4, icon:'🎨', title:'4일차', desc:'25,000G + 스킨 [황금 해돋이 수호자]', gold:25000, skinId:'ow_sunrise_guardian' },
+    { day:5, icon:'🎆', title:'5일차', desc:'[신화] 천년 불꽃 쌍권총 + 120💎', dia:120, weaponId:'ny_firework_duals' },
+    { day:6, icon:'🪄', title:'6일차', desc:'50,000G · 200💎 + 스킨 [불꽃놀이 마도사]', gold:50000, dia:200, skinId:'ow_firework_mage' },
+    { day:7, icon:'👑', title:'7일차', desc:`[디바인] 크로노스 ${TARGET_YEAR} + 500💎 + 황제 스킨!`, dia:500, weaponId:'ny_chronos_2027', skinId:'ow_chronos_emperor' }
+  ];
+  window.NEW_YEAR_ATTENDANCE_REWARDS = NEW_YEAR_ATTENDANCE_REWARDS;
+
+  function todayKey(){ return new Date().toLocaleDateString('sv-SE'); }
+  function ensureNewYearState(){
+    if(typeof player === 'undefined' || !player) return null;
+    if(!player.newYearAttendance || player.newYearAttendance.year !== TARGET_YEAR){
+      player.newYearAttendance = { year: TARGET_YEAR, claimedDays: [], lastClaimDate: '', pouchCount: 0 };
+    }
+    if(!Array.isArray(player.openWorldSkins)) player.openWorldSkins = ['ow_adventurer'];
+    if(!player.openWorldSkins.includes('ow_adventurer')) player.openWorldSkins.unshift('ow_adventurer');
+    if(!player.equippedOpenWorldSkin || !player.openWorldSkins.includes(player.equippedOpenWorldSkin)){
+      player.equippedOpenWorldSkin = 'ow_adventurer';
+    }
+    if(!Array.isArray(player.equipmentBag)) player.equipmentBag = [];
+    return player.newYearAttendance;
+  }
+  function getEquippedOpenWorldSkin(){
+    ensureNewYearState();
+    const id = (typeof player !== 'undefined' && player && player.equippedOpenWorldSkin) || 'ow_adventurer';
+    return OPEN_WORLD_RPG_SKINS.find(s => s.id === id) || OPEN_WORLD_RPG_SKINS[0];
+  }
+  window.getEquippedOpenWorldSkin = getEquippedOpenWorldSkin;
+
+  function grantNewYearWeapon(weaponId){
+    registerNewYearWeapons();
+    const w = NEW_YEAR_WEAPONS.find(x => x.id === weaponId);
+    if(!w || typeof player === 'undefined' || !player) return null;
+    if(!Array.isArray(player.equipmentBag)) player.equipmentBag = [];
+    const entry = {
+      uid: 'eq_ny_' + weaponId + '_' + Date.now() + '_' + Math.floor(Math.random()*99),
+      id: w.id, weaponId: w.id, type: 'weapon',
+      name: w.name, tier: w.tier, atk: w.atk, price: w.price || 80000
+    };
+    player.equipmentBag.push(entry);
+    return entry;
+  }
+  function grantOpenWorldSkin(skinId){
+    ensureNewYearState();
+    const s = OPEN_WORLD_RPG_SKINS.find(x => x.id === skinId);
+    if(!s || typeof player === 'undefined' || !player) return false;
+    if(!player.openWorldSkins.includes(skinId)) player.openWorldSkins.push(skinId);
+    player.equippedOpenWorldSkin = skinId;
+    applyOpenWorldSkinToUI();
+    return true;
+  }
+
+  // 4. 테마 전환을 '새해 테마 / 기본 테마'로 전면 교체
+  window.isChristmasEventActive = function(){ return false; };
+  window.updateChristmasCountdown = function(){};
+  window.renderChristmasEveEvent = function(){ renderNewYearEvent(); };
+  window.setTheme = function(name){
+    const isNy = name !== 'default';
+    document.body.classList.remove('theme-christmas');
+    document.body.classList.toggle('theme-newyear', isNy);
+    document.body.classList.toggle('theme-default', !isNy);
+    try { localStorage.setItem('fantasy_rpg_theme', isNy ? 'newyear' : 'default'); } catch(e){}
+    const icon = document.getElementById('theme-icon');
+    const text = document.getElementById('theme-text');
+    if(icon) icon.textContent = isNy ? '🎆' : '🌙';
+    if(text) text.textContent = isNy ? `${TARGET_YEAR} 새해 테마 (클릭 시 기본배경)` : `기본 테마 (클릭 시 ${TARGET_YEAR} 새해 테마)`;
+  };
+  window.toggleTheme = function(){
+    const isNy = document.body.classList.contains('theme-newyear');
+    window.setTheme(isNy ? 'default' : 'newyear');
+  };
+
+  // 5. 실시간 2027 새해 카운트다운 배너 & 불꽃놀이
+  function getNewYearRemainingSec(){
+    return Math.max(0, Math.floor((TARGET_DATE_MS - Date.now()) / 1000));
+  }
+  function formatNewYearCountdown(sec){
+    if(sec <= 0) return `🎉 ${TARGET_YEAR}년 새해가 밝았습니다!`;
+    const d = Math.floor(sec / 86400);
+    const h = String(Math.floor((sec % 86400) / 3600)).padStart(2, '0');
+    const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    return `${d}일 ${h}시간 ${m}분 ${s}초`;
+  }
+  function ensureNewYearBanner(){
+    const oldXmas = document.getElementById('christmas-timer-banner');
+    if(oldXmas) oldXmas.style.display = 'none';
+    let banner = document.getElementById('newyear-timer-banner');
+    if(!banner && oldXmas && oldXmas.parentElement){
+      banner = document.createElement('div');
+      banner.id = 'newyear-timer-banner';
+      banner.onclick = () => renderNewYearEvent();
+      banner.innerHTML = `<div style="display:flex;align-items:center;gap:12px;">
+        <div style="font-size:32px;line-height:1;">🎆</div>
+        <div>
+          <div style="font-weight:900;font-size:15px;">${TARGET_YEAR} 새해 카운트다운 & 7일 출석 대축제 <span class="ny-tag" id="ny-status-tag">카운트다운 중</span></div>
+          <div style="font-size:12px;color:#fef3c7;">클릭해서 출석 보상 · 새해 전용 무기 · 오픈월드 스킨을 받으세요! (기존 획득 무기는 유지됩니다)</div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:10.5px;color:#fde68a;">${TARGET_YEAR}년 1월 1일까지</div>
+        <div class="ny-clock" id="ny-countdown-text">--일 --시간 --분 --초</div>
+      </div>`;
+      oldXmas.insertAdjacentElement('afterend', banner);
+    }
+    return banner;
+  }
+  function updateNewYearCountdown(){
+    const sec = getNewYearRemainingSec();
+    const txt = formatNewYearCountdown(sec);
+    const el1 = document.getElementById('ny-countdown-text');
+    const el2 = document.getElementById('ny-modal-clock');
+    if(el1) el1.textContent = txt;
+    if(el2) el2.textContent = txt;
+    const tag = document.getElementById('ny-status-tag');
+    if(tag) tag.textContent = sec <= 0 ? 'HAPPY NEW YEAR!' : '카운트다운 중';
+  }
+  window.getNewYearRemainingSec = getNewYearRemainingSec;
+  window.formatNewYearCountdown = formatNewYearCountdown;
+
+  function launchNewYearFireworks(bursts = 3){
+    const layer = document.getElementById('ow-firework-layer');
+    if(!layer) return;
+    const colors = ['#facc15','#f472b6','#38bdf8','#4ade80','#fb923c','#c084fc','#ffffff'];
+    for(let b = 0; b < bursts; b++){
+      setTimeout(() => {
+        const cx = 15 + Math.random() * 70;
+        const cy = 15 + Math.random() * 45;
+        const color = colors[b % colors.length];
+        for(let i = 0; i < 18; i++){
+          const dot = document.createElement('span');
+          dot.className = 'ny-fw-spark';
+          const ang = (Math.PI * 2 * i) / 18;
+          const dist = 55 + Math.random() * 95;
+          dot.style.left = cx + '%';
+          dot.style.top = cy + '%';
+          dot.style.background = colors[(i + b) % colors.length] || color;
+          dot.style.setProperty('--dx', Math.round(Math.cos(ang)*dist) + 'px');
+          dot.style.setProperty('--dy', Math.round(Math.sin(ang)*dist) + 'px');
+          layer.appendChild(dot);
+          setTimeout(() => dot.remove(), 1200);
+        }
+      }, b * 240);
+    }
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(AC){
+        const ac = new AC();
+        [523, 659, 784, 1046].forEach((f, idx) => {
+          const o = ac.createOscillator(), g = ac.createGain();
+          o.type = 'triangle'; o.frequency.value = f;
+          o.connect(g); g.connect(ac.destination);
+          g.gain.setValueAtTime(0.06, ac.currentTime + idx * 0.08);
+          g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + idx * 0.08 + 0.28);
+          o.start(ac.currentTime + idx * 0.08); o.stop(ac.currentTime + idx * 0.08 + 0.3);
+        });
+      }
+    } catch(e){}
+  }
+  window.launchNewYearFireworks = launchNewYearFireworks;
+
+  // 6. 오픈월드 스킨 사이드바 적용 & 옷장 UI
+  function applyOpenWorldSkinToUI(){
+    const side = document.querySelector('.sidebar');
+    if(!side || typeof player === 'undefined' || !player) return;
+    const skin = getEquippedOpenWorldSkin();
+    let box = document.getElementById('ow-sidebar-avatar-box');
+    if(!box){
+      box = document.createElement('div');
+      box.id = 'ow-sidebar-avatar-box';
+      box.title = '클릭하여 오픈월드 스킨 옷장 열기';
+      box.onclick = () => renderOpenWorldSkinWardrobe();
+      side.insertAdjacentElement('afterbegin', box);
+    }
+    box.style.setProperty('--ow-border', skin.border);
+    box.style.setProperty('--ow-bg', skin.bg);
+    box.style.setProperty('--ow-glow', skin.glow);
+    box.innerHTML = `<span class="ow-av-icon">${skin.icon}</span>
+      <div style="min-width:0;">
+        <div style="font-size:12.5px;font-weight:900;color:${skin.textColor};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${skin.name}</div>
+        <div class="ow-av-title">「${skin.title}」 · 스킨 변경</div>
+      </div>`;
+    const nameEl = document.getElementById('s-name');
+    if(nameEl){ nameEl.style.color = skin.textColor; nameEl.style.textShadow = `0 0 10px ${skin.glow}`; }
+  }
+  window.applyOpenWorldSkinToUI = applyOpenWorldSkinToUI;
+
+  window.buyOrEquipOpenWorldSkin = function(skinId){
+    ensureNewYearState();
+    const skin = OPEN_WORLD_RPG_SKINS.find(s => s.id === skinId);
+    if(!skin) return false;
+    if(player.openWorldSkins.includes(skinId)){
+      player.equippedOpenWorldSkin = skinId;
+      applyOpenWorldSkinToUI();
+      if(typeof saveGame === 'function') saveGame();
+      if(typeof toast === 'function') toast(`${skin.icon} ${skin.name} 스킨을 장착했습니다!`);
+      renderOpenWorldSkinWardrobe();
+      return true;
+    }
+    if(skin.priceDia > 0){
+      if((player.diamond || 0) < skin.priceDia){ if(typeof toast === 'function') toast(`다이아가 부족합니다. (${skin.priceDia}💎 필요)`); return false; }
+      player.diamond -= skin.priceDia;
+    } else if(skin.priceGold > 0){
+      if((player.gold || 0) < skin.priceGold){ if(typeof toast === 'function') toast(`골드가 부족합니다. (${skin.priceGold.toLocaleString()}G 필요)`); return false; }
+      player.gold -= skin.priceGold;
+    }
+    player.openWorldSkins.push(skinId);
+    player.equippedOpenWorldSkin = skinId;
+    applyOpenWorldSkinToUI();
+    if(typeof refreshSidebar === 'function') refreshSidebar();
+    if(typeof saveGame === 'function') saveGame();
+    if(typeof toast === 'function') toast(`${skin.icon} ${skin.name} 스킨 획득 및 장착 완료!`);
+    renderOpenWorldSkinWardrobe();
+    return true;
+  };
+
+  window.renderOpenWorldSkinWardrobe = function(){
+    ensureNewYearState();
+    const area = document.getElementById('content-area'); if(!area) return;
+    const eq = player.equippedOpenWorldSkin || 'ow_adventurer';
+    const cards = OPEN_WORLD_RPG_SKINS.map(s => {
+      const owned = player.openWorldSkins.includes(s.id);
+      const active = eq === s.id;
+      const priceLabel = owned ? (active ? '장착 중' : '보유 중 · 장착') : (s.priceDia > 0 ? `${s.priceDia}💎 구매` : (s.priceGold > 0 ? `${s.priceGold.toLocaleString()}G 구매` : '무료 장착'));
+      return `<article class="ow-skin-card ${active ? 'equipped' : ''}" style="border-color:${active ? '#4ade80' : s.border}">
+        <div class="ow-skin-avatar" style="background:${s.bg};border-color:${s.border};--ow-glow:${s.glow}">${s.icon}</div>
+        <b style="color:${s.textColor}">${s.name}</b>
+        <span style="font-size:11px;color:#fde68a;">「${s.title}」 · ${s.tier}</span>
+        <p style="margin:2px 0;font-size:11px;color:#cbd5e1;line-height:1.35;">${s.desc}</p>
+        <button class="${active ? '' : 'primary'}" onclick="buyOrEquipOpenWorldSkin('${s.id}')" style="margin-top:auto;">${priceLabel}</button>
+      </article>`;
+    }).join('');
+    area.innerHTML = `<div class="back-row top-town-return"><button type="button" onclick="renderTown('hero')">← 마을로</button></div>
+      <section class="ny-shell">
+        <div class="ny-hero">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div>
+              <small>OPEN WORLD FANTASY RPG · WARDROBE</small>
+              <h2>🎨 오픈월드 환상 RPG 스킨 옷장 (8종)</h2>
+              <p style="margin:4px 0;font-size:12.5px;color:#fef3c7;">장착한 스킨의 아바타·오라·칭호·닉네임 컬러가 마을과 사이드바에 즉시 반영됩니다!</p>
+            </div>
+            <button class="primary" onclick="renderNewYearEvent()">🎆 새해 출석/무기</button>
+          </div>
+        </div>
+        <div class="ow-skin-grid">${cards}</div>
+      </section>`;
+  };
+
+  // 7. 새해 출석 체크 / 무기 상점 / 복주머니
+  window.claimNewYearAttendance = function(){
+    const st = ensureNewYearState(); if(!st) return false;
+    const today = todayKey();
+    if(st.lastClaimDate === today){
+      if(typeof toast === 'function') toast('오늘 새해 출석 보상은 이미 받았습니다! 내일 다시 받아주세요.');
+      return false;
+    }
+    const nextDay = st.claimedDays.length + 1;
+    if(nextDay > 7){
+      if(typeof toast === 'function') toast('7일 출석 보상을 모두 완료했습니다! 새해 복 많이 받으세요!');
+      return false;
+    }
+    const r = NEW_YEAR_ATTENDANCE_REWARDS.find(x => x.day === nextDay);
+    if(!r) return false;
+    st.claimedDays.push(nextDay);
+    st.lastClaimDate = today;
+    if(r.gold) player.gold = (player.gold || 0) + r.gold;
+    if(r.dia) player.diamond = (player.diamond || 0) + r.dia;
+    if(r.exp) player.exp = (player.exp || 0) + r.exp;
+    if(r.item) { player.inventory = player.inventory || {}; player.inventory[r.item] = (player.inventory[r.item] || 0) + (r.itemCnt || 1); }
+    if(r.weaponId) grantNewYearWeapon(r.weaponId);
+    if(r.skinId) grantOpenWorldSkin(r.skinId);
+    if(typeof checkLevelUp === 'function') checkLevelUp();
+    if(typeof refreshSidebar === 'function') refreshSidebar();
+    if(typeof saveGame === 'function') saveGame();
+    launchNewYearFireworks(3);
+    if(typeof toast === 'function') toast(`🎆 ${TARGET_YEAR} 새해 ${nextDay}일차 출석 보상 수령! (${r.desc})`);
+    if(typeof renderNewYearEvent === 'function') renderNewYearEvent();
+    return true;
+  };
+
+  window.buyNewYearWeapon = function(weaponId){
+    ensureNewYearState();
+    const w = NEW_YEAR_WEAPONS.find(x => x.id === weaponId); if(!w) return false;
+    if(w.diaPrice){
+      if((player.diamond || 0) < w.diaPrice){ if(typeof toast === 'function') toast(`다이아가 부족합니다. (${w.diaPrice}💎 필요)`); return false; }
+      player.diamond -= w.diaPrice;
+    } else {
+      if((player.gold || 0) < w.price){ if(typeof toast === 'function') toast(`골드가 부족합니다. (${w.price.toLocaleString()}G 필요)`); return false; }
+      player.gold -= w.price;
+    }
+    grantNewYearWeapon(weaponId);
+    if(typeof refreshSidebar === 'function') refreshSidebar();
+    if(typeof saveGame === 'function') saveGame();
+    launchNewYearFireworks(2);
+    if(typeof toast === 'function') toast(`${w.emoji} [${w.tier}] ${w.name} 획득! 장비실 가방에서 확인하세요.`);
+    renderNewYearEvent();
+    return true;
+  };
+
+  window.openNewYearLuckyPouch = function(){
+    ensureNewYearState();
+    if((player.gold || 0) < 500){ if(typeof toast === 'function') toast('복주머니는 500G가 필요합니다.'); return false; }
+    player.gold -= 500;
+    const roll = Math.random();
+    if(roll < 0.04){
+      grantNewYearWeapon('ny_chronos_2027');
+      launchNewYearFireworks(5);
+      toast(`🌈 대박! [디바인] 디바인 크로노스 ${TARGET_YEAR} 당첨!!`);
+    } else if(roll < 0.16){
+      grantNewYearWeapon('ny_sunrise_spear');
+      launchNewYearFireworks(3);
+      toast('🔱 축하합니다! [코스믹] 새해 황금 해돋이 창 획득!');
+    } else if(roll < 0.45){
+      const d = 15 + Math.floor(Math.random()*36);
+      player.diamond = (player.diamond || 0) + d;
+      toast(`💎 복주머니에서 다이아 +${d}개 획득!`);
+    } else {
+      const g = 600 + Math.floor(Math.random()*1400);
+      player.gold += g;
+      toast(`🧧 복주머니 세뱃돈 +${g.toLocaleString()}G 획득!`);
+    }
+    if(typeof refreshSidebar === 'function') refreshSidebar();
+    if(typeof saveGame === 'function') saveGame();
+    renderNewYearEvent();
+    return true;
+  };
+
+  window.renderNewYearEvent = function(){
+    const st = ensureNewYearState(); if(!st) return;
+    const area = document.getElementById('content-area'); if(!area) return;
+    const today = todayKey();
+    const canClaim = st.lastClaimDate !== today && st.claimedDays.length < 7;
+    const nextDay = st.claimedDays.length + 1;
+    const daysHtml = NEW_YEAR_ATTENDANCE_REWARDS.map(r => {
+      const claimed = st.claimedDays.includes(r.day);
+      const isReady = !claimed && r.day === nextDay && canClaim;
+      return `<div class="ny-day-card ${claimed ? 'claimed' : (isReady ? 'ready' : '')}">
+        <div style="font-size:24px;">${claimed ? '✅' : r.icon}</div>
+        <b>${r.title}</b>
+        <span style="color:#e2e8f0;font-size:10.5px;line-height:1.3;">${r.desc}</span>
+        <span style="font-size:10px;color:${claimed ? '#4ade80' : (isReady ? '#fde047' : '#94a3b8')}">${claimed ? '수령 완료' : (isReady ? '오늘 수령 가능!' : '대기')}</span>
+      </div>`;
+    }).join('');
+    const weaponsHtml = NEW_YEAR_WEAPONS.map(w => `<article class="ny-card" style="border-color:${w.tier==='디바인'?'#facc15':w.tier==='코스믹'?'#818cf8':'#fb923c'}">
+      <div style="font-size:32px;">${w.emoji}</div>
+      <b>${w.name}</b>
+      <span style="font-size:11px;color:#fde68a;">[${w.tier}] · ATK ${w.atk}</span>
+      <p style="margin:2px 0;font-size:11px;color:#cbd5e1;">${w.desc}</p>
+      <button class="primary" onclick="buyNewYearWeapon('${w.id}')">${w.diaPrice ? `${w.diaPrice}💎 교환` : `${w.price.toLocaleString()}G 구매`}</button>
+    </article>`).join('');
+
+    area.innerHTML = `<div class="back-row top-town-return"><button type="button" onclick="renderTown('social')">← 마을로</button></div>
+      <section class="ny-shell">
+        <div class="ny-hero">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <small>HAPPY NEW YEAR · ${TARGET_YEAR}</small>
+              <h2>🎆 ${TARGET_YEAR} 새해 카운트다운 & 대축제</h2>
+              <div class="ny-big-clock" id="ny-modal-clock">${formatNewYearCountdown(getNewYearRemainingSec())}</div>
+              <p style="margin:0;font-size:12px;color:#fef3c7;">크리스마스 이벤트는 종료되었으며, 이미 획득하신 기존 무기와 장비는 모두 안전하게 유지됩니다!</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <button class="primary" onclick="launchNewYearFireworks(4)">🎆 불꽃놀이 터뜨리기</button>
+              <button onclick="openNewYearLuckyPouch()">🧧 복주머니 뽑기 (500G)</button>
+              <button onclick="renderOpenWorldSkinWardrobe()">🎨 오픈월드 스킨 옷장</button>
+            </div>
+          </div>
+        </div>
+        <div style="background:#0f172a;border:1px solid #475569;border-radius:12px;padding:12px;margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+            <h3 style="margin:0;color:#fde047;">📅 새해 7일 출석 보상 (${st.claimedDays.length}/7)</h3>
+            <button class="primary" onclick="claimNewYearAttendance()" ${canClaim ? '' : 'disabled'}>${canClaim ? `🎁 ${nextDay}일차 출석 보상 받기` : (st.claimedDays.length>=7 ? '모든 보상 완료!' : '오늘 출석 완료')}</button>
+          </div>
+          <div class="ny-grid-7">${daysHtml}</div>
+        </div>
+        <div style="background:#0f172a;border:1px solid #475569;border-radius:12px;padding:12px;">
+          <h3 style="margin:0 0 6px;color:#7dd3fc;">🗡️ ${TARGET_YEAR} 새해 전용 무기 상점</h3>
+          <div class="ny-weapon-grid">${weaponsHtml}</div>
+        </div>
+      </section>`;
+  };
+
+  // 8. 기존 마을/장비실/사이드바에 오픈월드 스킨 & 새해 광장 연동
+  const origRefreshSidebar = window.refreshSidebar;
+  if(typeof origRefreshSidebar === 'function'){
+    window.refreshSidebar = function(){
+      const r = origRefreshSidebar.apply(this, arguments);
+      applyOpenWorldSkinToUI();
+      return r;
+    };
+  }
+  const origRenderEquipment = window.renderEquipment;
+  if(typeof origRenderEquipment === 'function'){
+    window.renderEquipment = function(){
+      const r = origRenderEquipment.apply(this, arguments);
+      const area = document.getElementById('content-area');
+      if(area && !document.getElementById('ow-equip-skin-shortcut')){
+        area.insertAdjacentHTML('afterbegin', `<div id="ow-equip-skin-shortcut" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px;">
+          <button class="primary" onclick="renderOpenWorldSkinWardrobe()">🎨 오픈월드 캐릭터 스킨 옷장 (8종)</button>
+          <button class="primary" onclick="renderNewYearEvent()" style="background:linear-gradient(135deg,#9333ea,#b45309);border-color:#facc15;">🎆 ${TARGET_YEAR} 새해 출석 · 전용 무기</button>
+        </div>`);
+      }
+      return r;
+    };
+  }
+
+  // AI 접속자 목록의 크리스마스 지역 텍스트도 새해 광장으로 깔끔하게 교체 (기존 보유 무기명은 보존!)
+  if(typeof ACTIVE_WORLD_ADVENTURERS !== 'undefined' && Array.isArray(ACTIVE_WORLD_ADVENTURERS)){
+    ACTIVE_WORLD_ADVENTURERS.forEach(a => {
+      if(a && typeof a.area === 'string' && /크리스마스|성탄|산타/.test(a.area)) a.area = `${TARGET_YEAR} 해돋이 광장`;
+      if(a && typeof a.statusText === 'string' && /산타|성탄|크리스마스/.test(a.statusText)) a.statusText = `🎆 ${TARGET_YEAR} 새해 불꽃축제 참여 중`;
+    });
+  }
+
+  // 초기 적용
+  window.setTheme(localStorage.getItem('fantasy_rpg_theme') === 'default' ? 'default' : 'newyear');
+  ensureNewYearBanner();
+  updateNewYearCountdown();
+  setInterval(updateNewYearCountdown, 1000);
+  if(typeof player !== 'undefined' && player) applyOpenWorldSkinToUI();
+  setTimeout(() => { ensureNewYearBanner(); applyOpenWorldSkinToUI(); updateNewYearCountdown(); }, 300);
+})();
+</script>
+
 </body>
 </html>
